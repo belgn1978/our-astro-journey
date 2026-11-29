@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - 'seo-improvement-*'
+      - 'affiliate-seo-improvement-*'
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -46,6 +47,7 @@ jobs:
           mkdir -p /tmp/oaj-lighthouse
           CHROME_BIN="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
           for page in \
+            affiliate-links.html \
             reviews/entries/draco-first-look.html \
             reviews/entries/seestar-s30-plus-first-look.html \
             reviews/entries/death-valley-observatories-interview.html \
@@ -53,6 +55,10 @@ jobs:
             slug=$(echo "$page" | tr '/' '-')
             npx lighthouse "https://ourastrojourney.co.uk/$page" --quiet --form-factor=mobile --only-categories=performance,accessibility,seo --output=json --output-path="/tmp/oaj-lighthouse/live-$slug.json" --chrome-path="$CHROME_BIN" --chrome-flags="--headless --no-sandbox"
             npx lighthouse "http://127.0.0.1:4173/$page" --quiet --form-factor=mobile --only-categories=performance,accessibility,seo --output=json --output-path="/tmp/oaj-lighthouse/branch-$slug.json" --chrome-path="$CHROME_BIN" --chrome-flags="--headless --no-sandbox"
+          done
+          for page in affiliate-links.html; do
+            npx lighthouse "https://ourastrojourney.co.uk/$page" --quiet --preset=desktop --only-categories=performance,accessibility,seo --output=json --output-path="/tmp/oaj-lighthouse/live-desktop-$page.json" --chrome-path="$CHROME_BIN" --chrome-flags="--headless --no-sandbox"
+            npx lighthouse "http://127.0.0.1:4173/$page" --quiet --preset=desktop --only-categories=performance,accessibility,seo --output=json --output-path="/tmp/oaj-lighthouse/branch-desktop-$page.json" --chrome-path="$CHROME_BIN" --chrome-flags="--headless --no-sandbox"
           done
           node - <<'JS'
           const fs = require('fs');
@@ -70,7 +76,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: seo-lighthouse-mobile-reports
+          name: affiliate-seo-lighthouse-reports
           path: /tmp/oaj-lighthouse/*.json
           if-no-files-found: ignore
           retention-days: 30

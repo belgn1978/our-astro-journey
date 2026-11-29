@@ -16,6 +16,7 @@ DYNAMIC_CANONICAL = {'target.html', 'target-category.html'}
 DYNAMIC_H1 = {'target.html'}
 NOINDEX_CANONICAL_EXCEPTIONS = {'scan.html'}
 IMAGE_DIMENSION_PAGES = {
+    'affiliate-links.html',
     'reviews/entries/draco-first-look.html',
     'reviews/entries/seestar-s30-plus-first-look.html',
     'reviews/entries/death-valley-observatories-interview.html',
