@@ -1,0 +1,76 @@
+name: SEO validation
+
+on:
+  push:
+    branches:
+      - 'seo-improvement-*'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  structural-and-browser-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate metadata, links, structured data, robots, and sitemap
+        run: |
+          python3 -m pip install Pillow
+          python3 tests/seo-validation.py
+      - name: Install browser audit tools
+        run: |
+          npm install --no-save --package-lock=false playwright lighthouse
+          npx playwright install --with-deps chromium
+      - name: Run responsive and consent checks
+        run: |
+          nohup python3 -m http.server 4173 > /tmp/oaj-static-server.log 2>&1 < /dev/null &
+          echo $! > /tmp/oaj-static-server.pid
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:4173/reviews.html > /dev/null; then break; fi
+            sleep 1
+          done
+          node tests/seo-browser-check.cjs
+      - name: Compare mobile Lighthouse against current production
+        run: |
+          set -e
+          mkdir -p /tmp/oaj-lighthouse
+          CHROME_BIN="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
+          for page in \
+            reviews/entries/draco-first-look.html \
+            reviews/entries/seestar-s30-plus-first-look.html \
+            reviews/entries/death-valley-observatories-interview.html \
+            iss-transit-planner.html; do
+            slug=$(echo "$page" | tr '/' '-')
+            npx lighthouse "https://ourastrojourney.co.uk/$page" --quiet --form-factor=mobile --only-categories=performance,accessibility,seo --output=json --output-path="/tmp/oaj-lighthouse/live-$slug.json" --chrome-path="$CHROME_BIN" --chrome-flags="--headless --no-sandbox"
+            npx lighthouse "http://127.0.0.1:4173/$page" --quiet --form-factor=mobile --only-categories=performance,accessibility,seo --output=json --output-path="/tmp/oaj-lighthouse/branch-$slug.json" --chrome-path="$CHROME_BIN" --chrome-flags="--headless --no-sandbox"
+          done
+          node - <<'JS'
+          const fs = require('fs');
+          const path = require('path');
+          const dir = '/tmp/oaj-lighthouse';
+          const files = fs.readdirSync(dir).sort();
+          for (const file of files) {
+            const r = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+            const a = r.audits;
+            const score = id => Math.round((r.categories[id]?.score ?? 0) * 100);
+            console.log(`${file}: Performance ${score('performance')}, Accessibility ${score('accessibility')}, SEO ${score('seo')}, LCP ${a['largest-contentful-paint']?.displayValue || 'n/a'}, CLS ${a['cumulative-layout-shift']?.displayValue || 'n/a'}, TBT ${a['total-blocking-time']?.displayValue || 'n/a'}`);
+          }
+          JS
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-lighthouse-mobile-reports
+          path: /tmp/oaj-lighthouse/*.json
+          if-no-files-found: ignore
+          retention-days: 30
