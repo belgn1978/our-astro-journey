@@ -8,12 +8,19 @@ import json
 import re
 import sys
 import xml.etree.ElementTree as ET
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://ourastrojourney.co.uk/'
 DYNAMIC_CANONICAL = {'target.html', 'target-category.html'}
 DYNAMIC_H1 = {'target.html'}
 NOINDEX_CANONICAL_EXCEPTIONS = {'scan.html'}
+IMAGE_DIMENSION_PAGES = {
+    'reviews/entries/draco-first-look.html',
+    'reviews/entries/seestar-s30-plus-first-look.html',
+    'reviews/entries/death-valley-observatories-interview.html',
+    'iss-transit-planner.html',
+}
 
 class Page(HTMLParser):
     def __init__(self):
@@ -80,6 +87,15 @@ for f in ROOT.rglob('*.html'):
             u = urlparse(urljoin(urljoin(SITE, rel), src))
             imgpath = unquote(u.path).lstrip('/')
             if not (ROOT / imgpath).exists(): errors.append(f'{rel}: missing local image {src} -> {imgpath}')
+            elif rel in IMAGE_DIMENSION_PAGES and imgpath.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')):
+                try:
+                    with Image.open(ROOT / imgpath) as image:
+                        actual = image.size
+                    declared = (int(img.get('width', 0)), int(img.get('height', 0)))
+                    if declared != actual:
+                        errors.append(f'{rel}: image dimensions {declared} do not match {src} ({actual})')
+                except (ValueError, OSError) as e:
+                    errors.append(f'{rel}: invalid image dimensions for {src}: {e}')
     for schema in page.jsonld:
         if isinstance(schema, str): errors.append(f'{rel}: {schema}')
     if rel not in DYNAMIC_CANONICAL and page.canonical:

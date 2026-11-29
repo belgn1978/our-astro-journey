@@ -41,9 +41,6 @@ const { chromium } = require('playwright');
       const hidden = await page.locator('#mobile-navigation-main').getAttribute('aria-hidden');
       if (expanded !== 'true' || hidden !== 'false') failures.push(`mobile navigation did not open accessibly: expanded=${expanded}, hidden=${hidden}`);
       const consent = await context.newPage();
-      // The production analytics control intentionally suppresses consent UI for webdriver sessions.
-      // Present this local page as an ordinary first-time visitor to exercise the real consent flow.
-      await consent.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
       await consent.goto('http://127.0.0.1:4173/reviews.html', { waitUntil: 'domcontentloaded' });
       await consent.locator('#oaj-cookie-banner').waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
       if (!(await consent.locator('#oaj-cookie-banner').isVisible().catch(() => false))) failures.push('cookie consent banner did not appear for a new visitor');

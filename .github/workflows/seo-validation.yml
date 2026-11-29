@@ -24,7 +24,9 @@ jobs:
         with:
           node-version: '22'
       - name: Validate metadata, links, structured data, robots, and sitemap
-        run: python3 tests/seo-validation.py
+        run: |
+          python3 -m pip install Pillow
+          python3 tests/seo-validation.py
       - name: Install browser audit tools
         run: |
           npm install --no-save --package-lock=false playwright lighthouse
