@@ -5,6 +5,7 @@ const { chromium } = require('playwright');
   const urls = [
     '/reviews.html',
     '/affiliate-links.html',
+    '/reviews/entries/',
     '/reviews/entries/draco-first-look.html',
     '/reviews/entries/seestar-s30-plus-first-look.html',
     '/reviews/entries/death-valley-observatories-interview.html',
@@ -34,9 +35,30 @@ const { chromium } = require('playwright');
       if (state.documentWidth > state.viewport + 1) failures.push(`${viewport.name} ${path}: horizontal overflow ${state.documentWidth}px > ${state.viewport}px`);
       if (state.imagesMissingAlt) failures.push(`${viewport.name} ${path}: ${state.imagesMissingAlt} image(s) missing alt`);
       if (state.brokenImages.length) failures.push(`${viewport.name} ${path}: broken images ${state.brokenImages.join(', ')}`);
+      if (path === '/reviews/entries/') {
+        const miniLink = page.locator('a[data-affiliate="dwarflab"]');
+        const miniHref = await miniLink.getAttribute('href');
+        const miniText = await page.locator('main').innerText();
+        if (!miniHref.includes('clickref=oaj_mini_review') || !miniHref.includes('www.dwarflab.com%2Fdiscount%2FOAJ5%3Faff%3D510')) failures.push(`${viewport.name} DWARF Mini tracked discount destination changed`);
+        if (!miniText.includes('automatic 5% discount') || !miniText.includes('No manual code entry is required')) failures.push(`${viewport.name} DWARF Mini automatic redemption instructions missing`);
+      }
+      if (path === '/reviews/entries/draco-first-look.html') {
+        const dracoLink = page.locator('a[data-affiliate="dwarflab"]');
+        const dracoHref = await dracoLink.getAttribute('href');
+        const dracoText = await page.locator('main').innerText();
+        if (!dracoHref.includes('clickref=oaj_draco_firstlook') || !dracoHref.includes('www.dwarflab.com%2F%3Faff%3D510')) failures.push(`${viewport.name} DRACO general tracked shopping destination changed`);
+        if (!dracoText.includes('DRACO and accessories are excluded')) failures.push(`${viewport.name} DRACO OAJ5 exclusion missing`);
+      }
       if (path === '/affiliate-links.html') {
         if (!state.title.includes('Discount Codes')) failures.push(`${viewport.name} affiliate page title does not match discount-code intent`);
-        if (!(await page.locator('#dwarflab-code').textContent()).includes('OAJ5')) failures.push(`${viewport.name} DWARFLAB reader code missing`);
+        const dwarfOffer = page.locator('.affiliate-offer-card').filter({ hasText: 'DWARFLAB' }).first();
+        const dwarfOfferText = await dwarfOffer.innerText();
+        const dwarfLink = dwarfOffer.locator('a[data-affiliate="dwarflab"]');
+        const dwarfHref = await dwarfLink.getAttribute('href');
+        if (!dwarfOfferText.includes('OAJ5') || !dwarfOfferText.includes('automatically applied') || !dwarfOfferText.includes('no manual code entry')) failures.push(`${viewport.name} DWARFLAB automatic redemption instructions missing`);
+        if (await page.locator('#dwarflab-code, [data-copy-target="dwarflab-code"], .copy-code-button').count()) failures.push(`${viewport.name} DWARFLAB standalone copy-code control should be absent`);
+        if ((await dwarfLink.innerText()).trim() !== 'Get 5% off at DWARFLAB') failures.push(`${viewport.name} DWARFLAB offer button text changed`);
+        if (!dwarfHref.includes('clickref=oaj_discounts') || !dwarfHref.includes('www.dwarflab.com%2Fdiscount%2FOAJ5%3Faff%3D510')) failures.push(`${viewport.name} DWARFLAB discount tracking destination changed`);
         if (!(await page.locator('a[data-affiliate="move-shoot-move"]').getAttribute('href')).includes('aff=735')) failures.push(`${viewport.name} Move Shoot Move affiliate tracking parameter changed`);
         if (!(await page.locator('.affiliate-offer-card').filter({ hasText: 'Move Shoot Move 5% reader discount' }).count())) failures.push(`${viewport.name} Move Shoot Move 5% reader offer missing from reader offers`);
         if (!(await page.locator('a[data-affiliate="zwo"]').getAttribute('href')).includes('lnk.rise-ai.com/bhh7JkFpRyk61gs')) failures.push(`${viewport.name} Seestar referral destination changed`);
@@ -46,11 +68,7 @@ const { chromium } = require('playwright');
     }
     if (viewport.name === 'mobile') {
       await page.goto('http://127.0.0.1:4173/affiliate-links.html', { waitUntil: 'domcontentloaded' });
-      await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-      await page.locator('[data-copy-target="dwarflab-code"]').click();
-      const copiedCode = await page.evaluate(() => navigator.clipboard.readText());
-      if (copiedCode !== 'OAJ5') failures.push(`mobile affiliate code copy failed: ${copiedCode}`);
-      if (!(await page.locator('.copy-status').first().textContent()).includes('copied')) failures.push('mobile copy button did not announce success');
+      if (await page.locator('#dwarflab-code, [data-copy-target="dwarflab-code"], .copy-code-button').count()) failures.push('mobile DWARFLAB copy-code control should be absent');
       await page.goto('http://127.0.0.1:4173/reviews.html', { waitUntil: 'domcontentloaded' });
       await page.locator('#mobile-menu-button').click();
       const expanded = await page.locator('#mobile-menu-button').getAttribute('aria-expanded');
@@ -100,5 +118,5 @@ const { chromium } = require('playwright');
     console.error(failures.map(x => `FAIL ${x}`).join('\n'));
     process.exit(1);
   }
-  console.log(`PASS: ${urls.length} pages at mobile and desktop widths; affiliate offer labels, code copy, canonical/indexing, links, menu, cookie rejection and image accessibility.`);
+  console.log(`PASS: ${urls.length} pages at mobile and desktop widths; affiliate offer labels, DWARFLAB automatic discount links and instructions, canonical/indexing, menu, cookie rejection and image accessibility.`);
 })().catch(error => { console.error(error); process.exit(1); });
