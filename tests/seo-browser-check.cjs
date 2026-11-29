@@ -1,9 +1,10 @@
 const { chromium } = require('playwright');
 
 (async () => {
-  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || undefined, headless: true, args: ['--no-sandbox'] });
   const urls = [
     '/reviews.html',
+    '/affiliate-links.html',
     '/reviews/entries/draco-first-look.html',
     '/reviews/entries/seestar-s30-plus-first-look.html',
     '/reviews/entries/death-valley-observatories-interview.html',
@@ -33,8 +34,22 @@ const { chromium } = require('playwright');
       if (state.documentWidth > state.viewport + 1) failures.push(`${viewport.name} ${path}: horizontal overflow ${state.documentWidth}px > ${state.viewport}px`);
       if (state.imagesMissingAlt) failures.push(`${viewport.name} ${path}: ${state.imagesMissingAlt} image(s) missing alt`);
       if (state.brokenImages.length) failures.push(`${viewport.name} ${path}: broken images ${state.brokenImages.join(', ')}`);
+      if (path === '/affiliate-links.html') {
+        if (!state.title.includes('Discount Codes')) failures.push(`${viewport.name} affiliate page title does not match discount-code intent`);
+        if (!(await page.locator('#dwarflab-code').textContent()).includes('OAJ5')) failures.push(`${viewport.name} DWARFLAB reader code missing`);
+        if (!(await page.locator('a[data-affiliate="move-shoot-move"]').getAttribute('href')).includes('aff=735')) failures.push(`${viewport.name} Move Shoot Move affiliate tracking parameter changed`);
+        if (!(await page.locator('a[data-affiliate="zwo"]').getAttribute('href')).includes('lnk.rise-ai.com/bhh7JkFpRyk61gs')) failures.push(`${viewport.name} Seestar referral destination changed`);
+        if (!(await page.locator('.affiliate-standard-card').count())) failures.push(`${viewport.name} standard affiliates not separated from reader offers`);
+        if (await page.locator('.offer-rating, [itemtype*="Review"], [itemtype*="AggregateRating"]').count()) failures.push(`${viewport.name} unsupported offer or review ratings found`);
+      }
     }
     if (viewport.name === 'mobile') {
+      await page.goto('http://127.0.0.1:4173/affiliate-links.html', { waitUntil: 'domcontentloaded' });
+      await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+      await page.locator('[data-copy-target="dwarflab-code"]').click();
+      const copiedCode = await page.evaluate(() => navigator.clipboard.readText());
+      if (copiedCode !== 'OAJ5') failures.push(`mobile affiliate code copy failed: ${copiedCode}`);
+      if (!(await page.locator('.copy-status').first().textContent()).includes('copied')) failures.push('mobile copy button did not announce success');
       await page.goto('http://127.0.0.1:4173/reviews.html', { waitUntil: 'domcontentloaded' });
       await page.locator('#mobile-menu-button').click();
       const expanded = await page.locator('#mobile-menu-button').getAttribute('aria-expanded');
@@ -74,10 +89,15 @@ const { chromium } = require('playwright');
   const referral = noJs.locator('a[href="https://www.seestar.com?referralCode=FAKAdzqii1d"]');
   if (!(await referral.count())) failures.push('Seestar referral URL changed or missing');
   if (!(await referral.getAttribute('rel') || '').includes('sponsored')) failures.push('Seestar referral rel=sponsored missing');
+  await noJs.goto('http://127.0.0.1:4173/affiliate-links.html', { waitUntil: 'domcontentloaded' });
+  if (!(await noJs.locator('link[rel="canonical"]').getAttribute('href')).endsWith('/affiliate-links.html')) failures.push('affiliate canonical URL changed or missing');
+  if (!(await noJs.locator('meta[name="robots"]').getAttribute('content')).includes('index')) failures.push('affiliate page indexing directive changed');
+  if (!(await noJs.locator('text=registration is required first').count())) failures.push('Seestar account-registration condition missing without JavaScript');
+  if (!(await noJs.locator('text=does not contain the specific reader discount code').count())) failures.push('Move Shoot Move offer limitation missing without JavaScript');
   await browser.close();
   if (failures.length) {
     console.error(failures.map(x => `FAIL ${x}`).join('\n'));
     process.exit(1);
   }
-  console.log(`PASS: ${urls.length} pages at mobile and desktop widths; menu, cookie rejection, server-rendered links, referral disclosure and image accessibility.`);
+  console.log(`PASS: ${urls.length} pages at mobile and desktop widths; affiliate offer labels, code copy, canonical/indexing, links, menu, cookie rejection and image accessibility.`);
 })().catch(error => { console.error(error); process.exit(1); });
