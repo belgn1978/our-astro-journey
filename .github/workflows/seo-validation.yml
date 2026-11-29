@@ -57,8 +57,8 @@ jobs:
             npx lighthouse "http://127.0.0.1:4173/$page" --quiet --form-factor=mobile --only-categories=performance,accessibility,seo --output=json --output-path="/tmp/oaj-lighthouse/branch-$slug.json" --chrome-path="$CHROME_BIN" --chrome-flags="--headless --no-sandbox"
           done
           for page in affiliate-links.html; do
-            npx lighthouse "https://ourastrojourney.co.uk/$page" --quiet --form-factor=desktop --only-categories=performance,accessibility,seo --output=json --output-path="/tmp/oaj-lighthouse/live-desktop-$page.json" --chrome-path="$CHROME_BIN" --chrome-flags="--headless --no-sandbox"
-            npx lighthouse "http://127.0.0.1:4173/$page" --quiet --form-factor=desktop --only-categories=performance,accessibility,seo --output=json --output-path="/tmp/oaj-lighthouse/branch-desktop-$page.json" --chrome-path="$CHROME_BIN" --chrome-flags="--headless --no-sandbox"
+            npx lighthouse "https://ourastrojourney.co.uk/$page" --quiet --preset=desktop --only-categories=performance,accessibility,seo --output=json --output-path="/tmp/oaj-lighthouse/live-desktop-$page.json" --chrome-path="$CHROME_BIN" --chrome-flags="--headless --no-sandbox"
+            npx lighthouse "http://127.0.0.1:4173/$page" --quiet --preset=desktop --only-categories=performance,accessibility,seo --output=json --output-path="/tmp/oaj-lighthouse/branch-desktop-$page.json" --chrome-path="$CHROME_BIN" --chrome-flags="--headless --no-sandbox"
           done
           node - <<'JS'
           const fs = require('fs');
