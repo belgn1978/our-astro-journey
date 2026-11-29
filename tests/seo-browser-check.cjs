@@ -38,6 +38,7 @@ const { chromium } = require('playwright');
         if (!state.title.includes('Discount Codes')) failures.push(`${viewport.name} affiliate page title does not match discount-code intent`);
         if (!(await page.locator('#dwarflab-code').textContent()).includes('OAJ5')) failures.push(`${viewport.name} DWARFLAB reader code missing`);
         if (!(await page.locator('a[data-affiliate="move-shoot-move"]').getAttribute('href')).includes('aff=735')) failures.push(`${viewport.name} Move Shoot Move affiliate tracking parameter changed`);
+        if (!(await page.locator('.affiliate-offer-card').filter({ hasText: 'Move Shoot Move 5% reader discount' }).count())) failures.push(`${viewport.name} Move Shoot Move 5% reader offer missing from reader offers`);
         if (!(await page.locator('a[data-affiliate="zwo"]').getAttribute('href')).includes('lnk.rise-ai.com/bhh7JkFpRyk61gs')) failures.push(`${viewport.name} Seestar referral destination changed`);
         if (!(await page.locator('.affiliate-standard-card').count())) failures.push(`${viewport.name} standard affiliates not separated from reader offers`);
         if (await page.locator('.offer-rating, [itemtype*="Review"], [itemtype*="AggregateRating"]').count()) failures.push(`${viewport.name} unsupported offer or review ratings found`);
@@ -93,7 +94,7 @@ const { chromium } = require('playwright');
   if (!(await noJs.locator('link[rel="canonical"]').getAttribute('href')).endsWith('/affiliate-links.html')) failures.push('affiliate canonical URL changed or missing');
   if (!(await noJs.locator('meta[name="robots"]').getAttribute('content')).includes('index')) failures.push('affiliate page indexing directive changed');
   if (!(await noJs.locator('text=registration is required first').count())) failures.push('Seestar account-registration condition missing without JavaScript');
-  if (!(await noJs.locator('text=do not contain the specific reader discount code').count())) failures.push('Move Shoot Move offer limitation missing without JavaScript');
+  if (!(await noJs.locator('text=Move Shoot Move 5% reader discount').count())) failures.push('Move Shoot Move 5% reader offer missing without JavaScript');
   await browser.close();
   if (failures.length) {
     console.error(failures.map(x => `FAIL ${x}`).join('\n'));
