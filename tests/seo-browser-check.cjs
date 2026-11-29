@@ -93,7 +93,7 @@ const { chromium } = require('playwright');
   if (!(await noJs.locator('link[rel="canonical"]').getAttribute('href')).endsWith('/affiliate-links.html')) failures.push('affiliate canonical URL changed or missing');
   if (!(await noJs.locator('meta[name="robots"]').getAttribute('content')).includes('index')) failures.push('affiliate page indexing directive changed');
   if (!(await noJs.locator('text=registration is required first').count())) failures.push('Seestar account-registration condition missing without JavaScript');
-  if (!(await noJs.locator('text=does not contain the specific reader discount code').count())) failures.push('Move Shoot Move offer limitation missing without JavaScript');
+  if (!(await noJs.locator('text=do not contain the specific reader discount code').count())) failures.push('Move Shoot Move offer limitation missing without JavaScript');
   await browser.close();
   if (failures.length) {
     console.error(failures.map(x => `FAIL ${x}`).join('\n'));
