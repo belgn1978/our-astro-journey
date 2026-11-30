@@ -25,7 +25,6 @@ beforeHeaderHtml: ""
 footerHtml: ""
 bodyEndHtml: ""
 ---
-
 <main class="wrap">
 <img class="logo" src="/assets/images/branding/logo.png" alt="Our Astro Journey logo" width="1408" height="768">
 <h1>Join Our Astro Journey</h1>

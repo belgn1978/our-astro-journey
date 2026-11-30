@@ -128,10 +128,7 @@ bodyEndHtml: "
 
   \  "
 ---
-
-    
-
-    <main id="page-main" role="main">
+<main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Gallery</h1>
@@ -146,8 +143,6 @@ bodyEndHtml: "
             <a href="#dwarf-mini-images">DWARF Mini images</a>
           </nav>
         </div>
-
-
       <section>
         <div class="content-wrapper">
           <div class="gallery-page-grid">
@@ -167,8 +162,6 @@ bodyEndHtml: "
               <a class="button button-secondary" href="./hubble-gallery.html">See project images</a>
             </article>
           </div>
-
-
           <div class="session-container" id="dwarf-mini-images">
             <h2 class="section-subheading">DWARF Mini images</h2>
             <p>These images were captured with the DWARF Mini. M31 (the Andromeda Galaxy) was captured as a mosaic, and the Elephant’s Trunk Nebula (IC 1396) is a multi-night mega-stack.</p>
@@ -205,7 +198,6 @@ bodyEndHtml: "
               </div>
             </div>
           </div>
-
           <div class="session-container">
             <h3 class="section-subheading">Recent favourites</h3>
             <p>These examples show what beginners can capture while learning framing, focus, and processing. For equipment context and buying notes, visit our <a href="./reviews.html">telescope reviews</a> and <a href="./affiliate-links.html">smart telescope discounts page</a>.</p>
@@ -230,7 +222,6 @@ bodyEndHtml: "
               </div>
             </div>
           </div>
-
           <article class="feature-card">
             <h2>Related beginner guides</h2>
             <ul class="resource-list">
@@ -243,5 +234,4 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
-
     

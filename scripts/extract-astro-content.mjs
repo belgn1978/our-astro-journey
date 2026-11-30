@@ -82,7 +82,21 @@ for (const file of files) {
   bodyHtml = bodyHtml.replace(header, '').replace(backdrop, '');
   const withoutHeaderLead = headerIndex < 0 ? bodyHtml : bodyHtml.slice(beforeHeaderHtml.length);
   const adjustedFooterIndex = footer ? withoutHeaderLead.indexOf(footer) : -1;
-  const mainHtml = adjustedFooterIndex < 0 ? withoutHeaderLead : withoutHeaderLead.slice(0, adjustedFooterIndex);
+  // Markdown treats raw HTML indented by four spaces as a code block. These
+  // documents are HTML content entries, so discard only outer leading
+  // whitespace while retaining all page markup and its internal indentation.
+  let mainHtml = (adjustedFooterIndex < 0 ? withoutHeaderLead : withoutHeaderLead.slice(0, adjustedFooterIndex)).trimStart();
+  const preservedPre = [];
+  mainHtml = mainHtml.replace(/<pre\b[^>]*>[\s\S]*?<\/pre\s*>/gi, (block) => {
+    const marker = `\u0000OAJPRE${preservedPre.length}\u0000`;
+    preservedPre.push(block);
+    return marker;
+  });
+  // Markdown's raw-HTML block ends at a blank line. Collapse only inter-block
+  // blank lines so the source HTML is compiled as one Astro Content body;
+  // preserve preformatted code and all in-block whitespace.
+  mainHtml = mainHtml.replace(/\n[ \t]*\n+/g, '\n');
+  mainHtml = mainHtml.replace(/\u0000OAJPRE(\d+)\u0000/g, (_, index) => preservedPre[Number(index)]);
   const bodyEndHtml = adjustedFooterIndex < 0 ? '' : withoutHeaderLead.slice(adjustedFooterIndex + footer.length);
 
   const id = entryId(route);

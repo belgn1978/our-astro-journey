@@ -162,16 +162,12 @@ bodyEndHtml: "
 
   \  "
 ---
-
-    
-
-    <main id="page-main" role="main">
+<main id="page-main" role="main">
       <section class="page-hero rev-hero">
         <div class="content-wrapper">
           <h1 class="rev-heading section-heading">DwarfLabs Dwarf Mini Review</h1>
         </div>
       </section>
-
       <!-- repeatable content block: add class "rev-block--reverse" to flip which side rev-text/rev-img sit on -->
       <section class="rev-block">
         <div class="content-wrapper">
@@ -189,7 +185,6 @@ bodyEndHtml: "
           </div>
         </div>
       </section>
-
       <section class="rev-specs">
         <div class="content-wrapper">
           <h2 class="rev-subheading section-subheading">Specs and what they mean for you</h2>
@@ -348,7 +343,6 @@ bodyEndHtml: "
               <p>A few things I hope to see one day.</p>
               <p>On the first attempt, I didn't capture enough images, and the second time I was in the wrong filter mode.</p>
               <p>Now, I'm not sure whether you can upload your images over multiple nights, so that may be my mistake. However, using the wrong filter was definitely my mistake.</p>
-
             </div>
             <!-- <div class="rev-img" aria-hidden="true"></div> -->
           </div>
@@ -420,5 +414,4 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
-
     

@@ -189,10 +189,7 @@ bodyEndHtml: "
 
   \  "
 ---
-
-    
-
-    <main id="page-main" role="main">
+<main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Solar Eclipse Safety And Imaging Guide</h1>
@@ -215,8 +212,6 @@ bodyEndHtml: "
             <a href="./affiliate-links.html">Discounts & links</a>
           </nav>
         </div>
-
-
       <section>
         <div class="content-wrapper feature-card-grid guide-card-grid">
           <h2 class="section-subheading">Solar eclipse safety essentials</h2>
@@ -225,7 +220,6 @@ bodyEndHtml: "
             <p>The total solar eclipse of 12 August 2026 crossed Greenland, Iceland, and northern Spain. Across much of the UK it was seen as a late-day partial eclipse, making a clear western horizon especially important.</p>
             <p>That event is now part of the site's observing archive, but the safety and imaging guidance on this page is deliberately evergreen and applies to future partial, annular, and total solar eclipses.</p>
           </article>
-
           <article class="feature-card">
             <h3>Fast checklist</h3>
             <ul class="guide-list">
@@ -236,7 +230,6 @@ bodyEndHtml: "
               <li>Pick one or two safe household experiments for children or first-time observers.</li>
             </ul>
           </article>
-
           <article class="feature-card">
             <h3>Non-negotiable eye safety</h3>
             <ul class="guide-list">
@@ -247,7 +240,6 @@ bodyEndHtml: "
               <li>The only unaided-eye exception is totality, and only inside the path of totality when the Sun's bright face is completely covered.</li>
             </ul>
           </article>
-
           <article class="feature-card">
             <h3>When filters stay on</h3>
             <ul class="guide-list">
@@ -258,7 +250,6 @@ bodyEndHtml: "
             </ul>
             <p>For cameras and telescopes, only remove the solar filter during totality if you are truly inside the totality track and you have rehearsed that step.</p>
           </article>
-
           <article class="feature-card">
             <h3>Safe solar filters for optics</h3>
             <p>For camera lenses, binoculars, spotting scopes, and telescopes, the solar filter must be attached securely over the front opening so sunlight is reduced before it enters the optics.</p>
@@ -270,7 +261,6 @@ bodyEndHtml: "
             </ul>
             <p>Planning a solar or lunar pass of the International Space Station? Use our <a href="./iss-transit-planner.html">ISS transit planner</a> to find your coordinates and prepare for predictions. Solar-transit imaging requires the appropriate front-mounted solar filter.</p>
           </article>
-
           <article class="feature-card">
             <h3>Phones and simple imaging</h3>
             <p>A phone camera also needs a proper solar filter during the partial phases. The screen is not a protective filter, and digital zoom does not make an unfiltered image safe.</p>
@@ -281,7 +271,6 @@ bodyEndHtml: "
               <li>Inside totality, remove the phone filter only during totality if you want corona or landscape shots.</li>
             </ul>
           </article>
-
           <article class="feature-card">
             <h3>Imaging totality without missing it</h3>
             <p>Totality is much dimmer than the filtered partial phases, so it needs a different plan. The safest beginner approach is to keep it simple and avoid overcomplicated capture routines.</p>
@@ -292,7 +281,6 @@ bodyEndHtml: "
               <li>Take a few frames, then stop and look up.</li>
             </ul>
           </article>
-
           <article class="feature-card guide-experiment-card">
             <h3>Five simple household experiments</h3>
             <ol class="guide-list guide-numbered-list">
@@ -303,7 +291,6 @@ bodyEndHtml: "
               <li>Shadow-shape challenge: put jar lids, cups, or coins on white card and trace how their shadows sharpen and change as the eclipse progresses.</li>
             </ol>
           </article>
-
           <article class="feature-card guide-red-flags-card">
             <h3>Red flags</h3>
             <ul class="guide-list">
@@ -313,7 +300,6 @@ bodyEndHtml: "
               <li>Any rear-mounted eyepiece solar filter.</li>
             </ul>
           </article>
-
           <article class="feature-card">
             <h3>Related beginner pages</h3>
             <ul class="guide-list">
@@ -325,5 +311,4 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
-
     

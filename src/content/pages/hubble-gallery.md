@@ -134,10 +134,7 @@ bodyEndHtml: "
 
   \  "
 ---
-
-    
-
-    <main id="page-main" role="main">
+<main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Hubble Gallery</h1>
@@ -151,8 +148,6 @@ bodyEndHtml: "
             <a href="./hubble-gallery.html" aria-current="page">Hubble</a>
           </nav>
         </div>
-
-
       <section>
         <div class="content-wrapper">
           <div class="session-container">
@@ -181,7 +176,6 @@ bodyEndHtml: "
               </div>
             </div>
           </div>
-
           <article class="feature-card">
             <h2>Related beginner deep-sky pages</h2>
             <ul class="resource-list">
@@ -195,5 +189,4 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
-
     

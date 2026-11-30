@@ -33,8 +33,7 @@ bodyEndHtml: |2-
       <script src="./assets/js/main.js?v=20260918-catalogue1"></script><script src="./assets/js/target-data.js?v=20260918-1"></script><script src="./assets/js/target-data-messier.js?v=20260918-1"></script><script src="./assets/js/target-data-messier-extra.js?v=20260918-1"></script><script src="./assets/js/target-data-notable.js?v=20260918-1"></script><script src="./assets/js/target-catalogue.js?v=20260918-1"></script>
     <div style="text-align:center;padding:1rem"><button type="button" class="footer-cookie-settings" data-cookie-settings>Cookie settings</button></div><script>document.addEventListener("click",function(e){var b=e.target.closest("[data-cookie-settings]");if(b&&window.OAJCookiePreferences){window.OAJCookiePreferences.show();}});</script>
 ---
-
-    <main id="page-main">
+<main id="page-main">
       <section class="page-hero catalogue-hero"><div class="content-wrapper"><nav class="catalogue-breadcrumbs" aria-label="Breadcrumb"><a href="./targets.html">Target catalogue</a><span aria-hidden="true">/</span><span id="category-breadcrumb">Targets</span></nav><p class="eyebrow">Target catalogue</p><h1 id="category-title" class="section-heading">All targets</h1><p id="category-description" class="section-intro">Search and filter the catalogue.</p></div></section>
       <section><div class="content-wrapper"><div class="catalogue-location-panel compact"><div><strong id="location-summary">General northern-sky view</strong><p>Set a location for maximum altitude and visibility guidance.</p></div><button type="button" class="button button-secondary" data-open-location>Change location</button></div>
         <div id="target-filters" class="target-filters" role="search">

@@ -196,10 +196,7 @@ bodyEndHtml: "
 
   \  "
 ---
-
-    
-
-    <main id="page-main" role="main">
+<main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Hubble &amp; JWST Image Data Library</h1>
@@ -215,8 +212,6 @@ bodyEndHtml: "
             <a href="./hubble-jwst-fits-downloader.html" aria-current="page">Hubble & JWST data</a>
           </nav>
         </div>
-
-
       <section aria-label="Three-filter Hubble starter dataset">
         <div class="content-wrapper">
           <article class="feature-card">
@@ -254,7 +249,6 @@ bodyEndHtml: "
           </div>
         </div>
       </section>
-
       <section id="finder-tool" aria-labelledby="finder-tool-heading">
         <div class="content-wrapper">
           <h2 id="finder-tool-heading" class="visually-hidden">Search the archive</h2>
@@ -298,7 +292,6 @@ bodyEndHtml: "
               <p id="finder-status" class="finder-status" role="status" aria-live="polite"></p>
             </form>
           </div>
-
           <div id="finder-basket" class="finder-basket" hidden>
             <div class="basket-header">
               <h2 class="basket-heading">Your processing FITS</h2>
@@ -328,11 +321,9 @@ bodyEndHtml: "
               <input id="science-file" type="file" accept=".fits,.fit,.fts" />
             </details>
           </div>
-
           <div id="finder-results" class="finder-results" aria-live="polite"></div>
         </div>
       </section>
-
       <section id="finder-about" aria-labelledby="finder-about-heading">
         <div class="content-wrapper">
           <h2 class="section-heading" id="finder-about-heading">What is the Hubble &amp; JWST Image Data Downloader?</h2>
@@ -382,7 +373,6 @@ bodyEndHtml: "
           </div>
         </div>
       </section>
-
       <section id="finder-faq" aria-labelledby="finder-faq-heading">
         <div class="content-wrapper">
           <h2 class="section-heading" id="finder-faq-heading">Frequently asked questions</h2>
@@ -447,5 +437,4 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
-
     

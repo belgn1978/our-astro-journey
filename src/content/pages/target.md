@@ -31,6 +31,5 @@ bodyEndHtml: |2-
       <script src="./assets/js/main.js?v=20260918-catalogue1"></script><script src="./assets/js/target-data.js?v=20260918-1"></script><script src="./assets/js/target-data-messier.js?v=20260918-1"></script><script src="./assets/js/target-data-messier-extra.js?v=20260918-1"></script><script src="./assets/js/target-data-notable.js?v=20260918-1"></script><script src="./assets/js/target-catalogue.js?v=20260921-fov1"></script>
     <div style="text-align:center;padding:1rem"><button type="button" class="footer-cookie-settings" data-cookie-settings>Cookie settings</button></div><script>document.addEventListener("click",function(e){var b=e.target.closest("[data-cookie-settings]");if(b&&window.OAJCookiePreferences){window.OAJCookiePreferences.show();}});</script>
 ---
-
-    <main id="page-main"><div id="target-detail" aria-live="polite"></div></main><div id="location-dialog-host"></div>
+<main id="page-main"><div id="target-detail" aria-live="polite"></div></main><div id="location-dialog-host"></div>
     

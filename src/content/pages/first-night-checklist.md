@@ -129,10 +129,7 @@ bodyEndHtml: "
 
   \  "
 ---
-
-    
-
-    <main id="page-main" role="main">
+<main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">First Night Astronomy Checklist</h1>
@@ -155,12 +152,9 @@ bodyEndHtml: "
             <a href="./affiliate-links.html">Discounts & links</a>
           </nav>
         </div>
-
-
       <section>
         <div class="content-wrapper feature-card-grid guide-card-grid">
           <h2 class="section-subheading">Checklist</h2>
-
           <article class="feature-card">
             <h3>1. Before sunset</h3>
             <ul class="guide-list">
@@ -170,7 +164,6 @@ bodyEndHtml: "
               <li>Pick one realistic target only.</li>
             </ul>
           </article>
-
           <article class="feature-card">
             <h3>2. Location and conditions</h3>
             <ul class="guide-list">
@@ -180,7 +173,6 @@ bodyEndHtml: "
               <li>Set up on stable ground.</li>
             </ul>
           </article>
-
           <article class="feature-card">
             <h3>3. Setup and alignment</h3>
             <ul class="guide-list">
@@ -190,7 +182,6 @@ bodyEndHtml: "
               <li>Take a test frame before committing to a long capture.</li>
             </ul>
           </article>
-
           <article class="feature-card">
             <h3>4. Capture routine</h3>
             <ul class="guide-list">
@@ -200,7 +191,6 @@ bodyEndHtml: "
               <li>Save one original frame and one edited version.</li>
             </ul>
           </article>
-
           <article class="feature-card">
             <h3>5. End-of-session notes</h3>
             <ul class="guide-list">
@@ -210,7 +200,6 @@ bodyEndHtml: "
               <li>What did you do well that you should repeat?</li>
             </ul>
           </article>
-
           <article class="feature-card guide-red-flags-card">
             <h3>Red flag checklist</h3>
             <ul class="guide-list">
@@ -220,7 +209,6 @@ bodyEndHtml: "
               <li>Changing many settings without logging changes.</li>
             </ul>
           </article>
-
           <article class="feature-card">
             <h3>What to do after your first session</h3>
             <p>Use the <a href="./beginner-learning-path.html">beginner astronomy and astrophotography learning path</a> to choose a sensible next step, from planning around conditions to building a repeatable routine.</p>
@@ -228,5 +216,4 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
-
     

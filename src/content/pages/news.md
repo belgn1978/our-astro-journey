@@ -147,10 +147,7 @@ bodyEndHtml: "
 
   \  "
 ---
-
-    
-
-    <main id="page-main" role="main">
+<main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Astronomy News & Night Sky Events</h1>
@@ -167,7 +164,6 @@ bodyEndHtml: "
             <p>Topics include lunar eclipse viewing, safe solar eclipse imaging, meteor shower peaks, Milky Way and galaxy season planning, deep-sky observing, and major crewed spaceflight events. Choose your hemisphere to see the targets most useful from your part of the world.</p>
             <p>Beginners often benefit from keeping a simple observation log with date, conditions, target, and outcome. Over a few months, this creates a practical guide tailored to your own location and equipment.</p>
           </article>
-
           <div class="calendar-wrapper">
             <div class="calendar-controls">
               <div class="month-navigation">
@@ -191,21 +187,18 @@ bodyEndHtml: "
                 <button type="button" class="view-btn" data-view="events" aria-pressed="false">Events</button>
               </div>
             </div>
-
             <div id="monthView">
               <div id="mobileUpcomingList" class="mobile-upcoming-list" aria-live="polite"></div>
               <div class="calendar-grid-container">
                 <div class="calendar-grid" id="calendarGrid"></div>
               </div>
             </div>
-
             <div id="eventsView" style="display: none;">
               <div class="events-sidebar">
                 <h2 class="events-heading"><i class="fas fa-star" aria-hidden="true"></i> Major Space & Astronomical Events</h2>
                 <div id="eventsList"></div>
               </div>
             </div>
-
             <div class="legend">
               <div class="legend-item">
                 <div class="legend-color eclipse"></div>
@@ -225,7 +218,6 @@ bodyEndHtml: "
               </div>
             </div>
           </div>
-
           <article class="feature-card">
             <h2>Plan each event with related pages</h2>
             <ul class="resource-list">
@@ -238,7 +230,6 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
-
     <div id="exportModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
       <div class="modal-content">
         <div class="modal-header">
@@ -258,5 +249,4 @@ bodyEndHtml: "
         </div>
       </div>
     </div>
-
     

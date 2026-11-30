@@ -7,7 +7,7 @@ Updated: 30 November 2026
 - Work is isolated on `astro-migration`. The migration branch contains production `main` commit `1adff0e233cde9a27018bd8a84d9f959af378539` as an ancestor; the Actions workflow now rejects a build if it falls behind `main`.
 - Production, its GitHub Pages deployment, DNS, IONOS configuration and live Content Control have not been modified.
 - The original inventory count of 38 `.html` files was reconciled: 36 were public routes; `src/content/home-rest.html` and `src/content/dvo-main.html` were internal fragments from the early prototype, not omitted pages. Those fragments are removed. The complete homepage and DVO interview remain in the public route inventory.
-- Full-document passthrough routes were replaced by Astro static routes, a typed content collection with page, article, tool, guide, legal and gallery collections, a shared Astro layout, and reusable navigation/footer components. The existing public page head markup and rich body HTML are kept in collection entries to preserve SEO, page-specific scripts, visual identity and astronomy image detail while the framework owns route generation and page assembly.
+- Full-document passthrough routes were replaced by Astro static routes, a typed content collection with page, article, tool, guide, legal and gallery collections, a shared Astro layout, and reusable navigation/footer components. Each page entry is compiled through Astro's Markdown `Content` renderer; the source's rich HTML fragments remain the authored content so page-specific scripts, visual identity and astronomy image detail are retained. The extractor safely removes only inter-block blank lines needed for Markdown's raw-HTML parsing and preserves `<pre>` blocks byte-for-byte.
 - The build produces 34 Astro prerendered HTML files plus the two nested review index documents at their existing directory/index paths, for 36 public HTML documents total. All assets, download files, sitemap, production `robots.txt` and `CNAME` are copied into the build.
 - The source HTML remains the synchronization input for content entries. Every build refreshes the entries first, so a future Content Control page update that changes a source `.html` file is reflected in the Astro output. No Content Control application or server-side code has been changed.
 
@@ -15,10 +15,11 @@ Updated: 30 November 2026
 
 - `npm ci` and `npm run build` pass.
 - Source and generated SEO validation each report 36 HTML pages, 189 sitemap URLs, 27 structured-data blocks, 91 image alt-text checks, and zero errors or warnings.
-- A page parity check passes across all 36 pages for headings, links, images and alt text, script sources, JSON-LD and body attributes.
+- A page parity check passes across all 36 pages for headings, links, images and alt text, script sources, JSON-LD and body attributes after rendering the collection entries with Astro's `Content` component.
+- The live production comparison passed across all 36 public pages against the latest repository snapshot: titles, meta tags, canonical/resource links, anchors, image sources/alt text, scripts and headings matched.
 - The existing Hubble/FITS regression test passes.
 - The preview server returns `401` without credentials and `200` with credentials. Both responses include `X-Robots-Tag: noindex, nofollow, noarchive` and `Cache-Control: no-store`.
-- Browser binary downloads are blocked in this workspace. Full Playwright, Axe, interactive-tool and Lighthouse runs are configured for GitHub Actions; results must be reviewed after the next branch run.
+- Browser binary downloads are blocked in this execution workspace (Playwright CDN returned HTTP 403). Full Playwright, Axe, interactive-tool and Lighthouse runs are configured for GitHub Actions; the current remote run is in progress and results must be reviewed before marking those checks complete.
 
 ## Next verification gates
 
@@ -26,7 +27,7 @@ Updated: 30 November 2026
 - Compare Axe findings from the current source and Astro output across all public routes. Fix migration-only regressions and record pre-existing findings separately.
 - Run three-repeat Lighthouse medians for representative home, interview and tool pages using identical local static-server settings for source versus Astro. Measure production separately and record its GitHub Pages cache/compression headers; the previous one-run local-preview comparison was not equivalent to production hosting.
 - Verify QR, affiliate, campaign and Analytics consent behaviour in the protected staging copy. Staging disables Analytics and outbound tracked actions; production output keeps the existing code.
-- Investigate the Content Control publishing flow in an isolated fixture. Its dashboard/server code is not in this website repository; changes to the live dashboard, IONOS, PHP, MariaDB and credentials remain prohibited.
+- An isolated source-publishing fixture was exercised: a temporary HTML page edit was picked up by the extractor/build, appeared in generated output, then the source was restored and rebuilt. This verifies the repository's current HTML-source synchronization contract. End-to-end authenticated publishing through Content Control is not verifiable from this repository because the dashboard/PHP source and deployment credentials are separate; its live infrastructure remains untouched.
 - Finish broader external-link, download, responsive, browser-console and security review. Add the production snapshot and rollback checks to the deployment runbook.
 
 ## Preview and deployment boundary

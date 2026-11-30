@@ -20,7 +20,7 @@ Baseline: current production source synced into the `astro-migration` branch on 
 
 ## Current build mapping
 
-Each public page has a typed Astro content entry with its route, page category, title, description, canonical URL, original head metadata, shared navigation/footer fragments, and body content. The reusable Astro layout owns the document shell and assembles each entry. Dedicated content collections expose articles, tools, guides, legal pages and galleries. Existing rich page markup is preserved in the collection body so the migration does not rewrite or degrade astronomy content. The two nested review index pages are emitted as directory indexes to preserve both slash and `.html` URLs.
+Each public page has a typed Astro content entry with its route, page category, title, description, canonical URL, original head metadata, shared navigation/footer fragments, and body content. The reusable Astro layout owns the document shell and assembles each entry; Astro's `Content` renderer compiles each Markdown entry. Dedicated content collections expose articles, tools, guides, legal pages and galleries. Existing rich page markup is preserved inside the collection body so the migration does not rewrite or degrade astronomy content. The two nested review index pages are emitted as directory indexes to preserve both slash and `.html` URLs.
 
 The extractor reads the current production HTML source and refreshes collection entries before every build. A parity check compares all 36 source and generated pages for headings, navigation and other links, image sources and alternative text, scripts, structured data, and body attributes. The 189 sitemap entries are checked separately against the emitted route templates.
 

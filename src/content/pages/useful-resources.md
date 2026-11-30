@@ -154,10 +154,7 @@ bodyEndHtml: "
 
   \  "
 ---
-
-    
-
-    <main id="page-main" role="main">
+<main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Useful Resources</h1>
@@ -176,8 +173,6 @@ bodyEndHtml: "
             <a href="./affiliate-links.html">Discounts & links</a>
           </nav>
         </div>
-
-
       <section>
         <div class="content-wrapper resource-sections">
           <h2 class="section-subheading">Beginner astronomy learning hub</h2>
@@ -191,7 +186,6 @@ bodyEndHtml: "
               <span class="resource-download-note">Includes UK-oriented tips and five simple eclipse experiments.</span>
             </div>
           </article>
-
           <article class="feature-card resource-card">
             <h3>New beginner route pages</h3>
             <p>Use these practical pages as a connected starter system rather than jumping around randomly.</p>
@@ -204,7 +198,6 @@ bodyEndHtml: "
               <li><a href="./how-we-test-gear.html">How we test gear</a> for transparency on review criteria.</li>
             </ul>
           </article>
-
           <article class="feature-card resource-card">
             <h3>YouTube channels worth following</h3>
             <p>These creators are beginner-friendly and cover imaging, equipment choices, and processing workflows.</p>
@@ -215,7 +208,6 @@ bodyEndHtml: "
               <li><a href="https://www.youtube.com/@CuivTheLazyGeek" target="_blank" rel="noopener noreferrer">Cuiv, The Lazy Geek</a> - Deep-dive videos on gear, acquisition, and advanced processing concepts.</li>
             </ul>
           </article>
-
           <article class="feature-card resource-card">
             <h3>Free data for processing practice</h3>
             <p>These archives provide free astronomy datasets, often in FITS format, so you can practice stacking and processing. For Hubble and JWST specifically, our <a href="./hubble-jwst-fits-downloader.html">Hubble &amp; JWST Image Data Downloader</a> searches the official MAST archive and helps you pick the right files.</p>
@@ -228,7 +220,6 @@ bodyEndHtml: "
               <li><a href="https://www.sdss.org/dr18/" target="_blank" rel="noopener noreferrer">Sloan Digital Sky Survey (SDSS)</a> - Free calibrated imaging and spectroscopy datasets.</li>
             </ul>
           </article>
-
           <article class="feature-card resource-card">
             <h3>Free software tools</h3>
             <p>Solid free tools for calibration, stacking, image cleanup, and editing.</p>
@@ -240,7 +231,6 @@ bodyEndHtml: "
               <li><a href="https://stellarium.org/" target="_blank" rel="noopener noreferrer">Stellarium</a> - Free planetarium software for planning sessions and framing targets.</li>
             </ul>
           </article>
-
           <article class="feature-card resource-card">
             <h3>Note</h3>
             <p>Some archive portals are broad scientific repositories, so finding beginner-friendly targets can take a little time at first. This page will keep improving as we test more resources.</p>
@@ -249,5 +239,4 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
-
     

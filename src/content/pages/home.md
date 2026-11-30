@@ -213,9 +213,7 @@ bodyEndHtml: "
 
   \  "
 ---
-
-    
-    <main id="page-main" role="main">
+<main id="page-main" role="main">
       <section id="section-cta">
         <div class="cta-container">
           <img src="./assets/images/branding/hero-ing.jpg" alt="Night sky starfield background" class="cta-img" width="2400" height="1559">
@@ -229,7 +227,6 @@ bodyEndHtml: "
           </div>
         </div>
       </section>
-
     <section id="section-whats-new" class="feature-gallery-section">
       <div class="content-wrapper">
         <h2 class="section-heading">What's New</h2>
@@ -256,7 +253,6 @@ bodyEndHtml: "
         </div>
       </div>
     </section>
-
     <section id="section-about">
       <div class="content-wrapper">
         <h2 class="section-heading">Start Exploring the Site</h2>
@@ -325,7 +321,6 @@ bodyEndHtml: "
         </div>
       </div>
     </section>
-
     <section id="section-galleries" class="feature-gallery-section">
       <div class="content-wrapper">
         <h2 class="section-heading">Explore the Astrophotography Galleries</h2>
@@ -349,7 +344,6 @@ bodyEndHtml: "
         </div>
       </div>
     </section>
-
     <section id="support-oaj" class="oaj-support-section" aria-labelledby="support-oaj-heading">
       <div class="oaj-support-card">
         <h2 id="support-oaj-heading">Support Our Astro Journey</h2>
@@ -358,7 +352,5 @@ bodyEndHtml: "
         <span class="oaj-support-note">Optional one-time support via Ko-fi.</span>
       </div>
     </section>
-
   </main>
-
   

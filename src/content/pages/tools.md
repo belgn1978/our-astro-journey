@@ -119,17 +119,13 @@ bodyEndHtml: "
 
   \  "
 ---
-
-    
-
-    <main id="page-main">
+<main id="page-main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Astronomy Tools</h1>
           <p class="section-intro">Five free tools for choosing a target, planning an observing session, finding darker skies, catching an ISS transit, or working with public Hubble and JWST image data.</p>
         </div>
       </section>
-
       <section aria-labelledby="tools-heading">
         <div class="content-wrapper">
           <nav class="section-subnav" aria-label="Astronomy tools">
@@ -140,7 +136,6 @@ bodyEndHtml: "
             <a href="./iss-transit-planner.html">ISS transits</a>
             <a href="./hubble-jwst-fits-downloader.html?build=20260924e">Hubble &amp; JWST data</a>
           </nav>
-
           <h2 id="tools-heading" class="section-heading">Choose a tool</h2>
           <div class="feature-card-grid">
             <article class="feature-card tool-card">
@@ -171,7 +166,6 @@ bodyEndHtml: "
           </div>
         </div>
       </section>
-
       <section aria-labelledby="tools-help-heading">
         <div class="content-wrapper">
           <div class="feature-card">
@@ -182,5 +176,4 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
-
     

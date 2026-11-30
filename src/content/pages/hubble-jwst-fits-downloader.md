@@ -196,11 +196,7 @@ bodyEndHtml: |2-
       <script src="./assets/js/main.js?v=20260917-nav3"></script>
     <div style="text-align:center;padding:1rem"><button type="button" class="footer-cookie-settings" data-cookie-settings>Cookie settings</button></div><script>document.addEventListener("click",function(e){var b=e.target.closest("[data-cookie-settings]");if(b&&window.OAJCookiePreferences){window.OAJCookiePreferences.show();}});</script>
 ---
-
-
-    
-
-    <main id="page-main">
+<main id="page-main">
       <section class="maintenance-main">
         <div class="maintenance-card">
           <div class="maintenance-icon" aria-hidden="true">
@@ -218,5 +214,4 @@ bodyEndHtml: |2-
         </div>
       </section>
     </main>
-
     

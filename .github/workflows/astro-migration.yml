@@ -36,6 +36,8 @@ jobs:
         run: npm ci
       - name: Build the complete Astro site
         run: npm run build
+      - name: Verify content collection entries are current
+        run: npm run content:check
       - name: Verify source and Astro content collection parity
         run: python3 tests/astro-content-parity.py dist
       - name: Validate source and built site SEO, routes and local links
