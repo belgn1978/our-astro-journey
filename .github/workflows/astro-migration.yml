@@ -62,7 +62,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.x'
+          python-version: '3.12'
       - name: Install SEO image-validation dependency
         run: python3 -m pip install Pillow
       - name: Install project dependencies
@@ -76,10 +76,11 @@ jobs:
       - name: Prepare and validate an isolated production recovery snapshot
         run: |
           mkdir -p /tmp/oaj-production-source
+          mkdir -p /tmp/oaj-production-snapshot
           git archive 1adff0e233cde9a27018bd8a84d9f959af378539 | tar -x -C /tmp/oaj-production-source
-          node scripts/prepare-pages-site.mjs /tmp/oaj-production-source production-snapshot
-          python3 tests/seo-validation.py production-snapshot
-          python3 scripts/staging-server.py --directory production-snapshot --host 127.0.0.1 --port 4176 > /tmp/oaj-production-snapshot.log 2>&1 &
+          node scripts/prepare-pages-site.mjs /tmp/oaj-production-source /tmp/oaj-production-snapshot
+          python3 tests/seo-validation.py /tmp/oaj-production-snapshot
+          python3 scripts/staging-server.py --directory /tmp/oaj-production-snapshot --host 127.0.0.1 --port 4176 > /tmp/oaj-production-snapshot.log 2>&1 &
           echo $! > /tmp/oaj-production-snapshot.pid
           for attempt in $(seq 1 30); do
             if curl --fail --silent http://127.0.0.1:4176/ -o /dev/null; then break; fi
@@ -87,12 +88,13 @@ jobs:
           done
           test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:4176/)" = 200
           test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:4176/reviews/entries/)" = 200
-          test "$(cat production-snapshot/CNAME)" = 'ourastrojourney.co.uk'
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:4176/assets/css/styles.css)" = 200
+          test "$(cat /tmp/oaj-production-snapshot/CNAME)" = 'ourastrojourney.co.uk'
       - name: Store the recoverable current-production source snapshot
         uses: actions/upload-artifact@v4
         with:
           name: astro-production-source-snapshot
-          path: production-snapshot/
+          path: /tmp/oaj-production-snapshot/
           if-no-files-found: error
           retention-days: 90
       - name: Validate source and built site SEO, routes and local links
@@ -168,16 +170,31 @@ jobs:
           assert 'Disallow: /' in (root / 'robots.txt').read_text(encoding='utf-8')
           print(f'PASS: {len(pages)} preview pages are noindex and omit the analytics loader.')
           PY
-      - name: Upload build and reports
+      - name: Upload diagnostics from this run
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: astro-migration-preview-and-reports
+          name: astro-migration-reports
           path: |
-            dist/
             reports/lighthouse/
             reports/visual-comparison/
             reports/image-quality/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Package sanitized staging build
+        run: |
+          mkdir -p /tmp/oaj-preview-package/dist
+          cp -a dist/. /tmp/oaj-preview-package/dist/
+          printf '%s\n' "$GITHUB_SHA" > /tmp/oaj-preview-package/release-commit.txt
+
+      - name: Upload sanitized staging build
+        uses: actions/upload-artifact@v4
+        with:
+          name: astro-migration-preview-build
+          path: |
+            /tmp/oaj-preview-package/dist/
+            /tmp/oaj-preview-package/release-commit.txt
           if-no-files-found: error
           retention-days: 14
 
@@ -192,8 +209,12 @@ jobs:
       - name: Download the verified staging build
         uses: actions/download-artifact@v4
         with:
-          name: astro-migration-preview-and-reports
+          name: astro-migration-preview-build
           path: preview-artifact
+      - name: Confirm downloaded staging build layout
+        run: |
+          test "$(cat preview-artifact/release-commit.txt)" = "$GITHUB_SHA"
+          test -f preview-artifact/dist/index.html
       - name: Serve the static preview with noindex headers
         run: |
           python3 - <<'PY'

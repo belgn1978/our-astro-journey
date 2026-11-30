@@ -65,11 +65,20 @@ jobs:
           git merge-base --is-ancestor 1adff0e233cde9a27018bd8a84d9f959af378539 HEAD
 
       - name: Install Node.js
-        if: ${{ inputs.operation == 'release' }}
         uses: actions/setup-node@v4
         with:
           node-version: '24'
           cache: npm
+
+      - name: Set up Python for rollback validation
+        if: ${{ inputs.operation == 'restore-snapshot' }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install SEO image-validation dependency
+        if: ${{ inputs.operation == 'restore-snapshot' }}
+        run: python3 -m pip install Pillow
 
       - name: Build the Astro release
         if: ${{ inputs.operation == 'release' }}
