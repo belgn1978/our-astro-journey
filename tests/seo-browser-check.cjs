@@ -85,6 +85,14 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
         if (!href?.includes('clickref=oaj_discounts') || !href.includes('www.dwarflab.com%2Fdiscount%2FOAJ5%3Faff%3D510')) failures.push(`${viewport.name} DWARFLAB discount tracking destination changed`);
         if (!(await page.locator('a[data-affiliate="move-shoot-move"]').getAttribute('href'))?.includes('aff=735')) failures.push(`${viewport.name} Move Shoot Move affiliate tracking changed`);
         if (!(await page.locator('a[data-affiliate="zwo"]').getAttribute('href'))?.includes('lnk.rise-ai.com/bhh7JkFpRyk61gs')) failures.push(`${viewport.name} Seestar referral destination changed`);
+        const cliftonHref = await page.locator('a[data-affiliate="clifton-cameras"]').getAttribute('href');
+        if (!cliftonHref?.includes('awinmid=25687') || !cliftonHref.includes('clickref=oaj_partners_clifton') || !cliftonHref.includes('www.cliftoncameras.co.uk')) failures.push(`${viewport.name} Clifton Cameras tracked destination changed`);
+        const unistellarHref = await page.locator('a[data-affiliate="unistellar"]').getAttribute('href');
+        if (!unistellarHref?.includes('awinmid=62307') || !unistellarHref.includes('clickref=oaj_click') || !unistellarHref.includes('www.unistellar.com')) failures.push(`${viewport.name} Unistellar tracked destination changed`);
+        if (await page.locator('a[data-oaj-support][href="https://ko-fi.com/urastrojourney"]').count() !== 1) failures.push(`${viewport.name} Ko-fi donation link changed`);
+      }
+      if (url === '/reviews/entries/seestar-s30-plus-first-look.html') {
+        if (await page.locator('a[href*="referralCode=FAKAdzqii1d"]').count() !== 1) failures.push(`${viewport.name} Seestar S30 Plus referral link changed`);
       }
     }
 
