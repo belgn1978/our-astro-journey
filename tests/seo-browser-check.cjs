@@ -177,5 +177,5 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
     console.error(failures.map((failure) => `FAIL ${failure}`).join('\n'));
     process.exit(1);
   }
-  console.log(`PASS: ${urls.length} public URL variants at mobile and desktop widths; titles, headings, layout overflow, images, affiliate destinations, responsive navigation, cookie consent, ISS planner and Dark Skies controls.`);
+  console.log(`PASS: ${urls.length} public URL variants at mobile, tablet and desktop widths; titles, headings, layout overflow, images, affiliate destinations, responsive navigation, cookie consent, ISS planner and Dark Skies controls.`);
 })().catch((error) => { console.error(error); process.exit(1); });

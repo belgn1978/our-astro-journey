@@ -1254,6 +1254,10 @@ section a:not(.button):not(.nav-link):focus-visible {
   padding: 0.65rem 1rem;
 }
 
+#weather-fallback-link[hidden] {
+  display: none;
+}
+
 .weather-page .weather-output {
   align-items: flex-start;
 }

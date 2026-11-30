@@ -11,6 +11,10 @@ Updated: 30 November 2026
 - The build produces 34 Astro prerendered HTML files plus the two nested review index documents at their existing directory/index paths, for 36 public HTML documents total. All assets, download files, sitemap, production `robots.txt` and `CNAME` are copied into the build.
 - The source HTML remains the synchronization input for content entries. Every build refreshes the entries first, so a future Content Control page update that changes a source `.html` file is reflected in the Astro output. No Content Control application or server-side code has been changed.
 
+## Latest remote browser run
+
+- Run 46390369309 passed the 39-route Chromium and WebKit sweeps, including mobile, tablet and desktop checks. Its interactive-tool check exposed a real CSS issue: the weather page's hidden Clear Outside fallback link remained visible because the global button style overrode the browser's default `[hidden]` rule. The assertion failure also left Playwright open, so the CI job stayed active until its timeout. A targeted hidden-state CSS rule and guaranteed browser cleanup have been added on this branch; their CI verification is pending.
+
 ## Verified in the current remote execution workspace
 
 - `npm ci` and `npm run build` pass.

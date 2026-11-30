@@ -3,9 +3,10 @@ const assert = require('node:assert/strict');
 
 const base = process.env.OAJ_TEST_BASE || 'http://127.0.0.1:4173';
 const browserPath = process.env.CHROME_BIN || undefined;
+let browser;
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: browserPath, headless: true, args: ['--no-sandbox'] });
+  browser = await chromium.launch({ executablePath: browserPath, headless: true, args: ['--no-sandbox'] });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, geolocation: { latitude: 53.002, longitude: -2.18 } });
   const page = await context.newPage();
   const pageErrors = [];
@@ -100,6 +101,7 @@ const browserPath = process.env.CHROME_BIN || undefined;
   console.log('PASS: ISS manual lookup and live position; weather forecast location; Dark Skies results/filter/map; target catalogue search/details/FOV controls; calendar month navigation. All external API responses were deterministic fixtures.');
   await browser.close();
 })().catch(async error => {
+  if (browser) await browser.close().catch(() => {});
   console.error(error);
   process.exitCode = 1;
 });
