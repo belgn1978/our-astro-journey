@@ -4,11 +4,19 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import Request, urlopen
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import argparse
+import os
 import re
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1],
+                    help='checked-in static snapshot that represents current production')
+parser.add_argument('routes', nargs='*', help='optional route paths relative to --root')
+args = parser.parse_args()
+ROOT = args.root.resolve()
 BASE = 'https://ourastrojourney.co.uk'
+BASE = os.environ.get('OAJ_PRODUCTION_BASE', BASE).rstrip('/')
 EXCLUDED = {'.git', '.astro', 'dist', 'node_modules', 'src', 'tests', 'docs', 'backend-ionos'}
 
 class PageParser(HTMLParser):
@@ -44,7 +52,7 @@ def files(directory):
         elif path.suffix.lower() == '.html': found.append(path)
     return found
 
-selected_routes = set(sys.argv[1:])
+selected_routes = set(args.routes)
 
 def check_page(path):
     route = path.relative_to(ROOT).as_posix()
@@ -78,4 +86,4 @@ with ThreadPoolExecutor(max_workers=6) as pool:
 if failures:
     print('\n'.join(f'FAIL {issue}' for issue in failures))
     sys.exit(1)
-print(f'PASS: current production HTML matches the checked-out source snapshot for {checked} public pages: titles, meta, canonical/resource links, anchors, images and alt text, scripts and headings.')
+print(f'PASS: live production HTML matches the production baseline at {ROOT} for {checked} public pages: titles, meta, canonical/resource links, anchors, images and alt text, scripts and headings.')
