@@ -116,9 +116,13 @@ jobs:
             tail -n 40 /tmp/pinggy.log
             exit 1
           fi
-          curl --connect-timeout 10 --max-time 30 --fail --silent --show-error --user "$credential" -I "$url/" | grep -qi 'X-Robots-Tag: noindex'
+          auth_code="$(curl --connect-timeout 10 --max-time 30 --silent --output /tmp/authenticated-preview.html --dump-header /tmp/authenticated-preview-headers --write-out '%{http_code}' --user "$credential" "$url/" || true)"
+          echo "Authenticated tunnel response: HTTP $auth_code."
+          grep -Ei '^(HTTP/|X-Robots-Tag:|Cache-Control:)' /tmp/authenticated-preview-headers || true
+          if [ "$auth_code" != 200 ]; then tail -n 30 /tmp/pinggy.log; exit 1; fi
+          grep -qi 'X-Robots-Tag: noindex' /tmp/authenticated-preview-headers
+          cmp /tmp/authenticated-preview.html preview-artifact/dist/index.html
           curl --connect-timeout 10 --max-time 30 --fail --silent --show-error --user "$credential" "$url/robots.txt" | grep -q 'Disallow: /'
-          curl --connect-timeout 10 --max-time 30 --fail --silent --show-error --user "$credential" "$url/" | cmp - preview-artifact/dist/index.html
           unset auth_option credential
           echo "url=$url" >> "$GITHUB_OUTPUT"
           printf '%s\n' "$url" > preview-url.txt
