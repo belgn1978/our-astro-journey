@@ -138,6 +138,13 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
         .filter(call => call[0] === 'event' && call[1] === 'affiliate_click').length);
       if (affiliateEventCount !== 1) failures.push(`Affiliate click generated ${affiliateEventCount} GA4 events; expected once`);
       await accepted.goto(`${base}/scan.html?utm_source=qr-fixture`, { waitUntil: 'domcontentloaded' });
+      // scan.html is a standalone landing page and does not load GA itself.
+      // Stub the consented site's gtag boundary so this checks the page's
+      // event payload and UTM handling without sending data to Google.
+      await accepted.evaluate(() => {
+        window.dataLayer = [];
+        window.gtag = (...args) => window.dataLayer.push(args);
+      });
       await accepted.locator('a[data-destination]').first().click();
       const qrEvent = await accepted.evaluate(() => {
         const events = Array.from(window.dataLayer || []).filter(call => call[0] === 'event' && call[1] === 'qr_landing_click');
