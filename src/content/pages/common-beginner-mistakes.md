@@ -9,71 +9,51 @@ lang: en-GB
 bodyClass: guide-page
 bodyAttributes:
   class: guide-page
-headHtml: |-
-  <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta name="referrer" content="strict-origin-when-cross-origin" />
-      <title>Common Beginner Astronomy Mistakes | Our Astro Journey</title>
-      <meta name="description" content="Avoid common beginner astronomy and astrophotography mistakes, including poor planning, unrealistic targets, rushed setup, and over-processing." />
-      <meta name="robots" content="index, follow, max-image-preview:large" />
-      <meta name="author" content="Matt Brambley" />
-      <link rel="canonical" href="https://ourastrojourney.co.uk/common-beginner-mistakes.html" />
-      <link rel="alternate" hreflang="en-GB" href="https://ourastrojourney.co.uk/common-beginner-mistakes.html" />
-      <meta property="og:type" content="article" />
-      <meta property="og:url" content="https://ourastrojourney.co.uk/common-beginner-mistakes.html" />
-      <meta property="og:site_name" content="Our Astro Journey" />
-      <meta property="og:locale" content="en_GB" />
-      <meta property="og:title" content="Common Beginner Astronomy Mistakes | Our Astro Journey" />
-      <meta property="og:description" content="A practical guide to common beginner mistakes and how to fix them quickly." />
-      <meta property="og:image" content="https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg" />
-
-
-
-  <meta property="og:image:alt" content="Night sky background from Our Astro Journey" />
-      <meta name="theme-color" content="#050812" />
-      <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/branding/favicon-32x32.png" />
-      <link rel="icon" type="image/png" sizes="16x16" href="./assets/images/branding/favicon-16x16.png" />
-      <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/branding/apple-touch-icon.png" />
-      <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous" />
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-      <link rel="stylesheet" href="./assets/css/reset.css" />
-      <link rel="stylesheet" href="./assets/css/styles.css?v=20260917-nav4" />
-      <script src="/assets/js/analytics-control.js?v=20261123-fix2"></script>
-      <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Article",
-            "headline": "Common Beginner Astronomy Mistakes",
-            "description": "Mistakes beginners make and practical fixes.",
-            "url": "https://ourastrojourney.co.uk/common-beginner-mistakes.html",
-            "inLanguage": "en-GB",
-            "author": {
-              "@type": "Person",
-              "name": "Matt Brambley"
-            }
-          },
-          {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://ourastrojourney.co.uk/"
-              },
-              {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Common Mistakes",
-                "item": "https://ourastrojourney.co.uk/common-beginner-mistakes.html"
-              }
-            ]
-          }
-        ]
-      }
-      </script>
+meta:
+  - meta: true
+    charset: UTF-8
+  - meta: true
+    name: viewport
+    content: width=device-width, initial-scale=1.0
+  - meta: true
+    name: referrer
+    content: strict-origin-when-cross-origin
+  - meta: true
+    name: description
+    content: Avoid common beginner astronomy and astrophotography mistakes, including poor planning, unrealistic targets, rushed setup, and over-processing.
+  - meta: true
+    name: robots
+    content: index, follow, max-image-preview:large
+  - meta: true
+    name: author
+    content: Matt Brambley
+  - meta: true
+    property: og:type
+    content: article
+  - meta: true
+    property: og:url
+    content: https://ourastrojourney.co.uk/common-beginner-mistakes.html
+  - meta: true
+    property: og:site_name
+    content: Our Astro Journey
+  - meta: true
+    property: og:locale
+    content: en_GB
+  - meta: true
+    property: og:title
+    content: Common Beginner Astronomy Mistakes | Our Astro Journey
+  - meta: true
+    property: og:description
+    content: A practical guide to common beginner mistakes and how to fix them quickly.
+  - meta: true
+    property: og:image
+    content: https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg
+  - meta: true
+    property: og:image:alt
+    content: Night sky background from Our Astro Journey
+  - meta: true
+    name: theme-color
+    content: "#050812"
 headerHtml: |-
   <header id="header-main">
         <div class="logo-container"><a href="./" class="nav-link logo-link" id="logo"><img src="./assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="1408" height="768"></a></div>
@@ -132,11 +112,9 @@ bodyEndHtml: "
   \    <script src=\"./assets/js/main.js?v=20260917-nav3\"></script>
 
   \  "
+headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/common-beginner-mistakes.html\" />\n    <link rel=\"alternate\" hreflang=\"en-GB\" href=\"https://ourastrojourney.co.uk/common-beginner-mistakes.html\" />\n\n\n\n\n\n\n\n\n\n\n\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"./assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\" />\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260917-nav4\" />\n    <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\"></script>\n    <script type=\"application/ld+json\">\n    {\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"Article\",\n          \"headline\": \"Common Beginner Astronomy Mistakes\",\n          \"description\": \"Mistakes beginners make and practical fixes.\",\n          \"url\": \"https://ourastrojourney.co.uk/common-beginner-mistakes.html\",\n          \"inLanguage\": \"en-GB\",\n          \"author\": {\n            \"@type\": \"Person\",\n            \"name\": \"Matt Brambley\"\n          }\n        },\n        {\n          \"@type\": \"BreadcrumbList\",\n          \"itemListElement\": [\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 1,\n              \"name\": \"Home\",\n              \"item\": \"https://ourastrojourney.co.uk/\"\n            },\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 2,\n              \"name\": \"Common Mistakes\",\n              \"item\": \"https://ourastrojourney.co.uk/common-beginner-mistakes.html\"\n            }\n          ]\n        }\n      ]\n    }\n    </script>"
 ---
-
-    
-
-    <main id="page-main" role="main">
+<main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Common Beginner Astronomy Mistakes</h1>
@@ -159,12 +137,9 @@ bodyEndHtml: "
             <a href="./affiliate-links.html">Discounts & links</a>
           </nav>
         </div>
-
-
       <section>
         <div class="content-wrapper feature-card-grid guide-card-grid">
           <h2 class="section-subheading">Mistakes and quick fixes</h2>
-
           <article class="feature-card">
             <h3>Mistake: Planning no-session nights</h3>
             <p>Beginners often plan around enthusiasm instead of conditions.</p>
@@ -173,7 +148,6 @@ bodyEndHtml: "
               <li>Fix: set a low bar goal when conditions are mixed.</li>
             </ul>
           </article>
-
           <article class="feature-card">
             <h3>Mistake: Picking targets that are too hard</h3>
             <p>Faint targets in poor skies create frustration quickly.</p>
@@ -182,7 +156,6 @@ bodyEndHtml: "
               <li>Fix: save faint targets for better dark-sky nights.</li>
             </ul>
           </article>
-
           <article class="feature-card">
             <h3>Mistake: Changing too many settings</h3>
             <p>Tweaking multiple controls at once makes troubleshooting impossible.</p>
@@ -191,7 +164,6 @@ bodyEndHtml: "
               <li>Fix: keep a short session log after each attempt.</li>
             </ul>
           </article>
-
           <article class="feature-card">
             <h3>Mistake: Ignoring location quality</h3>
             <p>Light pollution and poor horizon choices can erase good setup work.</p>
@@ -200,7 +172,6 @@ bodyEndHtml: "
               <li>Fix: face away from nearby direct lights.</li>
             </ul>
           </article>
-
           <article class="feature-card">
             <h3>Mistake: Expecting instant social-media results</h3>
             <p>Comparing early attempts to advanced edits is discouraging.</p>
@@ -209,7 +180,6 @@ bodyEndHtml: "
               <li>Fix: use the <a href="./gallery.html">gallery</a> for realistic progress context.</li>
             </ul>
           </article>
-
           <article class="feature-card guide-red-flags-card">
             <h3>Mistake: Skipping safety basics for solar observing</h3>
             <ul class="guide-list">
@@ -220,5 +190,4 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
-
     

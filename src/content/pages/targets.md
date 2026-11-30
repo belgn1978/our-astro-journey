@@ -9,23 +9,24 @@ lang: en-GB
 bodyClass: ""
 bodyAttributes:
   data-catalogue-view: categories
-headHtml: |-
-  <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta name="referrer" content="strict-origin-when-cross-origin" />
-      <title>Astrophotography Target Catalogue | Our Astro Journey</title>
-      <meta name="description" content="Explore amateur astrophotography targets by type, difficulty and visibility from your location, with practical integration-time guidance." />
-      <meta name="author" content="Matt Brambley" />
-      <link rel="canonical" href="https://ourastrojourney.co.uk/targets.html" />
-      <meta name="theme-color" content="#050812" />
-      <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/branding/favicon-32x32.png" />
-      <link rel="icon" type="image/png" sizes="16x16" href="./assets/images/branding/favicon-16x16.png" />
-      <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/branding/apple-touch-icon.png" />
-      <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous" />
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-      <link rel="stylesheet" href="./assets/css/reset.css" />
-      <link rel="stylesheet" href="./assets/css/styles.css?v=20260918-catalogue3" />
-    <script src="/assets/js/analytics-control.js?v=20261123-fix2" defer></script>
+meta:
+  - meta: true
+    charset: UTF-8
+  - meta: true
+    name: viewport
+    content: width=device-width, initial-scale=1.0
+  - meta: true
+    name: referrer
+    content: strict-origin-when-cross-origin
+  - meta: true
+    name: description
+    content: Explore amateur astrophotography targets by type, difficulty and visibility from your location, with practical integration-time guidance.
+  - meta: true
+    name: author
+    content: Matt Brambley
+  - meta: true
+    name: theme-color
+    content: "#050812"
 headerHtml: |-
   <header id="header-main">
         <div class="logo-container"><a href="./" class="nav-link logo-link" id="logo"><img src="./assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="1408" height="768"></a></div>
@@ -59,10 +60,9 @@ bodyEndHtml: |2-
       <script src="./assets/js/target-data-notable.js?v=20260918-1"></script>
       <script src="./assets/js/target-catalogue.js?v=20260918-1"></script>
     <div style="text-align:center;padding:1rem"><button type="button" class="footer-cookie-settings" data-cookie-settings>Cookie settings</button></div><script>document.addEventListener("click",function(e){var b=e.target.closest("[data-cookie-settings]");if(b&&window.OAJCookiePreferences){window.OAJCookiePreferences.show();}});</script>
+headExtrasHtml: "\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/targets.html\" />\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"./assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\" />\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260918-catalogue3\" />\n  <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\" defer></script>"
 ---
-
-    
-    <main id="page-main">
+<main id="page-main">
       <section class="page-hero catalogue-hero"><div class="content-wrapper">
         <p class="eyebrow">Plan your next image</p>
         <h1 class="section-heading">Astrophotography Target Catalogue</h1>

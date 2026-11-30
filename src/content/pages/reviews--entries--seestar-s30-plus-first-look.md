@@ -9,87 +9,63 @@ lang: en-GB
 bodyClass: review-entry-page
 bodyAttributes:
   class: review-entry-page
-headHtml: |-
-  <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta name="referrer" content="strict-origin-when-cross-origin" />
-      <title>Seestar S30 Plus First Look: Specs & Sample Images | Our Astro Journey</title>
-      <meta name="description" content="Seestar S30 Plus first look: explore its 2K cameras, APO optics, battery, storage and ZWO sample astrophotography, with beginner-friendly explanations." />
-      <meta name="robots" content="index, follow, max-image-preview:large" />
-      <meta name="theme-color" content="#050812" />
-      <meta name="author" content="Matt Brambley" />
-      <link rel="canonical" href="https://ourastrojourney.co.uk/reviews/entries/seestar-s30-plus-first-look.html" />
-      <script>
-        if (window.location.pathname.endsWith('/reviews/entries/index.html')) {
-          window.location.replace('/reviews/entries/' + window.location.search + window.location.hash);
-        }
-      </script>
-      <meta property="og:type" content="article" />
-      <meta property="og:url" content="https://ourastrojourney.co.uk/reviews/entries/seestar-s30-plus-first-look.html" />
-      <meta property="og:site_name" content="Our Astro Journey" />
-      <meta property="og:locale" content="en_GB" />
-      <meta property="og:title" content="Seestar S30 Plus First Look: Specs & Sample Images | Our Astro Journey" />
-      <meta property="og:description" content="Seestar S30 Plus first look: explore its 2K cameras, APO optics, battery, storage and ZWO sample astrophotography, with beginner-friendly explanations." />
-      <meta property="og:image" content="https://ourastrojourney.co.uk/assets/images/Seestar-S30-Plus/s30-plus-hero.webp" />
-      <meta property="og:image:alt" content="Seestar S30 Plus product photograph supplied by ZWO" />
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Seestar S30 Plus First Look | Our Astro Journey" />
-      <meta name="twitter:description" content="Seestar S30 Plus first look: explore its 2K cameras, APO optics, battery, storage and ZWO sample astrophotography, with beginner-friendly explanations." />
-      <meta name="twitter:image" content="https://ourastrojourney.co.uk/assets/images/Seestar-S30-Plus/s30-plus-hero.webp" />
-      <link rel="alternate" hreflang="en-GB" href="https://ourastrojourney.co.uk/reviews/entries/seestar-s30-plus-first-look.html" />
-      <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ourastrojourney.co.uk/reviews/entries/seestar-s30-plus-first-look.html#article","headline":"Seestar S30 Plus: First Look & Sample Images","description":"Seestar S30 Plus first look: explore its 2K cameras, APO optics, battery, storage and ZWO sample astrophotography, with beginner-friendly explanations.","image":["https://ourastrojourney.co.uk/assets/images/Seestar-S30-Plus/s30-plus-hero.webp"],"datePublished":"2026-11-18","dateModified":"2026-11-29","author":{"@type":"Person","name":"Matt Brambley"},"publisher":{"@type":"Organization","name":"Our Astro Journey","url":"https://ourastrojourney.co.uk/"},"mainEntityOfPage":"https://ourastrojourney.co.uk/reviews/entries/seestar-s30-plus-first-look.html","inLanguage":"en-GB"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ourastrojourney.co.uk/"},{"@type":"ListItem","position":2,"name":"Reviews","item":"https://ourastrojourney.co.uk/reviews.html"},{"@type":"ListItem","position":3,"name":"S30 Plus First Look","item":"https://ourastrojourney.co.uk/reviews/entries/seestar-s30-plus-first-look.html"}]}]}</script>
-
-
-
-  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/branding/favicon-32x32.png" />
-      <link rel="icon" type="image/png" sizes="16x16" href="../../assets/images/branding/favicon-16x16.png" />
-      <link rel="apple-touch-icon" sizes="180x180" href="../../assets/images/branding/apple-touch-icon.png" />
-      <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous" />
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-      <link rel="stylesheet" href="../../assets/css/reset.css" />
-      <link rel="stylesheet" href="../../assets/css/styles.css?v=20260917-nav4" />
-      <link rel="stylesheet" href="../../assets/css/affiliate.css?v=20261006-1" />
-      <script src="/assets/js/analytics-control.js?v=20261123-fix2"></script>
-      
-
-      <style>
-        /* Compact S30 Plus specification cards on narrow screens only. */
-        @media (max-width: 700px) {
-          .rev-specs .specs-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr);
-            gap: 0.7rem;
-            background: transparent;
-            border: 0;
-            border-radius: 0;
-            overflow: visible;
-            margin-top: 1.1rem;
-          }
-          .rev-specs .spec-row {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr);
-            gap: 0.25rem;
-            padding: 0.8rem 0.95rem;
-            background: rgba(255, 255, 255, 0.055);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 12px;
-            cursor: auto;
-            min-width: 0;
-          }
-          .rev-specs .spec-name,
-          .rev-specs .spec-what,
-          .rev-specs .spec-meaning {
-            padding: 0;
-            background: transparent;
-            line-height: 1.4;
-            overflow-wrap: anywhere;
-          }
-          .rev-specs .spec-name { font-size: 0.98rem; }
-          .rev-specs .spec-what { font-size: 0.93rem; color: #f0f3fb; }
-          .rev-specs .spec-meaning { font-size: 0.86rem; line-height: 1.45; }
-          .rev-specs .spec-row:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
-        }
-      </style>
+meta:
+  - meta: true
+    charset: UTF-8
+  - meta: true
+    name: viewport
+    content: width=device-width, initial-scale=1.0
+  - meta: true
+    name: referrer
+    content: strict-origin-when-cross-origin
+  - meta: true
+    name: description
+    content: "Seestar S30 Plus first look: explore its 2K cameras, APO optics, battery, storage and ZWO sample astrophotography, with beginner-friendly explanations."
+  - meta: true
+    name: robots
+    content: index, follow, max-image-preview:large
+  - meta: true
+    name: theme-color
+    content: "#050812"
+  - meta: true
+    name: author
+    content: Matt Brambley
+  - meta: true
+    property: og:type
+    content: article
+  - meta: true
+    property: og:url
+    content: https://ourastrojourney.co.uk/reviews/entries/seestar-s30-plus-first-look.html
+  - meta: true
+    property: og:site_name
+    content: Our Astro Journey
+  - meta: true
+    property: og:locale
+    content: en_GB
+  - meta: true
+    property: og:title
+    content: "Seestar S30 Plus First Look: Specs & Sample Images | Our Astro Journey"
+  - meta: true
+    property: og:description
+    content: "Seestar S30 Plus first look: explore its 2K cameras, APO optics, battery, storage and ZWO sample astrophotography, with beginner-friendly explanations."
+  - meta: true
+    property: og:image
+    content: https://ourastrojourney.co.uk/assets/images/Seestar-S30-Plus/s30-plus-hero.webp
+  - meta: true
+    property: og:image:alt
+    content: Seestar S30 Plus product photograph supplied by ZWO
+  - meta: true
+    name: twitter:card
+    content: summary_large_image
+  - meta: true
+    name: twitter:title
+    content: Seestar S30 Plus First Look | Our Astro Journey
+  - meta: true
+    name: twitter:description
+    content: "Seestar S30 Plus first look: explore its 2K cameras, APO optics, battery, storage and ZWO sample astrophotography, with beginner-friendly explanations."
+  - meta: true
+    name: twitter:image
+    content: https://ourastrojourney.co.uk/assets/images/Seestar-S30-Plus/s30-plus-hero.webp
 headerHtml: |-
   <header id="header-main">
         <div class="logo-container"><a href="../../" class="nav-link logo-link" id="logo"><img src="../../assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="1408" height="768"></a></div>
@@ -150,11 +126,9 @@ bodyEndHtml: "
   \    <script src=\"../../assets/js/affiliate-tracking.js?v=20261006-1\"></script>
 
   \  "
+headExtrasHtml: "\n\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/reviews/entries/seestar-s30-plus-first-look.html\" />\n    <script>\n      if (window.location.pathname.endsWith('/reviews/entries/index.html')) {\n        window.location.replace('/reviews/entries/' + window.location.search + window.location.hash);\n      }\n    </script>\n\n\n\n\n\n\n\n\n\n\n\n\n    <link rel=\"alternate\" hreflang=\"en-GB\" href=\"https://ourastrojourney.co.uk/reviews/entries/seestar-s30-plus-first-look.html\" />\n    <script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https://ourastrojourney.co.uk/reviews/entries/seestar-s30-plus-first-look.html#article\",\"headline\":\"Seestar S30 Plus: First Look & Sample Images\",\"description\":\"Seestar S30 Plus first look: explore its 2K cameras, APO optics, battery, storage and ZWO sample astrophotography, with beginner-friendly explanations.\",\"image\":[\"https://ourastrojourney.co.uk/assets/images/Seestar-S30-Plus/s30-plus-hero.webp\"],\"datePublished\":\"2026-11-18\",\"dateModified\":\"2026-11-29\",\"author\":{\"@type\":\"Person\",\"name\":\"Matt Brambley\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"Our Astro Journey\",\"url\":\"https://ourastrojourney.co.uk/\"},\"mainEntityOfPage\":\"https://ourastrojourney.co.uk/reviews/entries/seestar-s30-plus-first-look.html\",\"inLanguage\":\"en-GB\"},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://ourastrojourney.co.uk/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Reviews\",\"item\":\"https://ourastrojourney.co.uk/reviews.html\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"S30 Plus First Look\",\"item\":\"https://ourastrojourney.co.uk/reviews/entries/seestar-s30-plus-first-look.html\"}]}]}</script>\n\n\n\n<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"../../assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"../../assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"../../assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\" />\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"../../assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"../../assets/css/styles.css?v=20260917-nav4\" />\n    <link rel=\"stylesheet\" href=\"../../assets/css/affiliate.css?v=20261006-1\" />\n    <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\"></script>\n\n\n    <style>\n      /* Compact S30 Plus specification cards on narrow screens only. */\n      @media (max-width: 700px) {\n        .rev-specs .specs-grid {\n          display: grid;\n          grid-template-columns: minmax(0, 1fr);\n          gap: 0.7rem;\n          background: transparent;\n          border: 0;\n          border-radius: 0;\n          overflow: visible;\n          margin-top: 1.1rem;\n        }\n        .rev-specs .spec-row {\n          display: grid;\n          grid-template-columns: minmax(0, 1fr);\n          gap: 0.25rem;\n          padding: 0.8rem 0.95rem;\n          background: rgba(255, 255, 255, 0.055);\n          border: 1px solid rgba(255, 255, 255, 0.14);\n          border-radius: 12px;\n          cursor: auto;\n          min-width: 0;\n        }\n        .rev-specs .spec-name,\n        .rev-specs .spec-what,\n        .rev-specs .spec-meaning {\n          padding: 0;\n          background: transparent;\n          line-height: 1.4;\n          overflow-wrap: anywhere;\n        }\n        .rev-specs .spec-name { font-size: 0.98rem; }\n        .rev-specs .spec-what { font-size: 0.93rem; color: #f0f3fb; }\n        .rev-specs .spec-meaning { font-size: 0.86rem; line-height: 1.45; }\n        .rev-specs .spec-row:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }\n      }\n    </style>"
 ---
-
-    
-
-    <main id="page-main" role="main">
+<main id="page-main" role="main">
 <section class="page-hero rev-hero"><div class="content-wrapper"><h1 class="rev-heading section-heading">Seestar S30 Plus: First Look, Specifications &amp; Sample Images</h1><p class="section-intro">A beginner-friendly look at the Seestar S30 Plus, its published features and sample astrophotography supplied by ZWO.</p></div></section>
 <section class="rev-block"><div class="content-wrapper"><h2 class="rev-subheading section-subheading">Introduction</h2><div class="rev-content"><div class="rev-text"><p>The Seestar S30 Plus is designed to make astronomy and astrophotography accessible without a complicated traditional setup. Here we explore the specifications, features and sample images from ZWO's press materials.</p><p><strong>Disclosure:</strong> This is a first look based on manufacturer information and supplied sample images. We have not physically tested the S30 Plus. Sample images are credited to ZWO and should not be mistaken for our own captures or processing.</p></div><div class="rev-img"><img src="../../assets/images/Seestar-S30-Plus/s30-plus-hero.webp" alt="Seestar S30 Plus product photograph supplied by ZWO" width="1536" height="916" fetchpriority="high" decoding="async"></div></div></div></section>
 <section class="rev-specs"><div class="content-wrapper"><h2 class="rev-subheading section-subheading">Specifications and what they mean for beginners</h2><p>Specifications from ZWO's S30 Plus press and reviewer materials, explained for beginners.</p><div class="specs-grid" id="specsGrid"><div class="spec-row"><div class="spec-name">Imaging system</div><div class="spec-what">Separate telephoto and wide-angle cameras</div><div class="spec-meaning">Use the telephoto view for deep-sky objects and the wide-angle view for star fields and nightscapes.</div></div>
@@ -179,5 +153,4 @@ bodyEndHtml: "
 <section class="rev-block"><div class="content-wrapper"><h2 class="rev-subheading section-subheading">What is included, and what should buyers check?</h2><p>At the time of this update, ZWO's <a href="https://eu.seestar.com/products/seestar-s30-plus-smart-telescope" target="_blank" rel="noopener noreferrer">official EU product listing</a> says the package includes the telescope, magnetic solar filter, aluminium-alloy tripod, carrying case with shoulder strap, USB-C cable, quick guide and safety guide. Package details can vary by region or change, so check the listing for your market before ordering.</p><p>For solar imaging, fit the supplied solar filter securely before pointing the telescope at the Sun and follow the manufacturer's safety guide. Never aim the telescope at the Sun without the correct filter installed.</p></div></section>
 <section class="rev-block"><div class="content-wrapper"><h2 class="rev-subheading section-subheading">Conclusion: what the specifications suggest</h2><p>The published specification combines a dual-camera design, automatic tracking and live stacking with 64 GB internal storage and FITS support for external processing. These features may appeal to beginners who want an all-in-one system and a route into processing their own data.</p><p>At 1.65 kg, the main unit is about twice the 840 g DWARF Mini listed in its specifications, so weight may matter when travelling. Compare our <a href="/reviews/entries/">DWARF Mini hands-on review</a> for real-world notes on another compact smart telescope. This remains a manufacturer-information first look: we have not tested the S30 Plus, and the supplied sample images do not establish what a buyer will capture under their own sky.</p><p><strong>Interested in the Seestar S30 Plus?</strong> You can explore the telescope and current offers through <a href="https://www.seestar.com?referralCode=FAKAdzqii1d" target="_blank" rel="sponsored noopener noreferrer">our Seestar referral link</a>.</p><p><small>Referral disclosure: This is a referral link. Our Astro Journey may receive a benefit if you use it. Offers and eligibility are subject to Seestar's terms. This article is based on manufacturer-supplied information and images, not hands-on testing.</small></p><p>See our <a href="../../affiliate-links.html">Seestar referral reward and astronomy offer terms</a> for the registration and eligibility notes.</p><p><a href="../../reviews.html">Back to reviews</a></p></div></section>
 </main>
-
     

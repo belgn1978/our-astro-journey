@@ -9,71 +9,51 @@ lang: en-GB
 bodyClass: guide-page
 bodyAttributes:
   class: guide-page
-headHtml: |-
-  <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta name="referrer" content="strict-origin-when-cross-origin" />
-      <title>How We Test Astronomy Gear | Our Astro Journey</title>
-      <meta name="description" content="Learn how Our Astro Journey evaluates astronomy gear with a beginner-focused, transparent test method covering setup, usability, image quality, and value." />
-      <meta name="robots" content="index, follow, max-image-preview:large" />
-      <meta name="author" content="Matt Brambley" />
-      <link rel="canonical" href="https://ourastrojourney.co.uk/how-we-test-gear.html" />
-      <link rel="alternate" hreflang="en-GB" href="https://ourastrojourney.co.uk/how-we-test-gear.html" />
-      <meta property="og:type" content="article" />
-      <meta property="og:url" content="https://ourastrojourney.co.uk/how-we-test-gear.html" />
-      <meta property="og:site_name" content="Our Astro Journey" />
-      <meta property="og:locale" content="en_GB" />
-      <meta property="og:title" content="How We Test Astronomy Gear | Our Astro Journey" />
-      <meta property="og:description" content="Our transparent, beginner-focused process for testing astronomy gear and smart telescope workflows." />
-      <meta property="og:image" content="https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg" />
-
-
-
-  <meta property="og:image:alt" content="Night sky background from Our Astro Journey" />
-      <meta name="theme-color" content="#050812" />
-      <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/branding/favicon-32x32.png" />
-      <link rel="icon" type="image/png" sizes="16x16" href="./assets/images/branding/favicon-16x16.png" />
-      <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/branding/apple-touch-icon.png" />
-      <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous" />
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-      <link rel="stylesheet" href="./assets/css/reset.css" />
-      <link rel="stylesheet" href="./assets/css/styles.css?v=20260917-nav4" />
-      <script src="/assets/js/analytics-control.js?v=20261123-fix2"></script>
-      <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Article",
-            "headline": "How We Test Astronomy Gear",
-            "description": "A transparent beginner-focused gear testing framework.",
-            "url": "https://ourastrojourney.co.uk/how-we-test-gear.html",
-            "inLanguage": "en-GB",
-            "author": {
-              "@type": "Person",
-              "name": "Matt Brambley"
-            }
-          },
-          {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://ourastrojourney.co.uk/"
-              },
-              {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "How We Test Gear",
-                "item": "https://ourastrojourney.co.uk/how-we-test-gear.html"
-              }
-            ]
-          }
-        ]
-      }
-      </script>
+meta:
+  - meta: true
+    charset: UTF-8
+  - meta: true
+    name: viewport
+    content: width=device-width, initial-scale=1.0
+  - meta: true
+    name: referrer
+    content: strict-origin-when-cross-origin
+  - meta: true
+    name: description
+    content: Learn how Our Astro Journey evaluates astronomy gear with a beginner-focused, transparent test method covering setup, usability, image quality, and value.
+  - meta: true
+    name: robots
+    content: index, follow, max-image-preview:large
+  - meta: true
+    name: author
+    content: Matt Brambley
+  - meta: true
+    property: og:type
+    content: article
+  - meta: true
+    property: og:url
+    content: https://ourastrojourney.co.uk/how-we-test-gear.html
+  - meta: true
+    property: og:site_name
+    content: Our Astro Journey
+  - meta: true
+    property: og:locale
+    content: en_GB
+  - meta: true
+    property: og:title
+    content: How We Test Astronomy Gear | Our Astro Journey
+  - meta: true
+    property: og:description
+    content: Our transparent, beginner-focused process for testing astronomy gear and smart telescope workflows.
+  - meta: true
+    property: og:image
+    content: https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg
+  - meta: true
+    property: og:image:alt
+    content: Night sky background from Our Astro Journey
+  - meta: true
+    name: theme-color
+    content: "#050812"
 headerHtml: |-
   <header id="header-main">
         <div class="logo-container"><a href="./" class="nav-link logo-link" id="logo"><img src="./assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="1408" height="768"></a></div>
@@ -132,11 +112,9 @@ bodyEndHtml: "
   \    <script src=\"./assets/js/main.js?v=20260917-nav3\"></script>
 
   \  "
+headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/how-we-test-gear.html\" />\n    <link rel=\"alternate\" hreflang=\"en-GB\" href=\"https://ourastrojourney.co.uk/how-we-test-gear.html\" />\n\n\n\n\n\n\n\n\n\n\n\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"./assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\" />\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260917-nav4\" />\n    <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\"></script>\n    <script type=\"application/ld+json\">\n    {\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"Article\",\n          \"headline\": \"How We Test Astronomy Gear\",\n          \"description\": \"A transparent beginner-focused gear testing framework.\",\n          \"url\": \"https://ourastrojourney.co.uk/how-we-test-gear.html\",\n          \"inLanguage\": \"en-GB\",\n          \"author\": {\n            \"@type\": \"Person\",\n            \"name\": \"Matt Brambley\"\n          }\n        },\n        {\n          \"@type\": \"BreadcrumbList\",\n          \"itemListElement\": [\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 1,\n              \"name\": \"Home\",\n              \"item\": \"https://ourastrojourney.co.uk/\"\n            },\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 2,\n              \"name\": \"How We Test Gear\",\n              \"item\": \"https://ourastrojourney.co.uk/how-we-test-gear.html\"\n            }\n          ]\n        }\n      ]\n    }\n    </script>"
 ---
-
-    
-
-    <main id="page-main" role="main">
+<main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">How We Test Astronomy Gear</h1>
@@ -153,12 +131,9 @@ bodyEndHtml: "
             <a href="./how-we-test-gear.html" aria-current="page">How we test gear</a>
           </nav>
         </div>
-
-
       <section>
         <div class="content-wrapper feature-card-grid guide-card-grid">
           <h2 class="section-subheading">Testing principles</h2>
-
           <article class="feature-card">
             <h3>Beginner-first scoring</h3>
             <p>We prioritize what matters most to newcomers: setup clarity, reliability, app usability, realistic results, and value.</p>
@@ -170,7 +145,6 @@ bodyEndHtml: "
               <li>Value for beginner budgets.</li>
             </ul>
           </article>
-
           <article class="feature-card">
             <h3>Real-world test context</h3>
             <p>We do not test only in perfect skies. Sessions include mixed cloud, light pollution, and short time windows because that is real beginner life.</p>
@@ -180,7 +154,6 @@ bodyEndHtml: "
               <li>Any failed attempts are noted, not hidden.</li>
             </ul>
           </article>
-
           <article class="feature-card">
             <h3>Disclosure and independence</h3>
             <ul class="guide-list">
@@ -190,7 +163,6 @@ bodyEndHtml: "
             </ul>
             <p>See <a href="./affiliate-links.html">discounts and affiliate links</a> for current offers and disclosure context.</p>
           </article>
-
           <article class="feature-card">
             <h3>How to use our reviews</h3>
             <ul class="guide-list">
@@ -199,7 +171,6 @@ bodyEndHtml: "
               <li>Pair review reading with <a href="./weather.html">weather</a> and <a href="./dark-skies.html">dark sky</a> planning.</li>
             </ul>
           </article>
-
           <article class="feature-card guide-experiment-card">
             <h3>What we are building next</h3>
             <p>We are expanding practical smart telescope comparisons and first-night walkthroughs. Review entries will link back to setup guides, beginner mistakes, and sample image outcomes so each purchase decision is easier to validate.</p>
@@ -212,5 +183,4 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
-
     

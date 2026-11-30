@@ -1,7 +1,7 @@
 ---
 route: /solar-eclipse-guide.html
 source: solar-eclipse-guide.html
-title: Solar Eclipse Safety &amp; Imaging Guide | Our Astro Journey
+title: Solar Eclipse Safety & Imaging Guide | Our Astro Journey
 description: Beginner-friendly solar eclipse safety and imaging guide with filter advice, photography tips, UK viewing notes, and simple household experiments.
 canonical: https://ourastrojourney.co.uk/solar-eclipse-guide.html
 kind: guide
@@ -9,127 +9,66 @@ lang: en-GB
 bodyClass: guide-page
 bodyAttributes:
   class: guide-page
-headHtml: |-
-  <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta name="referrer" content="strict-origin-when-cross-origin" />
-      <title>Solar Eclipse Safety &amp; Imaging Guide | Our Astro Journey</title>
-      <meta
-        name="description"
-        content="Beginner-friendly solar eclipse safety and imaging guide with filter advice, photography tips, UK viewing notes, and simple household experiments."
-      />
-      <meta name="robots" content="index, follow, max-image-preview:large" />
-      <meta name="author" content="Matt Brambley" />
-      <link rel="canonical" href="https://ourastrojourney.co.uk/solar-eclipse-guide.html" />
-      <link rel="alternate" hreflang="en-GB" href="https://ourastrojourney.co.uk/solar-eclipse-guide.html" />
-      <link rel="alternate" type="application/pdf" href="https://ourastrojourney.co.uk/downloads/solar-eclipse-safety-guide.pdf" title="Solar Eclipse Safety And Imaging Guide PDF" />
-      <meta property="og:type" content="article" />
-      <meta property="og:url" content="https://ourastrojourney.co.uk/solar-eclipse-guide.html" />
-      <meta property="og:site_name" content="Our Astro Journey" />
-      <meta property="og:locale" content="en_GB" />
-      <meta property="og:title" content="Solar Eclipse Safety &amp; Imaging Guide | Our Astro Journey" />
-      <meta property="og:description" content="Beginner-friendly solar eclipse safety and imaging advice with filter guidance, photography tips, UK viewing notes, and simple household experiments." />
-      <meta property="og:image" content="https://ourastrojourney.co.uk/assets/images/eclipse/colander-projection.png" />
-
-
-
-  <meta property="og:image:alt" content="Illustration of a colander projection experiment for the eclipse" />
-      <meta property="og:image:width" content="1536" />
-      <meta property="og:image:height" content="1024" />
-      <meta property="article:published_time" content="2026-07-30T00:00:00+00:00" />
-      <meta property="article:modified_time" content="2026-09-18T00:00:00+00:00" />
-      <meta property="article:section" content="Astronomy" />
-      <meta name="theme-color" content="#050812" />
-      <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/branding/favicon-32x32.png" />
-      <link rel="icon" type="image/png" sizes="16x16" href="./assets/images/branding/favicon-16x16.png" />
-      <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/branding/apple-touch-icon.png" />
-      <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous" />
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-      <link rel="stylesheet" href="./assets/css/reset.css" />
-      <link rel="stylesheet" href="./assets/css/styles.css?v=20260924-subnav-dark1" />
-      <script src="/assets/js/analytics-control.js?v=20261123-fix2"></script>
-      <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Article",
-            "headline": "Solar Eclipse Safety And Imaging Guide",
-            "description": "A beginner-friendly solar eclipse safety and imaging guide covering eclipse glasses, solar filters for cameras and telescopes, UK viewing notes, and five simple household experiments.",
-            "author": {
-              "@type": "Person",
-              "name": "Matt Brambley"
-            },
-            "publisher": {
-              "@type": "Organization",
-              "name": "Our Astro Journey",
-              "url": "https://ourastrojourney.co.uk/"
-            },
-            "mainEntityOfPage": "https://ourastrojourney.co.uk/solar-eclipse-guide.html",
-            "datePublished": "2026-07-30",
-            "dateModified": "2026-09-18",
-            "inLanguage": "en-GB",
-            "about": [
-              "Solar eclipse safety",
-              "Astrophotography",
-              "Solar filters",
-              "UK astronomy"
-            ],
-            "image": "https://ourastrojourney.co.uk/assets/images/eclipse/colander-projection.png",
-            "isAccessibleForFree": true,
-            "sameAs": [
-              "https://ourastrojourney.co.uk/downloads/solar-eclipse-safety-guide.pdf"
-            ]
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Can I use normal sunglasses for a solar eclipse?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. Ordinary sunglasses are not safe for viewing the Sun. Use certified eclipse glasses that conform to ISO 12312-2."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Do smart telescopes and cameras need a solar filter?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. During all partial phases, cameras, binoculars, smart telescopes, and telescopes require a secure front-mounted solar filter."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "When can I remove eclipse filters?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Only during totality, and only if you are physically inside the path of totality. For partial and annular phases, filters stay on throughout."
-                }
-              }
-            ]
-          },
-          {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://ourastrojourney.co.uk/"
-              },
-              {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Solar Eclipse Guide",
-                "item": "https://ourastrojourney.co.uk/solar-eclipse-guide.html"
-              }
-            ]
-          }
-        ]
-      }
-      </script>
+meta:
+  - meta: true
+    charset: UTF-8
+  - meta: true
+    name: viewport
+    content: width=device-width, initial-scale=1.0
+  - meta: true
+    name: referrer
+    content: strict-origin-when-cross-origin
+  - meta: true
+    name: description
+    content: Beginner-friendly solar eclipse safety and imaging guide with filter advice, photography tips, UK viewing notes, and simple household experiments.
+  - meta: true
+    name: robots
+    content: index, follow, max-image-preview:large
+  - meta: true
+    name: author
+    content: Matt Brambley
+  - meta: true
+    property: og:type
+    content: article
+  - meta: true
+    property: og:url
+    content: https://ourastrojourney.co.uk/solar-eclipse-guide.html
+  - meta: true
+    property: og:site_name
+    content: Our Astro Journey
+  - meta: true
+    property: og:locale
+    content: en_GB
+  - meta: true
+    property: og:title
+    content: Solar Eclipse Safety & Imaging Guide | Our Astro Journey
+  - meta: true
+    property: og:description
+    content: Beginner-friendly solar eclipse safety and imaging advice with filter guidance, photography tips, UK viewing notes, and simple household experiments.
+  - meta: true
+    property: og:image
+    content: https://ourastrojourney.co.uk/assets/images/eclipse/colander-projection.png
+  - meta: true
+    property: og:image:alt
+    content: Illustration of a colander projection experiment for the eclipse
+  - meta: true
+    property: og:image:width
+    content: "1536"
+  - meta: true
+    property: og:image:height
+    content: "1024"
+  - meta: true
+    property: article:published_time
+    content: 2026-07-30T00:00:00+00:00
+  - meta: true
+    property: article:modified_time
+    content: 2026-09-18T00:00:00+00:00
+  - meta: true
+    property: article:section
+    content: Astronomy
+  - meta: true
+    name: theme-color
+    content: "#050812"
 headerHtml: |-
   <header id="header-main">
         <div class="logo-container"><a href="./" class="nav-link logo-link" id="logo"><img src="./assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="1408" height="768"></a></div>
@@ -188,11 +127,9 @@ bodyEndHtml: "
   \    <script src=\"./assets/js/main.js?v=20260917-nav3\"></script>
 
   \  "
+headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/solar-eclipse-guide.html\" />\n    <link rel=\"alternate\" hreflang=\"en-GB\" href=\"https://ourastrojourney.co.uk/solar-eclipse-guide.html\" />\n    <link rel=\"alternate\" type=\"application/pdf\" href=\"https://ourastrojourney.co.uk/downloads/solar-eclipse-safety-guide.pdf\" title=\"Solar Eclipse Safety And Imaging Guide PDF\" />\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"./assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\" />\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260924-subnav-dark1\" />\n    <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\"></script>\n    <script type=\"application/ld+json\">\n    {\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"Article\",\n          \"headline\": \"Solar Eclipse Safety And Imaging Guide\",\n          \"description\": \"A beginner-friendly solar eclipse safety and imaging guide covering eclipse glasses, solar filters for cameras and telescopes, UK viewing notes, and five simple household experiments.\",\n          \"author\": {\n            \"@type\": \"Person\",\n            \"name\": \"Matt Brambley\"\n          },\n          \"publisher\": {\n            \"@type\": \"Organization\",\n            \"name\": \"Our Astro Journey\",\n            \"url\": \"https://ourastrojourney.co.uk/\"\n          },\n          \"mainEntityOfPage\": \"https://ourastrojourney.co.uk/solar-eclipse-guide.html\",\n          \"datePublished\": \"2026-07-30\",\n          \"dateModified\": \"2026-09-18\",\n          \"inLanguage\": \"en-GB\",\n          \"about\": [\n            \"Solar eclipse safety\",\n            \"Astrophotography\",\n            \"Solar filters\",\n            \"UK astronomy\"\n          ],\n          \"image\": \"https://ourastrojourney.co.uk/assets/images/eclipse/colander-projection.png\",\n          \"isAccessibleForFree\": true,\n          \"sameAs\": [\n            \"https://ourastrojourney.co.uk/downloads/solar-eclipse-safety-guide.pdf\"\n          ]\n        },\n        {\n          \"@type\": \"FAQPage\",\n          \"mainEntity\": [\n            {\n              \"@type\": \"Question\",\n              \"name\": \"Can I use normal sunglasses for a solar eclipse?\",\n              \"acceptedAnswer\": {\n                \"@type\": \"Answer\",\n                \"text\": \"No. Ordinary sunglasses are not safe for viewing the Sun. Use certified eclipse glasses that conform to ISO 12312-2.\"\n              }\n            },\n            {\n              \"@type\": \"Question\",\n              \"name\": \"Do smart telescopes and cameras need a solar filter?\",\n              \"acceptedAnswer\": {\n                \"@type\": \"Answer\",\n                \"text\": \"Yes. During all partial phases, cameras, binoculars, smart telescopes, and telescopes require a secure front-mounted solar filter.\"\n              }\n            },\n            {\n              \"@type\": \"Question\",\n              \"name\": \"When can I remove eclipse filters?\",\n              \"acceptedAnswer\": {\n                \"@type\": \"Answer\",\n                \"text\": \"Only during totality, and only if you are physically inside the path of totality. For partial and annular phases, filters stay on throughout.\"\n              }\n            }\n          ]\n        },\n        {\n          \"@type\": \"BreadcrumbList\",\n          \"itemListElement\": [\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 1,\n              \"name\": \"Home\",\n              \"item\": \"https://ourastrojourney.co.uk/\"\n            },\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 2,\n              \"name\": \"Solar Eclipse Guide\",\n              \"item\": \"https://ourastrojourney.co.uk/solar-eclipse-guide.html\"\n            }\n          ]\n        }\n      ]\n    }\n    </script>"
 ---
-
-    
-
-    <main id="page-main" role="main">
+<main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Solar Eclipse Safety And Imaging Guide</h1>
@@ -215,8 +152,6 @@ bodyEndHtml: "
             <a href="./affiliate-links.html">Discounts & links</a>
           </nav>
         </div>
-
-
       <section>
         <div class="content-wrapper feature-card-grid guide-card-grid">
           <h2 class="section-subheading">Solar eclipse safety essentials</h2>
@@ -225,7 +160,6 @@ bodyEndHtml: "
             <p>The total solar eclipse of 12 August 2026 crossed Greenland, Iceland, and northern Spain. Across much of the UK it was seen as a late-day partial eclipse, making a clear western horizon especially important.</p>
             <p>That event is now part of the site's observing archive, but the safety and imaging guidance on this page is deliberately evergreen and applies to future partial, annular, and total solar eclipses.</p>
           </article>
-
           <article class="feature-card">
             <h3>Fast checklist</h3>
             <ul class="guide-list">
@@ -236,7 +170,6 @@ bodyEndHtml: "
               <li>Pick one or two safe household experiments for children or first-time observers.</li>
             </ul>
           </article>
-
           <article class="feature-card">
             <h3>Non-negotiable eye safety</h3>
             <ul class="guide-list">
@@ -247,7 +180,6 @@ bodyEndHtml: "
               <li>The only unaided-eye exception is totality, and only inside the path of totality when the Sun's bright face is completely covered.</li>
             </ul>
           </article>
-
           <article class="feature-card">
             <h3>When filters stay on</h3>
             <ul class="guide-list">
@@ -258,7 +190,6 @@ bodyEndHtml: "
             </ul>
             <p>For cameras and telescopes, only remove the solar filter during totality if you are truly inside the totality track and you have rehearsed that step.</p>
           </article>
-
           <article class="feature-card">
             <h3>Safe solar filters for optics</h3>
             <p>For camera lenses, binoculars, spotting scopes, and telescopes, the solar filter must be attached securely over the front opening so sunlight is reduced before it enters the optics.</p>
@@ -270,7 +201,6 @@ bodyEndHtml: "
             </ul>
             <p>Planning a solar or lunar pass of the International Space Station? Use our <a href="./iss-transit-planner.html">ISS transit planner</a> to find your coordinates and prepare for predictions. Solar-transit imaging requires the appropriate front-mounted solar filter.</p>
           </article>
-
           <article class="feature-card">
             <h3>Phones and simple imaging</h3>
             <p>A phone camera also needs a proper solar filter during the partial phases. The screen is not a protective filter, and digital zoom does not make an unfiltered image safe.</p>
@@ -281,7 +211,6 @@ bodyEndHtml: "
               <li>Inside totality, remove the phone filter only during totality if you want corona or landscape shots.</li>
             </ul>
           </article>
-
           <article class="feature-card">
             <h3>Imaging totality without missing it</h3>
             <p>Totality is much dimmer than the filtered partial phases, so it needs a different plan. The safest beginner approach is to keep it simple and avoid overcomplicated capture routines.</p>
@@ -292,7 +221,6 @@ bodyEndHtml: "
               <li>Take a few frames, then stop and look up.</li>
             </ul>
           </article>
-
           <article class="feature-card guide-experiment-card">
             <h3>Five simple household experiments</h3>
             <ol class="guide-list guide-numbered-list">
@@ -303,7 +231,6 @@ bodyEndHtml: "
               <li>Shadow-shape challenge: put jar lids, cups, or coins on white card and trace how their shadows sharpen and change as the eclipse progresses.</li>
             </ol>
           </article>
-
           <article class="feature-card guide-red-flags-card">
             <h3>Red flags</h3>
             <ul class="guide-list">
@@ -313,7 +240,6 @@ bodyEndHtml: "
               <li>Any rear-mounted eyepiece solar filter.</li>
             </ul>
           </article>
-
           <article class="feature-card">
             <h3>Related beginner pages</h3>
             <ul class="guide-list">
@@ -325,5 +251,4 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
-
     

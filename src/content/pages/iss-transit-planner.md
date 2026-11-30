@@ -1,7 +1,7 @@
 ---
 route: /iss-transit-planner.html
 source: iss-transit-planner.html
-title: "ISS Transit Finder: Solar &amp; Lunar Passes | Our Astro Journey"
+title: "ISS Transit Finder: Solar & Lunar Passes | Our Astro Journey"
 description: Find out how to predict an ISS transit across the Sun or Moon. Use location-based transit predictions, centreline guidance, timing and safe photography tips.
 canonical: https://ourastrojourney.co.uk/iss-transit-planner.html
 kind: tool
@@ -9,131 +9,60 @@ lang: en-GB
 bodyClass: iss-page
 bodyAttributes:
   class: iss-page
-headHtml: |-
-  <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta name="referrer" content="strict-origin-when-cross-origin" />
-      <title>ISS Transit Finder: Solar &amp; Lunar Passes | Our Astro Journey</title>
-      <meta name="description" content="Find out how to predict an ISS transit across the Sun or Moon. Use location-based transit predictions, centreline guidance, timing and safe photography tips." />
-      <meta name="robots" content="index, follow, max-image-preview:large" />
-      <meta name="author" content="Matt Brambley" />
-      <link rel="canonical" href="https://ourastrojourney.co.uk/iss-transit-planner.html" />
-      <link rel="alternate" hreflang="en-GB" href="https://ourastrojourney.co.uk/iss-transit-planner.html" />
-      <meta property="og:type" content="website" />
-      <meta property="og:url" content="https://ourastrojourney.co.uk/iss-transit-planner.html" />
-      <meta property="og:site_name" content="Our Astro Journey" />
-      <meta property="og:locale" content="en_GB" />
-      <meta property="og:title" content="ISS Transit Finder: Solar &amp; Lunar Passes | Our Astro Journey" />
-      <meta property="og:description" content="Find and plan ISS solar or lunar transits from your location. Get coordinates, timing, centreline tips and beginner photo guidance." />
-  <meta property="og:image" content="https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg" />
-      <meta property="og:image:secure_url" content="https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg" />
-      <meta property="og:image:alt" content="Night sky background from Our Astro Journey" />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
-      <meta name="theme-color" content="#050812" />
-      <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/branding/favicon-32x32.png" />
-      <link rel="icon" type="image/png" sizes="16x16" href="./assets/images/branding/favicon-16x16.png" />
-      <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/branding/apple-touch-icon.png" />
-      <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous" />
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-      <link rel="stylesheet" href="./assets/css/reset.css" />
-      <link rel="stylesheet" href="./assets/css/styles.css?v=20260917-nav4" />
-      <script src="/assets/js/analytics-control.js?v=20261123-fix2"></script>
-      <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "WebPage",
-            "name": "ISS Transit Planner",
-            "url": "https://ourastrojourney.co.uk/iss-transit-planner.html",
-            "description": "A beginner-friendly planner that helps users prepare for International Space Station solar and lunar transit opportunities with location coordinates, live tracking, timing, and photography guidance.",
-            "inLanguage": "en-GB"
-          },
-          {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://ourastrojourney.co.uk/"
-              },
-              {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "ISS Transit Planner",
-                "item": "https://ourastrojourney.co.uk/iss-transit-planner.html"
-              }
-            ]
-          },
-          {
-            "@type": "HowTo",
-            "name": "How to plan and photograph an ISS transit across the Sun or Moon",
-            "description": "A beginner-friendly process for finding an ISS transit prediction, positioning on the centreline, and capturing the crossing safely.",
-            "inLanguage": "en-GB",
-            "tool": [
-              {
-                "@type": "HowToTool",
-                "name": "Transit-Finder prediction tool"
-              },
-              {
-                "@type": "HowToTool",
-                "name": "GPS-accurate time source"
-              },
-              {
-                "@type": "HowToTool",
-                "name": "Sturdy tripod"
-              }
-            ],
-            "step": [
-              {
-                "@type": "HowToStep",
-                "position": 1,
-                "name": "Find a prediction",
-                "text": "Enter your planning coordinates into Transit-Finder and look for solar or lunar transits within driving distance. Lunar transits can be a good first attempt because no solar filter is needed when observing the Moon safely away from the Sun; they can occur in daylight or darkness."
-              },
-              {
-                "@type": "HowToStep",
-                "position": 2,
-                "name": "Re-check the prediction",
-                "text": "Confirm the time and centreline again 24 to 48 hours before the event, because orbit data drifts and the predicted path can shift by hundreds of metres."
-              },
-              {
-                "@type": "HowToStep",
-                "position": 3,
-                "name": "Scout the centreline",
-                "text": "Pick a spot as close to the transit centreline as possible and arrive 30 to 60 minutes early to set up calmly."
-              },
-              {
-                "@type": "HowToStep",
-                "position": 4,
-                "name": "Sync your time",
-                "text": "Use a GPS-accurate clock and start recording 10 to 15 seconds before the predicted time, since a half-second timing error can miss the shot."
-              },
-              {
-                "@type": "HowToStep",
-                "position": 5,
-                "name": "Frame and focus early",
-                "text": "Centre the Sun or Moon, focus carefully on its edge or surface detail, then lock everything down. The ISS will be at the same focus distance."
-              },
-              {
-                "@type": "HowToStep",
-                "position": 6,
-                "name": "Record video or a fast burst",
-                "text": "Use high frame rate video of 60 fps or more, or a fast continuous burst, to capture several usable frames during the half-second crossing."
-              },
-              {
-                "@type": "HowToStep",
-                "position": 7,
-                "name": "Review and stack",
-                "text": "Pull the frames that contain the station and stack or blend them into a composite showing the full crossing."
-              }
-            ]
-          }
-        ]
-      }
-      </script>
+meta:
+  - meta: true
+    charset: UTF-8
+  - meta: true
+    name: viewport
+    content: width=device-width, initial-scale=1.0
+  - meta: true
+    name: referrer
+    content: strict-origin-when-cross-origin
+  - meta: true
+    name: description
+    content: Find out how to predict an ISS transit across the Sun or Moon. Use location-based transit predictions, centreline guidance, timing and safe photography tips.
+  - meta: true
+    name: robots
+    content: index, follow, max-image-preview:large
+  - meta: true
+    name: author
+    content: Matt Brambley
+  - meta: true
+    property: og:type
+    content: website
+  - meta: true
+    property: og:url
+    content: https://ourastrojourney.co.uk/iss-transit-planner.html
+  - meta: true
+    property: og:site_name
+    content: Our Astro Journey
+  - meta: true
+    property: og:locale
+    content: en_GB
+  - meta: true
+    property: og:title
+    content: "ISS Transit Finder: Solar & Lunar Passes | Our Astro Journey"
+  - meta: true
+    property: og:description
+    content: Find and plan ISS solar or lunar transits from your location. Get coordinates, timing, centreline tips and beginner photo guidance.
+  - meta: true
+    property: og:image
+    content: https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg
+  - meta: true
+    property: og:image:secure_url
+    content: https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg
+  - meta: true
+    property: og:image:alt
+    content: Night sky background from Our Astro Journey
+  - meta: true
+    property: og:image:width
+    content: "1200"
+  - meta: true
+    property: og:image:height
+    content: "630"
+  - meta: true
+    name: theme-color
+    content: "#050812"
 headerHtml: |-
   <header id="header-main">
         <div class="logo-container"><a href="./" class="nav-link logo-link" id="logo"><img src="./assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="1408" height="768"></a></div>
@@ -194,11 +123,9 @@ bodyEndHtml: "
   \    <script src=\"./assets/js/main.js?v=20260917-nav3\"></script>
 
   \  "
+headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/iss-transit-planner.html\" />\n    <link rel=\"alternate\" hreflang=\"en-GB\" href=\"https://ourastrojourney.co.uk/iss-transit-planner.html\" />\n\n\n\n\n\n\n\n\n\n\n\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"./assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\" />\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260917-nav4\" />\n    <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\"></script>\n    <script type=\"application/ld+json\">\n    {\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"WebPage\",\n          \"name\": \"ISS Transit Planner\",\n          \"url\": \"https://ourastrojourney.co.uk/iss-transit-planner.html\",\n          \"description\": \"A beginner-friendly planner that helps users prepare for International Space Station solar and lunar transit opportunities with location coordinates, live tracking, timing, and photography guidance.\",\n          \"inLanguage\": \"en-GB\"\n        },\n        {\n          \"@type\": \"BreadcrumbList\",\n          \"itemListElement\": [\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 1,\n              \"name\": \"Home\",\n              \"item\": \"https://ourastrojourney.co.uk/\"\n            },\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 2,\n              \"name\": \"ISS Transit Planner\",\n              \"item\": \"https://ourastrojourney.co.uk/iss-transit-planner.html\"\n            }\n          ]\n        },\n        {\n          \"@type\": \"HowTo\",\n          \"name\": \"How to plan and photograph an ISS transit across the Sun or Moon\",\n          \"description\": \"A beginner-friendly process for finding an ISS transit prediction, positioning on the centreline, and capturing the crossing safely.\",\n          \"inLanguage\": \"en-GB\",\n          \"tool\": [\n            {\n              \"@type\": \"HowToTool\",\n              \"name\": \"Transit-Finder prediction tool\"\n            },\n            {\n              \"@type\": \"HowToTool\",\n              \"name\": \"GPS-accurate time source\"\n            },\n            {\n              \"@type\": \"HowToTool\",\n              \"name\": \"Sturdy tripod\"\n            }\n          ],\n          \"step\": [\n            {\n              \"@type\": \"HowToStep\",\n              \"position\": 1,\n              \"name\": \"Find a prediction\",\n              \"text\": \"Enter your planning coordinates into Transit-Finder and look for solar or lunar transits within driving distance. Lunar transits can be a good first attempt because no solar filter is needed when observing the Moon safely away from the Sun; they can occur in daylight or darkness.\"\n            },\n            {\n              \"@type\": \"HowToStep\",\n              \"position\": 2,\n              \"name\": \"Re-check the prediction\",\n              \"text\": \"Confirm the time and centreline again 24 to 48 hours before the event, because orbit data drifts and the predicted path can shift by hundreds of metres.\"\n            },\n            {\n              \"@type\": \"HowToStep\",\n              \"position\": 3,\n              \"name\": \"Scout the centreline\",\n              \"text\": \"Pick a spot as close to the transit centreline as possible and arrive 30 to 60 minutes early to set up calmly.\"\n            },\n            {\n              \"@type\": \"HowToStep\",\n              \"position\": 4,\n              \"name\": \"Sync your time\",\n              \"text\": \"Use a GPS-accurate clock and start recording 10 to 15 seconds before the predicted time, since a half-second timing error can miss the shot.\"\n            },\n            {\n              \"@type\": \"HowToStep\",\n              \"position\": 5,\n              \"name\": \"Frame and focus early\",\n              \"text\": \"Centre the Sun or Moon, focus carefully on its edge or surface detail, then lock everything down. The ISS will be at the same focus distance.\"\n            },\n            {\n              \"@type\": \"HowToStep\",\n              \"position\": 6,\n              \"name\": \"Record video or a fast burst\",\n              \"text\": \"Use high frame rate video of 60 fps or more, or a fast continuous burst, to capture several usable frames during the half-second crossing.\"\n            },\n            {\n              \"@type\": \"HowToStep\",\n              \"position\": 7,\n              \"name\": \"Review and stack\",\n              \"text\": \"Pull the frames that contain the station and stack or blend them into a composite showing the full crossing.\"\n            }\n          ]\n        }\n      ]\n    }\n    </script>"
 ---
-
-    
-
-    <main id="page-main" role="main">
+<main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">ISS Transit Finder: Plan Solar &amp; Lunar Crossings</h1>
@@ -214,7 +141,6 @@ bodyEndHtml: "
             <a href="./hubble-jwst-fits-downloader.html">Hubble & JWST data</a>
           </nav>
         </div>
-
       <section>
         <div class="content-wrapper">
           <article class="feature-card">
@@ -222,7 +148,6 @@ bodyEndHtml: "
             <p>The International Space Station orbits about 420 km above Earth, travelling at roughly 27,600 km/h. From a narrow strip of ground, usually only a few kilometres wide, it occasionally passes directly between you and the Sun or Moon. That is an ISS transit, and it is over fast: most last between half a second and a second and a half.</p>
             <p>Because everything happens so quickly, success comes from planning rather than expensive gear. You need an accurate prediction, a spot on the centreline of the transit path, precise time, and a camera already recording before the station arrives.</p>
           </article>
-
           <div class="iss-panel">
             <div class="iss-controls">
               <p>Search your observing location to get precise coordinates for <a href="https://transit-finder.com/" target="_blank" rel="noopener noreferrer">Transit-Finder</a>, the standard free tool for predicting ISS solar and lunar transits near you.</p>
@@ -289,7 +214,6 @@ bodyEndHtml: "
               </div>
             </div>
           </div>
-
           <article class="feature-card">
             <h2>ISS transit finder: how to check your location</h2>
             <p>Looking for an ISS solar transit calculator or an ISS Moon transit finder? This page helps you find your observing coordinates; <a href="https://transit-finder.com/" target="_blank" rel="noopener noreferrer">Transit-Finder</a> calculates the predicted crossing times and ground tracks. The live ISS position displayed above is not a transit prediction.</p>
@@ -301,7 +225,6 @@ bodyEndHtml: "
             </ol>
             <p>Predictions are location-specific. A transit visible from one town may be missed entirely a few kilometres away, and the ISS passing overhead does not necessarily mean it will cross the Sun or Moon.</p>
           </article>
-
           <article class="feature-card">
             <h2>ISS solar and lunar transit questions</h2>
             <h3>How do I find the next ISS transit near me?</h3>
@@ -315,7 +238,6 @@ bodyEndHtml: "
             <h3>Do I need a solar filter to photograph an ISS transit?</h3>
             <p>For a solar transit, yes: use a suitable certified solar filter securely fitted over the front of the telescope or camera lens before aiming at the Sun. Lunar transits do not require a solar filter, provided your equipment is not aimed at the Sun.</p>
           </article>
-
           <article class="feature-card">
             <h2>How to plan your first ISS transit photo</h2>
             <ol class="resource-list">
@@ -328,13 +250,11 @@ bodyEndHtml: "
               <li><strong>Review and stack.</strong> Pull the frames that contain the station and stack or blend them into a composite showing the full crossing. Tools like PIPP and AutoStakkert are listed on our <a href="./useful-resources.html">resources page</a>.</li>
             </ol>
           </article>
-
           <article class="feature-card iss-safety-card">
             <h2>Solar transits: safety first</h2>
             <p><strong>Never point a telescope, telephoto lens, or your eyes at the Sun without a certified full-aperture solar filter fitted to the front of the optics.</strong> Concentrated sunlight can permanently damage eyesight and camera sensors in an instant.</p>
             <p>The same rules that apply to eclipse photography apply to solar ISS transits. Read our <a href="./solar-eclipse-guide.html">solar eclipse safety guide</a> before attempting any solar imaging, and inspect filters for scratches or pinholes before every session.</p>
           </article>
-
           <article class="feature-card">
             <h2>Beginner camera settings that work</h2>
             <ul class="resource-list">
@@ -344,7 +264,6 @@ bodyEndHtml: "
               <li><strong>Support:</strong> a sturdy tripod with everything locked down. There is no time to track the station manually, so a fixed frame with the target centred is the reliable approach.</li>
             </ul>
           </article>
-
           <article class="feature-card">
             <h2>Pair transit planning with these pages</h2>
             <ul class="resource-list">
@@ -354,7 +273,6 @@ bodyEndHtml: "
               <li><a href="./gallery.html">Gallery</a> and <a href="./moon-gallery.html">Moon gallery</a> to see what beginner setups can achieve.</li>
             </ul>
           </article>
-
           <article class="feature-card iss-share-card">
             <h2>Caught the ISS? Tag us!</h2>
             <p>If you capture the ISS crossing the Sun or Moon, we would love to see it. Share your image or video and tag us so we can celebrate your capture:</p>
@@ -367,5 +285,4 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
-
     

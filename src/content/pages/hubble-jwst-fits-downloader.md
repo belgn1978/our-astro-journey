@@ -1,133 +1,28 @@
 ---
 route: /hubble-jwst-fits-downloader.html
 source: hubble-jwst-fits-downloader.html
-title: Hubble &amp; JWST Downloader — Under Maintenance | Our Astro Journey
+title: Hubble & JWST Downloader — Under Maintenance | Our Astro Journey
 description: The Our Astro Journey Hubble & JWST image data downloader is temporarily offline while we test improvements to the download and FITS processing workflow.
 canonical: https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html
 kind: page
 lang: en-GB
 bodyClass: ""
 bodyAttributes: {}
-headHtml: |-
-  <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta name="referrer" content="strict-origin-when-cross-origin" />
-      <title>Hubble &amp; JWST Downloader — Under Maintenance | Our Astro Journey</title>
-      <meta name="description" content="The Our Astro Journey Hubble & JWST image data downloader is temporarily offline while we test improvements to the download and FITS processing workflow." />
-      <link rel="canonical" href="https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html" />
-      <meta name="theme-color" content="#050812" />
-      <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/branding/favicon-32x32.png" />
-      <link rel="icon" type="image/png" sizes="16x16" href="./assets/images/branding/favicon-16x16.png" />
-      <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/branding/apple-touch-icon.png" />
-      <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous" />
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-      <link rel="stylesheet" href="./assets/css/reset.css" />
-      <link rel="stylesheet" href="./assets/css/styles.css?v=20260924-subnav-dark1" />
-      <style>
-        .maintenance-main {
-          min-height: 68vh;
-          display: grid;
-          place-items: center;
-          padding: clamp(2.5rem, 7vw, 5rem) 1rem;
-        }
-
-        .maintenance-card {
-          width: min(760px, 100%);
-          padding: clamp(1.5rem, 4vw, 2.5rem);
-          border: 1px solid rgba(88, 187, 255, 0.3);
-          border-radius: 24px;
-          background:
-            radial-gradient(circle at 50% 0%, rgba(29, 126, 201, 0.14), transparent 44%),
-            rgba(10, 22, 43, 0.94);
-          box-shadow: 0 22px 65px rgba(0, 0, 0, 0.34);
-          text-align: center;
-        }
-
-        .maintenance-icon {
-          width: 64px;
-          height: 64px;
-          display: grid;
-          place-items: center;
-          margin: 0 auto 1.15rem;
-          border: 1px solid rgba(88, 187, 255, 0.38);
-          border-radius: 50%;
-          background: rgba(37, 145, 226, 0.12);
-          color: #7ec8ff;
-          font-size: 1.65rem;
-        }
-
-        .maintenance-kicker {
-          margin: 0 0 0.55rem;
-          color: #75c6ff;
-          font-size: 0.88rem;
-          font-weight: 800;
-          letter-spacing: 0.09em;
-          text-transform: uppercase;
-        }
-
-        .maintenance-card h1 {
-          max-width: 650px;
-          margin: 0 auto 1rem;
-          font-size: clamp(2rem, 5vw, 3rem);
-          line-height: 1.12;
-        }
-
-        .maintenance-card p {
-          max-width: 620px;
-          margin: 0.7rem auto;
-          color: rgba(238, 247, 255, 0.82);
-          font-size: clamp(1rem, 2.2vw, 1.08rem);
-          line-height: 1.65;
-        }
-
-        .maintenance-actions {
-          display: flex;
-          justify-content: center;
-          gap: 0.75rem;
-          flex-wrap: wrap;
-          margin-top: 1.5rem;
-        }
-
-        .maintenance-note {
-          margin-top: 1.35rem !important;
-          color: rgba(238, 247, 255, 0.58) !important;
-          font-size: 0.92rem !important;
-        }
-
-        @media (max-width: 640px) {
-          .maintenance-main {
-            min-height: 62vh;
-            align-items: start;
-            padding-top: 2rem;
-          }
-
-          .maintenance-card {
-            padding: 1.4rem 1.15rem 1.55rem;
-            border-radius: 20px;
-          }
-
-          .maintenance-icon {
-            width: 54px;
-            height: 54px;
-            margin-bottom: 0.9rem;
-            font-size: 1.4rem;
-          }
-
-          .maintenance-card h1 {
-            font-size: clamp(1.85rem, 9vw, 2.35rem);
-          }
-
-          .maintenance-actions {
-            flex-direction: column;
-          }
-
-          .maintenance-actions .button {
-            width: 100%;
-            justify-content: center;
-          }
-        }
-      </style>
-    <script src="/assets/js/analytics-control.js?v=20261123-fix2" defer></script>
+meta:
+  - meta: true
+    charset: UTF-8
+  - meta: true
+    name: viewport
+    content: width=device-width, initial-scale=1.0
+  - meta: true
+    name: referrer
+    content: strict-origin-when-cross-origin
+  - meta: true
+    name: description
+    content: The Our Astro Journey Hubble & JWST image data downloader is temporarily offline while we test improvements to the download and FITS processing workflow.
+  - meta: true
+    name: theme-color
+    content: "#050812"
 headerHtml: |-
   <header id="header-main">
         <div class="logo-container">
@@ -195,12 +90,9 @@ bodyEndHtml: |2-
 
       <script src="./assets/js/main.js?v=20260917-nav3"></script>
     <div style="text-align:center;padding:1rem"><button type="button" class="footer-cookie-settings" data-cookie-settings>Cookie settings</button></div><script>document.addEventListener("click",function(e){var b=e.target.closest("[data-cookie-settings]");if(b&&window.OAJCookiePreferences){window.OAJCookiePreferences.show();}});</script>
+headExtrasHtml: "\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html\" />\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"./assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\" />\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260924-subnav-dark1\" />\n    <style>\n      .maintenance-main {\n        min-height: 68vh;\n        display: grid;\n        place-items: center;\n        padding: clamp(2.5rem, 7vw, 5rem) 1rem;\n      }\n\n      .maintenance-card {\n        width: min(760px, 100%);\n        padding: clamp(1.5rem, 4vw, 2.5rem);\n        border: 1px solid rgba(88, 187, 255, 0.3);\n        border-radius: 24px;\n        background:\n          radial-gradient(circle at 50% 0%, rgba(29, 126, 201, 0.14), transparent 44%),\n          rgba(10, 22, 43, 0.94);\n        box-shadow: 0 22px 65px rgba(0, 0, 0, 0.34);\n        text-align: center;\n      }\n\n      .maintenance-icon {\n        width: 64px;\n        height: 64px;\n        display: grid;\n        place-items: center;\n        margin: 0 auto 1.15rem;\n        border: 1px solid rgba(88, 187, 255, 0.38);\n        border-radius: 50%;\n        background: rgba(37, 145, 226, 0.12);\n        color: #7ec8ff;\n        font-size: 1.65rem;\n      }\n\n      .maintenance-kicker {\n        margin: 0 0 0.55rem;\n        color: #75c6ff;\n        font-size: 0.88rem;\n        font-weight: 800;\n        letter-spacing: 0.09em;\n        text-transform: uppercase;\n      }\n\n      .maintenance-card h1 {\n        max-width: 650px;\n        margin: 0 auto 1rem;\n        font-size: clamp(2rem, 5vw, 3rem);\n        line-height: 1.12;\n      }\n\n      .maintenance-card p {\n        max-width: 620px;\n        margin: 0.7rem auto;\n        color: rgba(238, 247, 255, 0.82);\n        font-size: clamp(1rem, 2.2vw, 1.08rem);\n        line-height: 1.65;\n      }\n\n      .maintenance-actions {\n        display: flex;\n        justify-content: center;\n        gap: 0.75rem;\n        flex-wrap: wrap;\n        margin-top: 1.5rem;\n      }\n\n      .maintenance-note {\n        margin-top: 1.35rem !important;\n        color: rgba(238, 247, 255, 0.58) !important;\n        font-size: 0.92rem !important;\n      }\n\n      @media (max-width: 640px) {\n        .maintenance-main {\n          min-height: 62vh;\n          align-items: start;\n          padding-top: 2rem;\n        }\n\n        .maintenance-card {\n          padding: 1.4rem 1.15rem 1.55rem;\n          border-radius: 20px;\n        }\n\n        .maintenance-icon {\n          width: 54px;\n          height: 54px;\n          margin-bottom: 0.9rem;\n          font-size: 1.4rem;\n        }\n\n        .maintenance-card h1 {\n          font-size: clamp(1.85rem, 9vw, 2.35rem);\n        }\n\n        .maintenance-actions {\n          flex-direction: column;\n        }\n\n        .maintenance-actions .button {\n          width: 100%;\n          justify-content: center;\n        }\n      }\n    </style>\n  <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\" defer></script>"
 ---
-
-
-    
-
-    <main id="page-main">
+<main id="page-main">
       <section class="maintenance-main">
         <div class="maintenance-card">
           <div class="maintenance-icon" aria-hidden="true">
@@ -218,5 +110,4 @@ bodyEndHtml: |2-
         </div>
       </section>
     </main>
-
     

@@ -10,121 +10,69 @@ bodyClass: finder-page
 bodyAttributes:
   class: finder-page
   id: page-top
-headHtml: |-
-  <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta name="referrer" content="strict-origin-when-cross-origin" />
-      <meta name="robots" content="noindex, nofollow, noarchive" />
-      <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-      <meta http-equiv="Pragma" content="no-cache" />
-      <meta http-equiv="Expires" content="0" />
-      <title>TEST BUILD — Hubble & JWST FITS Downloader | Our Astro Journey</title>
-      <meta name="description" content="Search public Hubble and JWST FITS data in MAST, find useful datasets and filters, and build a download basket for image processing." />
-      <meta name="author" content="Matt Brambley" />
-      <link rel="canonical" href="https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html" />
-      <link rel="alternate" hreflang="en-GB" href="https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html" />
-      <meta property="og:type" content="website" />
-      <meta property="og:url" content="https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html" />
-      <meta property="og:site_name" content="Our Astro Journey" />
-      <meta property="og:locale" content="en_GB" />
-      <meta property="og:title" content="Hubble &amp; JWST FITS Downloader | Our Astro Journey" />
-      <meta property="og:description" content="Search public Hubble and JWST FITS data in MAST, find useful datasets and filters, and build a download basket for image processing." />
-
-
-  <meta property="og:image" content="https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg" />
-      <meta property="og:image:secure_url" content="https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg" />
-      <meta property="og:image:alt" content="Night sky background from Our Astro Journey" />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
-      <meta name="theme-color" content="#050812" />
-      <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/branding/favicon-32x32.png" />
-      <link rel="icon" type="image/png" sizes="16x16" href="./assets/images/branding/favicon-16x16.png" />
-      <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/branding/apple-touch-icon.png" />
-      <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous" />
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-      <link rel="stylesheet" href="./assets/css/reset.css" />
-      <link rel="stylesheet" href="./assets/css/styles.css?v=20260924-subnav-dark1" />
-      <style>
-        .finder-basket [hidden]{display:none!important}
-        /* Native dropdown menus need opaque option backgrounds on Windows/Chrome. */
-        #finder-mode {color:#f4f8ff;color-scheme:dark;background-color:#14233d}
-        #finder-mode option {color:#f4f8ff;background-color:#14233d}
-        #finder-mode option:checked {color:#ffffff;background-color:#245a94}
-        .finder-results-pager{display:flex;align-items:center;justify-content:center;gap:.9rem;flex-wrap:wrap;margin:1.25rem 0;padding:.9rem 1rem;border:1px solid rgba(126,196,255,.18);border-radius:16px;background:rgba(255,255,255,.045)}
-        .finder-results-pager .button{min-width:8.25rem}
-        .finder-results-pager .button:disabled{opacity:.42;cursor:not-allowed}
-        .finder-results-page-label{min-width:7.5rem;text-align:center;color:rgba(255,255,255,.82);font-weight:700}
-        .finder-page-range{text-align:center;color:rgba(255,255,255,.68);font-size:.92rem}
-        .finder-back-to-top{position:fixed;right:1.2rem;bottom:1.2rem;z-index:2600;width:3.25rem;height:3.25rem;display:flex;align-items:center;justify-content:center;border:1px solid rgba(126,196,255,.72);border-radius:999px;background:rgba(13,30,58,.96);color:#fff!important;text-decoration:none!important;font-size:1.7rem;font-weight:800;line-height:1;box-shadow:0 12px 34px rgba(0,0,0,.42);backdrop-filter:blur(12px)}
-        .finder-back-to-top:hover,.finder-back-to-top:focus-visible{background:rgba(30,116,202,.98);transform:translateY(-2px)}
-        .group-add-unavailable{opacity:.55;cursor:not-allowed}
-        @media(max-width:640px){.finder-results-page-label{order:-1;flex:0 0 100%}.finder-results-pager .button{flex:1 1 0;min-width:7rem}.finder-back-to-top{right:.9rem;bottom:.9rem;width:3rem;height:3rem}}
-      </style>
-      <script src="/assets/js/analytics-control.js?v=20261123-fix2"></script>
-      <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "WebApplication",
-            "name": "Hubble & JWST Image Data Downloader",
-            "url": "https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html",
-            "applicationCategory": "EducationalApplication",
-            "operatingSystem": "Any (web browser)",
-            "browserRequirements": "Requires JavaScript",
-            "isAccessibleForFree": true,
-            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
-            "description": "A free beginner-friendly web tool to search and download public Hubble Space Telescope and James Webb Space Telescope FITS data from the official MAST archive, with dataset, filter and download recommendations for astrophotography image processing.",
-            "inLanguage": "en-GB",
-            "isPartOf": { "@id": "https://ourastrojourney.co.uk/#website" },
-            "creator": { "@id": "https://ourastrojourney.co.uk/#person" }
-          },
-          {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ourastrojourney.co.uk/" },
-              { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://ourastrojourney.co.uk/tools.html" },
-              { "@type": "ListItem", "position": 3, "name": "Hubble & JWST Image Data Downloader", "item": "https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html" }
-            ]
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Can I download JWST images for free?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Yes. Once an observation's exclusive access period ends, JWST data becomes public on the MAST archive and anyone can download the FITS files for free, including for astrophotography processing projects." }
-              },
-              {
-                "@type": "Question",
-                "name": "Can I download Hubble images for free?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Yes. Public Hubble data is free to download from the MAST archive. This tool helps you find the right observations and files; the downloads come directly from the official archive." }
-              },
-              {
-                "@type": "Question",
-                "name": "Which files should a beginner download?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Start with the combined, calibrated images: look for i2d files for JWST and drc or drz files for Hubble. These are already calibrated and combined, so you can open them directly in software such as Siril or PixInsight without running the raw calibration pipeline." }
-              },
-              {
-                "@type": "Question",
-                "name": "What are FITS files?",
-                "acceptedAnswer": { "@type": "Answer", "text": "FITS (Flexible Image Transport System) is the standard file format for professional astronomy data. It stores the image pixels plus metadata such as the telescope, instrument, filter, exposure time and sky coordinates. Siril, PixInsight, FITS Liberator and Photoshop (with plugins) can open them." }
-              },
-              {
-                "@type": "Question",
-                "name": "Does Our Astro Journey host these files?",
-                "acceptedAnswer": { "@type": "Answer", "text": "No. All results and downloads come directly from the Mikulski Archive for Space Telescopes (MAST) at the Space Telescope Science Institute, the official archive for Hubble and JWST. Our Astro Journey only helps you locate and organise the public datasets." }
-              },
-              {
-                "@type": "Question",
-                "name": "How much storage space do JWST files need?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Individual combined JWST images are often 100 MB or more each, and full multi-filter datasets can reach several gigabytes. Check the estimated size shown in the download basket before starting, and use a computer with plenty of free storage." }
-              }
-            ]
-          }
-        ]
-      }
-      </script>
+meta:
+  - meta: true
+    charset: UTF-8
+  - meta: true
+    name: viewport
+    content: width=device-width, initial-scale=1.0
+  - meta: true
+    name: referrer
+    content: strict-origin-when-cross-origin
+  - meta: true
+    name: robots
+    content: noindex, nofollow, noarchive
+  - meta: true
+    http-equiv: Cache-Control
+    content: no-cache, no-store, must-revalidate
+  - meta: true
+    http-equiv: Pragma
+    content: no-cache
+  - meta: true
+    http-equiv: Expires
+    content: "0"
+  - meta: true
+    name: description
+    content: Search public Hubble and JWST FITS data in MAST, find useful datasets and filters, and build a download basket for image processing.
+  - meta: true
+    name: author
+    content: Matt Brambley
+  - meta: true
+    property: og:type
+    content: website
+  - meta: true
+    property: og:url
+    content: https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html
+  - meta: true
+    property: og:site_name
+    content: Our Astro Journey
+  - meta: true
+    property: og:locale
+    content: en_GB
+  - meta: true
+    property: og:title
+    content: Hubble & JWST FITS Downloader | Our Astro Journey
+  - meta: true
+    property: og:description
+    content: Search public Hubble and JWST FITS data in MAST, find useful datasets and filters, and build a download basket for image processing.
+  - meta: true
+    property: og:image
+    content: https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg
+  - meta: true
+    property: og:image:secure_url
+    content: https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg
+  - meta: true
+    property: og:image:alt
+    content: Night sky background from Our Astro Journey
+  - meta: true
+    property: og:image:width
+    content: "1200"
+  - meta: true
+    property: og:image:height
+    content: "630"
+  - meta: true
+    name: theme-color
+    content: "#050812"
 headerHtml: |-
   <header id="header-main">
         <div class="logo-container"><a href="./" class="nav-link logo-link" id="logo"><img src="./assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="1408" height="768"></a></div>
@@ -195,11 +143,9 @@ bodyEndHtml: "
   \    <a href=\"#page-top\" id=\"finder-back-to-top\" class=\"finder-back-to-top\" aria-label=\"Back to top\" title=\"Back to top\" style=\"position:fixed!important;right:18px!important;bottom:18px!important;z-index:99999!important;width:54px!important;height:54px!important;display:flex!important;align-items:center!important;justify-content:center!important;border-radius:50%!important;background:#167dcc!important;border:2px solid #8bd4ff!important;color:#fff!important;text-decoration:none!important;font-size:30px!important;font-weight:800!important;line-height:1!important;box-shadow:0 10px 30px rgba(0,0,0,.55)!important;opacity:1!important;visibility:visible!important;\">↑</a>
 
   \  "
+headExtrasHtml: "\n\n\n\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html\" />\n    <link rel=\"alternate\" hreflang=\"en-GB\" href=\"https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html\" />\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"./assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\" />\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260924-subnav-dark1\" />\n    <style>\n      .finder-basket [hidden]{display:none!important}\n      /* Native dropdown menus need opaque option backgrounds on Windows/Chrome. */\n      #finder-mode {color:#f4f8ff;color-scheme:dark;background-color:#14233d}\n      #finder-mode option {color:#f4f8ff;background-color:#14233d}\n      #finder-mode option:checked {color:#ffffff;background-color:#245a94}\n      .finder-results-pager{display:flex;align-items:center;justify-content:center;gap:.9rem;flex-wrap:wrap;margin:1.25rem 0;padding:.9rem 1rem;border:1px solid rgba(126,196,255,.18);border-radius:16px;background:rgba(255,255,255,.045)}\n      .finder-results-pager .button{min-width:8.25rem}\n      .finder-results-pager .button:disabled{opacity:.42;cursor:not-allowed}\n      .finder-results-page-label{min-width:7.5rem;text-align:center;color:rgba(255,255,255,.82);font-weight:700}\n      .finder-page-range{text-align:center;color:rgba(255,255,255,.68);font-size:.92rem}\n      .finder-back-to-top{position:fixed;right:1.2rem;bottom:1.2rem;z-index:2600;width:3.25rem;height:3.25rem;display:flex;align-items:center;justify-content:center;border:1px solid rgba(126,196,255,.72);border-radius:999px;background:rgba(13,30,58,.96);color:#fff!important;text-decoration:none!important;font-size:1.7rem;font-weight:800;line-height:1;box-shadow:0 12px 34px rgba(0,0,0,.42);backdrop-filter:blur(12px)}\n      .finder-back-to-top:hover,.finder-back-to-top:focus-visible{background:rgba(30,116,202,.98);transform:translateY(-2px)}\n      .group-add-unavailable{opacity:.55;cursor:not-allowed}\n      @media(max-width:640px){.finder-results-page-label{order:-1;flex:0 0 100%}.finder-results-pager .button{flex:1 1 0;min-width:7rem}.finder-back-to-top{right:.9rem;bottom:.9rem;width:3rem;height:3rem}}\n    </style>\n    <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\"></script>\n    <script type=\"application/ld+json\">\n    {\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"WebApplication\",\n          \"name\": \"Hubble & JWST Image Data Downloader\",\n          \"url\": \"https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html\",\n          \"applicationCategory\": \"EducationalApplication\",\n          \"operatingSystem\": \"Any (web browser)\",\n          \"browserRequirements\": \"Requires JavaScript\",\n          \"isAccessibleForFree\": true,\n          \"offers\": { \"@type\": \"Offer\", \"price\": \"0\", \"priceCurrency\": \"GBP\" },\n          \"description\": \"A free beginner-friendly web tool to search and download public Hubble Space Telescope and James Webb Space Telescope FITS data from the official MAST archive, with dataset, filter and download recommendations for astrophotography image processing.\",\n          \"inLanguage\": \"en-GB\",\n          \"isPartOf\": { \"@id\": \"https://ourastrojourney.co.uk/#website\" },\n          \"creator\": { \"@id\": \"https://ourastrojourney.co.uk/#person\" }\n        },\n        {\n          \"@type\": \"BreadcrumbList\",\n          \"itemListElement\": [\n            { \"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://ourastrojourney.co.uk/\" },\n            { \"@type\": \"ListItem\", \"position\": 2, \"name\": \"Tools\", \"item\": \"https://ourastrojourney.co.uk/tools.html\" },\n            { \"@type\": \"ListItem\", \"position\": 3, \"name\": \"Hubble & JWST Image Data Downloader\", \"item\": \"https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html\" }\n          ]\n        },\n        {\n          \"@type\": \"FAQPage\",\n          \"mainEntity\": [\n            {\n              \"@type\": \"Question\",\n              \"name\": \"Can I download JWST images for free?\",\n              \"acceptedAnswer\": { \"@type\": \"Answer\", \"text\": \"Yes. Once an observation's exclusive access period ends, JWST data becomes public on the MAST archive and anyone can download the FITS files for free, including for astrophotography processing projects.\" }\n            },\n            {\n              \"@type\": \"Question\",\n              \"name\": \"Can I download Hubble images for free?\",\n              \"acceptedAnswer\": { \"@type\": \"Answer\", \"text\": \"Yes. Public Hubble data is free to download from the MAST archive. This tool helps you find the right observations and files; the downloads come directly from the official archive.\" }\n            },\n            {\n              \"@type\": \"Question\",\n              \"name\": \"Which files should a beginner download?\",\n              \"acceptedAnswer\": { \"@type\": \"Answer\", \"text\": \"Start with the combined, calibrated images: look for i2d files for JWST and drc or drz files for Hubble. These are already calibrated and combined, so you can open them directly in software such as Siril or PixInsight without running the raw calibration pipeline.\" }\n            },\n            {\n              \"@type\": \"Question\",\n              \"name\": \"What are FITS files?\",\n              \"acceptedAnswer\": { \"@type\": \"Answer\", \"text\": \"FITS (Flexible Image Transport System) is the standard file format for professional astronomy data. It stores the image pixels plus metadata such as the telescope, instrument, filter, exposure time and sky coordinates. Siril, PixInsight, FITS Liberator and Photoshop (with plugins) can open them.\" }\n            },\n            {\n              \"@type\": \"Question\",\n              \"name\": \"Does Our Astro Journey host these files?\",\n              \"acceptedAnswer\": { \"@type\": \"Answer\", \"text\": \"No. All results and downloads come directly from the Mikulski Archive for Space Telescopes (MAST) at the Space Telescope Science Institute, the official archive for Hubble and JWST. Our Astro Journey only helps you locate and organise the public datasets.\" }\n            },\n            {\n              \"@type\": \"Question\",\n              \"name\": \"How much storage space do JWST files need?\",\n              \"acceptedAnswer\": { \"@type\": \"Answer\", \"text\": \"Individual combined JWST images are often 100 MB or more each, and full multi-filter datasets can reach several gigabytes. Check the estimated size shown in the download basket before starting, and use a computer with plenty of free storage.\" }\n            }\n          ]\n        }\n      ]\n    }\n    </script>"
 ---
-
-    
-
-    <main id="page-main" role="main">
+<main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Hubble &amp; JWST Image Data Library</h1>
@@ -215,8 +161,6 @@ bodyEndHtml: "
             <a href="./hubble-jwst-fits-downloader.html" aria-current="page">Hubble & JWST data</a>
           </nav>
         </div>
-
-
       <section aria-label="Three-filter Hubble starter dataset">
         <div class="content-wrapper">
           <article class="feature-card">
@@ -254,7 +198,6 @@ bodyEndHtml: "
           </div>
         </div>
       </section>
-
       <section id="finder-tool" aria-labelledby="finder-tool-heading">
         <div class="content-wrapper">
           <h2 id="finder-tool-heading" class="visually-hidden">Search the archive</h2>
@@ -298,7 +241,6 @@ bodyEndHtml: "
               <p id="finder-status" class="finder-status" role="status" aria-live="polite"></p>
             </form>
           </div>
-
           <div id="finder-basket" class="finder-basket" hidden>
             <div class="basket-header">
               <h2 class="basket-heading">Your processing FITS</h2>
@@ -328,11 +270,9 @@ bodyEndHtml: "
               <input id="science-file" type="file" accept=".fits,.fit,.fts" />
             </details>
           </div>
-
           <div id="finder-results" class="finder-results" aria-live="polite"></div>
         </div>
       </section>
-
       <section id="finder-about" aria-labelledby="finder-about-heading">
         <div class="content-wrapper">
           <h2 class="section-heading" id="finder-about-heading">What is the Hubble &amp; JWST Image Data Downloader?</h2>
@@ -382,7 +322,6 @@ bodyEndHtml: "
           </div>
         </div>
       </section>
-
       <section id="finder-faq" aria-labelledby="finder-faq-heading">
         <div class="content-wrapper">
           <h2 class="section-heading" id="finder-faq-heading">Frequently asked questions</h2>
@@ -447,5 +386,4 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
-
     

@@ -1,12 +1,15 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import PageMetadata from '../components/PageMetadata.astro';
 
 interface Props {
   page: {
     data: {
       lang: string;
-      headHtml: string;
+      title: string;
+      meta: Record<string, string | boolean>[];
+      headExtrasHtml: string;
       headerHtml: string;
       beforeHeaderHtml: string;
       footerHtml: string;
@@ -19,7 +22,10 @@ const { page } = Astro.props;
 ---
 <!doctype html>
 <html lang={page.data.lang}>
-  <head><Fragment set:html={page.data.headHtml} /></head>
+  <head>
+    <PageMetadata title={page.data.title} meta={page.data.meta} />
+    <Fragment set:html={page.data.headExtrasHtml} />
+  </head>
   <body {...page.data.bodyAttributes}>
     <Fragment set:html={page.data.beforeHeaderHtml} />
     <SiteHeader html={page.data.headerHtml} />

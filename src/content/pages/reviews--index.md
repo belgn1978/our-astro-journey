@@ -9,33 +9,48 @@ lang: en-GB
 bodyClass: reviews-page
 bodyAttributes:
   class: reviews-page
-headHtml: |-
-  <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta name="referrer" content="strict-origin-when-cross-origin" />
-      <title>Beginner Telescope Reviews | Smart Telescope Guides</title>
-      <meta name="description" content="Read honest beginner-friendly astronomy and smart telescope reviews, with practical pros, cons, and setup notes from real UK observing sessions." />
-      <meta name="robots" content="noindex, follow" />
-      <meta name="author" content="Matt Brambley" />
-      <link rel="canonical" href="https://ourastrojourney.co.uk/reviews.html" />
-      <meta http-equiv="refresh" content="0; url=https://ourastrojourney.co.uk/reviews.html" />
-      <script>
-        window.location.replace('https://ourastrojourney.co.uk/reviews.html' + window.location.search + window.location.hash);
-      </script>
-      <meta property="og:type" content="website" />
-      <meta property="og:url" content="https://ourastrojourney.co.uk/reviews.html" />
-      <meta property="og:site_name" content="Our Astro Journey" />
-      <meta property="og:locale" content="en_GB" />
-      <meta property="og:title" content="Beginner Telescope Reviews | Smart Telescope Guides" />
-      <meta property="og:description" content="Read honest beginner-friendly astronomy and smart telescope reviews, with practical pros, cons, and setup notes from real UK observing sessions." />
-      <meta property="og:image" content="https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg" />
-      <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/branding/favicon-32x32.png" />
-      <link rel="icon" type="image/png" sizes="16x16" href="../assets/images/branding/favicon-16x16.png" />
-      <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/branding/apple-touch-icon.png" />
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-      <link rel="stylesheet" href="../assets/css/reset.css" />
-      <link rel="stylesheet" href="../assets/css/styles.css?v=20260917-nav4" />
-      <script src="/assets/js/analytics-control.js?v=20261123-fix2"></script>
+meta:
+  - meta: true
+    charset: UTF-8
+  - meta: true
+    name: viewport
+    content: width=device-width, initial-scale=1.0
+  - meta: true
+    name: referrer
+    content: strict-origin-when-cross-origin
+  - meta: true
+    name: description
+    content: Read honest beginner-friendly astronomy and smart telescope reviews, with practical pros, cons, and setup notes from real UK observing sessions.
+  - meta: true
+    name: robots
+    content: noindex, follow
+  - meta: true
+    name: author
+    content: Matt Brambley
+  - meta: true
+    http-equiv: refresh
+    content: 0; url=https://ourastrojourney.co.uk/reviews.html
+  - meta: true
+    property: og:type
+    content: website
+  - meta: true
+    property: og:url
+    content: https://ourastrojourney.co.uk/reviews.html
+  - meta: true
+    property: og:site_name
+    content: Our Astro Journey
+  - meta: true
+    property: og:locale
+    content: en_GB
+  - meta: true
+    property: og:title
+    content: Beginner Telescope Reviews | Smart Telescope Guides
+  - meta: true
+    property: og:description
+    content: Read honest beginner-friendly astronomy and smart telescope reviews, with practical pros, cons, and setup notes from real UK observing sessions.
+  - meta: true
+    property: og:image
+    content: https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg
 headerHtml: |-
   <header id="header-main">
         <div class="logo-container"><a href="../" class="nav-link logo-link" id="logo"><img src="../assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="1408" height="768"></a></div>
@@ -96,11 +111,9 @@ bodyEndHtml: "
   \    <script src=\"../assets/js/main.js?v=20261123-legalfix\"></script>
 
   \  "
+headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/reviews.html\" />\n\n    <script>\n      window.location.replace('https://ourastrojourney.co.uk/reviews.html' + window.location.search + window.location.hash);\n    </script>\n\n\n\n\n\n\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"../assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"../assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"../assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"../assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"../assets/css/styles.css?v=20260917-nav4\" />\n    <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\"></script>"
 ---
-
-    
-
-    <main id="page-main" role="main">
+<main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Reviews</h1>
@@ -113,8 +126,6 @@ bodyEndHtml: "
             <a href="../how-we-test-gear.html">How we test gear</a>
           </nav>
         </div>
-
-
       <section>
         <div class="content-wrapper">
           <h2 class="section-subheading">How our review process works</h2>
@@ -124,9 +135,7 @@ bodyEndHtml: "
             <p>Each review focuses on beginner usability, setup time, image quality in typical UK conditions, app experience, and value for money.</p>
             <p>We call out both strengths and limitations, including where a cheaper setup may be a better fit.</p>
           </article>
-
           <div class="feature-card-grid" id="reviews-list" aria-live="polite"></div>
-
           <article class="feature-card">
             <h3>Planned beginner comparison topics</h3>
             <p>Our DWARF Mini review is now live. Upcoming coverage includes further smart telescope workflows and beginner setup experiences, including DWARF 3 and Seestar-style use cases where possible.</p>
@@ -140,5 +149,4 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
-
     

@@ -10,6 +10,10 @@ permissions:
   contents: read
   actions: read
 
+concurrency:
+  group: astro-migration-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -36,6 +40,8 @@ jobs:
         run: npm ci
       - name: Build the complete Astro site
         run: npm run build
+      - name: Exercise isolated Content Control style HTML publishing sync
+        run: bash tests/content-control-sync-fixture.sh
       - name: Verify content collection entries are current
         run: npm run content:check
       - name: Verify source and Astro content collection parity

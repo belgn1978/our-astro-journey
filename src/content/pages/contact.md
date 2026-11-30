@@ -8,66 +8,51 @@ kind: information
 lang: en-GB
 bodyClass: ""
 bodyAttributes: {}
-headHtml: |-
-  <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta name="referrer" content="strict-origin-when-cross-origin" />
-      <title>Contact Our Astro Journey | Beginner Astronomy Questions</title>
-      <meta name="description" content="Contact Our Astro Journey for beginner astronomy questions, smart telescope feedback, and equipment review enquiries in plain English." />
-      <meta name="robots" content="index, follow, max-image-preview:large" />
-      <meta name="author" content="Matt Brambley" />
-      <link rel="canonical" href="https://ourastrojourney.co.uk/contact.html" />
-      <link rel="alternate" hreflang="en-GB" href="https://ourastrojourney.co.uk/contact.html" />
-      <meta property="og:type" content="website" />
-      <meta property="og:url" content="https://ourastrojourney.co.uk/contact.html" />
-      <meta property="og:site_name" content="Our Astro Journey" />
-      <meta property="og:locale" content="en_GB" />
-      <meta property="og:title" content="Contact Our Astro Journey | Beginner Astronomy Questions" />
-      <meta property="og:description" content="Get in touch with beginner astronomy questions, review suggestions, and smart telescope topics for future guides." />
-      <meta property="og:image" content="https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg" />
-
-
-
-  <meta property="og:image:alt" content="Night sky background from Our Astro Journey" />
-      <meta name="theme-color" content="#050812" />
-      <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/branding/favicon-32x32.png" />
-      <link rel="icon" type="image/png" sizes="16x16" href="./assets/images/branding/favicon-16x16.png" />
-      <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/branding/apple-touch-icon.png" />
-      <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous" />
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-      <link rel="stylesheet" href="./assets/css/reset.css" />
-      <link rel="stylesheet" href="./assets/css/styles.css?v=20260917-nav4" />
-      <script src="/assets/js/analytics-control.js?v=20261123-fix2"></script>
-      <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "ContactPage",
-            "name": "Contact Our Astro Journey",
-            "url": "https://ourastrojourney.co.uk/contact.html",
-            "inLanguage": "en-GB"
-          },
-          {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://ourastrojourney.co.uk/"
-              },
-              {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Contact",
-                "item": "https://ourastrojourney.co.uk/contact.html"
-              }
-            ]
-          }
-        ]
-      }
-      </script>
+meta:
+  - meta: true
+    charset: UTF-8
+  - meta: true
+    name: viewport
+    content: width=device-width, initial-scale=1.0
+  - meta: true
+    name: referrer
+    content: strict-origin-when-cross-origin
+  - meta: true
+    name: description
+    content: Contact Our Astro Journey for beginner astronomy questions, smart telescope feedback, and equipment review enquiries in plain English.
+  - meta: true
+    name: robots
+    content: index, follow, max-image-preview:large
+  - meta: true
+    name: author
+    content: Matt Brambley
+  - meta: true
+    property: og:type
+    content: website
+  - meta: true
+    property: og:url
+    content: https://ourastrojourney.co.uk/contact.html
+  - meta: true
+    property: og:site_name
+    content: Our Astro Journey
+  - meta: true
+    property: og:locale
+    content: en_GB
+  - meta: true
+    property: og:title
+    content: Contact Our Astro Journey | Beginner Astronomy Questions
+  - meta: true
+    property: og:description
+    content: Get in touch with beginner astronomy questions, review suggestions, and smart telescope topics for future guides.
+  - meta: true
+    property: og:image
+    content: https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg
+  - meta: true
+    property: og:image:alt
+    content: Night sky background from Our Astro Journey
+  - meta: true
+    name: theme-color
+    content: "#050812"
 headerHtml: |-
   <header id="header-main">
         <div class="logo-container"><a href="./" class="nav-link logo-link" id="logo"><img src="./assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="1408" height="768"></a></div>
@@ -128,11 +113,9 @@ bodyEndHtml: "
   \    <script src=\"./assets/js/main.js?v=20260917-nav3\"></script>
 
   \  "
+headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/contact.html\" />\n    <link rel=\"alternate\" hreflang=\"en-GB\" href=\"https://ourastrojourney.co.uk/contact.html\" />\n\n\n\n\n\n\n\n\n\n\n\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"./assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\" />\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260917-nav4\" />\n    <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\"></script>\n    <script type=\"application/ld+json\">\n    {\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"ContactPage\",\n          \"name\": \"Contact Our Astro Journey\",\n          \"url\": \"https://ourastrojourney.co.uk/contact.html\",\n          \"inLanguage\": \"en-GB\"\n        },\n        {\n          \"@type\": \"BreadcrumbList\",\n          \"itemListElement\": [\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 1,\n              \"name\": \"Home\",\n              \"item\": \"https://ourastrojourney.co.uk/\"\n            },\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 2,\n              \"name\": \"Contact\",\n              \"item\": \"https://ourastrojourney.co.uk/contact.html\"\n            }\n          ]\n        }\n      ]\n    }\n    </script>"
 ---
-
-    
-
-    <main id="page-main" role="main">
+<main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Contact Us</h1>
@@ -146,7 +129,6 @@ bodyEndHtml: "
             <p>You can use this form for beginner astronomy questions, content suggestions, smart telescope topics (including DWARF Mini, DWARF 3, and Seestar), or review enquiries.</p>
             <p>We read every message and use common questions to improve future guides and reviews.</p>
           </article>
-
           <form action="https://formspree.io/f/xnjlekvb" method="POST" class="contact-form" autocomplete="on">
             <div class="form-group">
               <label for="name">Name</label>
@@ -163,7 +145,6 @@ bodyEndHtml: "
             <button type="submit" class="submit-btn">Send Message</button>
             <p class="form-privacy-note">By sending this form, your message is processed through Formspree and delivered to Our Astro Journey. See our <a href="./privacy.html">Privacy Policy</a>.</p>
           </form>
-
           <article class="feature-card">
             <h2>Helpful pages before you message</h2>
             <ul class="resource-list">
@@ -176,5 +157,4 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
-
     

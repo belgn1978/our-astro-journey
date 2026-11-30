@@ -9,98 +9,48 @@ lang: en-GB
 bodyClass: review-entry-page
 bodyAttributes:
   class: review-entry-page
-headHtml: |-
-  <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta name="referrer" content="strict-origin-when-cross-origin" />
-      <title>DWARF Mini Review: Real Astro Images & Beginner Testing</title>
-      <meta name="description" content="An honest DWARF Mini smart telescope review covering setup, specs, day-to-day use, image quality, and astrophotography workflow in UK conditions." />
-      <meta name="robots" content="index, follow, max-image-preview:large" />
-      <meta name="theme-color" content="#050812" />
-      <meta name="author" content="Matt Brambley" />
-      <link rel="canonical" href="https://ourastrojourney.co.uk/reviews/entries/" />
-      <script>
-        if (window.location.pathname.endsWith('/reviews/entries/index.html')) {
-          window.location.replace('/reviews/entries/' + window.location.search + window.location.hash);
-        }
-      </script>
-      <meta property="og:type" content="article" />
-      <meta property="og:url" content="https://ourastrojourney.co.uk/reviews/entries/" />
-      <meta property="og:site_name" content="Our Astro Journey" />
-      <meta property="og:locale" content="en_GB" />
-      <meta property="og:title" content="DWARF Mini Review: Real Astro Images & Beginner Testing" />
-      <meta property="og:description" content="An honest DWARF Mini smart telescope review covering setup, specs, day-to-day use, image quality, and astrophotography workflow in UK conditions." />
-      <meta property="og:image" content="https://ourastrojourney.co.uk/reviews/images/dwarfmini.jpg" />
-
-
-
-  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/branding/favicon-32x32.png" />
-      <link rel="icon" type="image/png" sizes="16x16" href="../../assets/images/branding/favicon-16x16.png" />
-      <link rel="apple-touch-icon" sizes="180x180" href="../../assets/images/branding/apple-touch-icon.png" />
-      <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous" />
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-      <link rel="stylesheet" href="../../assets/css/reset.css" />
-      <link rel="stylesheet" href="../../assets/css/styles.css?v=20260917-nav4" />
-      <link rel="stylesheet" href="../../assets/css/affiliate.css?v=20261006-1" />
-      <script src="/assets/js/analytics-control.js?v=20261123-fix2"></script>
-      <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Product",
-            "@id": "https://ourastrojourney.co.uk/reviews/entries/#product",
-            "name": "DWARF Mini Smart Telescope",
-            "brand": { "@type": "Brand", "name": "DwarfLabs" },
-            "image": "https://ourastrojourney.co.uk/reviews/images/dwarfmini.jpg",
-            "review": {
-              "@id": "https://ourastrojourney.co.uk/reviews/entries/#review"
-            }
-          },
-          {
-            "@type": "Review",
-            "@id": "https://ourastrojourney.co.uk/reviews/entries/#review",
-            "url": "https://ourastrojourney.co.uk/reviews/entries/",
-            "itemReviewed": {
-              "@id": "https://ourastrojourney.co.uk/reviews/entries/#product"
-            },
-            "author": {
-              "@type": "Person",
-              "name": "Matt Brambley"
-            },
-            "reviewBody": "An honest DWARF Mini smart telescope review covering setup, key specs, usability, image quality, and astrophotography workflow in typical UK conditions.",
-            "publisher": {
-              "@type": "Organization",
-              "name": "Our Astro Journey"
-            },
-            "inLanguage": "en-GB"
-          },
-          {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://ourastrojourney.co.uk/"
-              },
-              {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Reviews",
-                "item": "https://ourastrojourney.co.uk/reviews.html"
-              },
-              {
-                "@type": "ListItem",
-                "position": 3,
-                "name": "DWARF Mini Smart Telescope Review",
-                "item": "https://ourastrojourney.co.uk/reviews/entries/"
-              }
-            ]
-          }
-        ]
-      }
-      </script>
+meta:
+  - meta: true
+    charset: UTF-8
+  - meta: true
+    name: viewport
+    content: width=device-width, initial-scale=1.0
+  - meta: true
+    name: referrer
+    content: strict-origin-when-cross-origin
+  - meta: true
+    name: description
+    content: An honest DWARF Mini smart telescope review covering setup, specs, day-to-day use, image quality, and astrophotography workflow in UK conditions.
+  - meta: true
+    name: robots
+    content: index, follow, max-image-preview:large
+  - meta: true
+    name: theme-color
+    content: "#050812"
+  - meta: true
+    name: author
+    content: Matt Brambley
+  - meta: true
+    property: og:type
+    content: article
+  - meta: true
+    property: og:url
+    content: https://ourastrojourney.co.uk/reviews/entries/
+  - meta: true
+    property: og:site_name
+    content: Our Astro Journey
+  - meta: true
+    property: og:locale
+    content: en_GB
+  - meta: true
+    property: og:title
+    content: "DWARF Mini Review: Real Astro Images & Beginner Testing"
+  - meta: true
+    property: og:description
+    content: An honest DWARF Mini smart telescope review covering setup, specs, day-to-day use, image quality, and astrophotography workflow in UK conditions.
+  - meta: true
+    property: og:image
+    content: https://ourastrojourney.co.uk/reviews/images/dwarfmini.jpg
 headerHtml: |-
   <header id="header-main">
         <div class="logo-container"><a href="../../" class="nav-link logo-link" id="logo"><img src="../../assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="1408" height="768"></a></div>
@@ -161,17 +111,14 @@ bodyEndHtml: "
   \    <script src=\"../../assets/js/affiliate-tracking.js?v=20261006-1\"></script>
 
   \  "
+headExtrasHtml: "\n\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/reviews/entries/\" />\n    <script>\n      if (window.location.pathname.endsWith('/reviews/entries/index.html')) {\n        window.location.replace('/reviews/entries/' + window.location.search + window.location.hash);\n      }\n    </script>\n\n\n\n\n\n\n\n\n\n\n<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"../../assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"../../assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"../../assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\" />\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"../../assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"../../assets/css/styles.css?v=20260917-nav4\" />\n    <link rel=\"stylesheet\" href=\"../../assets/css/affiliate.css?v=20261006-1\" />\n    <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\"></script>\n    <script type=\"application/ld+json\">\n    {\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"Product\",\n          \"@id\": \"https://ourastrojourney.co.uk/reviews/entries/#product\",\n          \"name\": \"DWARF Mini Smart Telescope\",\n          \"brand\": { \"@type\": \"Brand\", \"name\": \"DwarfLabs\" },\n          \"image\": \"https://ourastrojourney.co.uk/reviews/images/dwarfmini.jpg\",\n          \"review\": {\n            \"@id\": \"https://ourastrojourney.co.uk/reviews/entries/#review\"\n          }\n        },\n        {\n          \"@type\": \"Review\",\n          \"@id\": \"https://ourastrojourney.co.uk/reviews/entries/#review\",\n          \"url\": \"https://ourastrojourney.co.uk/reviews/entries/\",\n          \"itemReviewed\": {\n            \"@id\": \"https://ourastrojourney.co.uk/reviews/entries/#product\"\n          },\n          \"author\": {\n            \"@type\": \"Person\",\n            \"name\": \"Matt Brambley\"\n          },\n          \"reviewBody\": \"An honest DWARF Mini smart telescope review covering setup, key specs, usability, image quality, and astrophotography workflow in typical UK conditions.\",\n          \"publisher\": {\n            \"@type\": \"Organization\",\n            \"name\": \"Our Astro Journey\"\n          },\n          \"inLanguage\": \"en-GB\"\n        },\n        {\n          \"@type\": \"BreadcrumbList\",\n          \"itemListElement\": [\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 1,\n              \"name\": \"Home\",\n              \"item\": \"https://ourastrojourney.co.uk/\"\n            },\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 2,\n              \"name\": \"Reviews\",\n              \"item\": \"https://ourastrojourney.co.uk/reviews.html\"\n            },\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 3,\n              \"name\": \"DWARF Mini Smart Telescope Review\",\n              \"item\": \"https://ourastrojourney.co.uk/reviews/entries/\"\n            }\n          ]\n        }\n      ]\n    }\n    </script>"
 ---
-
-    
-
-    <main id="page-main" role="main">
+<main id="page-main" role="main">
       <section class="page-hero rev-hero">
         <div class="content-wrapper">
           <h1 class="rev-heading section-heading">DwarfLabs Dwarf Mini Review</h1>
         </div>
       </section>
-
       <!-- repeatable content block: add class "rev-block--reverse" to flip which side rev-text/rev-img sit on -->
       <section class="rev-block">
         <div class="content-wrapper">
@@ -189,7 +136,6 @@ bodyEndHtml: "
           </div>
         </div>
       </section>
-
       <section class="rev-specs">
         <div class="content-wrapper">
           <h2 class="rev-subheading section-subheading">Specs and what they mean for you</h2>
@@ -348,7 +294,6 @@ bodyEndHtml: "
               <p>A few things I hope to see one day.</p>
               <p>On the first attempt, I didn't capture enough images, and the second time I was in the wrong filter mode.</p>
               <p>Now, I'm not sure whether you can upload your images over multiple nights, so that may be my mistake. However, using the wrong filter was definitely my mistake.</p>
-
             </div>
             <!-- <div class="rev-img" aria-hidden="true"></div> -->
           </div>
@@ -420,5 +365,4 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
-
     

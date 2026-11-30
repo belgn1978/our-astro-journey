@@ -1,7 +1,7 @@
 ---
 route: /news.html
 source: news.html
-title: Astronomy News &amp; Night Sky Events | Our Astro Journey
+title: Astronomy News & Night Sky Events | Our Astro Journey
 description: Astronomy news, night-sky events, meteor showers, eclipses, smart telescope updates, and observing dates worth planning for.
 canonical: https://ourastrojourney.co.uk/news.html
 kind: page
@@ -9,83 +9,51 @@ lang: en-GB
 bodyClass: news-page
 bodyAttributes:
   class: news-page
-headHtml: |-
-  <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta name="referrer" content="strict-origin-when-cross-origin" />
-      <title>Astronomy News &amp; Night Sky Events | Our Astro Journey</title>
-      <meta name="description" content="Astronomy news, night-sky events, meteor showers, eclipses, smart telescope updates, and observing dates worth planning for." />
-      <meta name="robots" content="index, follow, max-image-preview:large" />
-      <meta name="author" content="Matt Brambley" />
-      <link rel="canonical" href="https://ourastrojourney.co.uk/news.html" />
-      <link rel="alternate" hreflang="en-GB" href="https://ourastrojourney.co.uk/news.html" />
-      <meta property="og:type" content="website" />
-      <meta property="og:url" content="https://ourastrojourney.co.uk/news.html" />
-      <meta property="og:site_name" content="Our Astro Journey" />
-      <meta property="og:locale" content="en_GB" />
-      <meta property="og:title" content="Astronomy News &amp; Night Sky Events | Our Astro Journey" />
-      <meta property="og:description" content="Astronomy news, night-sky events, meteor showers, eclipses, smart telescope updates, and observing dates worth planning for." />
-
-
-  <meta property="og:image" content="https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg" />
-      <meta property="og:image:alt" content="Night sky background from Our Astro Journey" />
-      <meta name="theme-color" content="#050812" />
-      <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/branding/favicon-32x32.png" />
-      <link rel="icon" type="image/png" sizes="16x16" href="./assets/images/branding/favicon-16x16.png" />
-      <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/branding/apple-touch-icon.png" />
-      <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous" />
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-      <link rel="stylesheet" href="./assets/css/reset.css" />
-      <link rel="stylesheet" href="./assets/css/styles.css?v=20260917-nav4" />
-      <script src="/assets/js/analytics-control.js?v=20261123-fix2"></script>
-      <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "CollectionPage",
-            "name": "Astronomy News and Night Sky Events",
-            "url": "https://ourastrojourney.co.uk/news.html",
-            "description": "A beginner-focused astronomy news and events page covering smart telescopes, equipment announcements, eclipses, meteor showers, deep-sky seasons, and major space launches.",
-            "dateModified": "2026-08-15",
-            "keywords": [
-              "astronomy events calendar",
-              "night sky events",
-              "meteor shower calendar",
-              "lunar eclipse viewing",
-              "solar eclipse viewing",
-              "Milky Way season",
-              "galaxy season",
-              "deep-sky observing"
-            ],
-            "about": [
-              "Astronomy",
-              "Astrophotography",
-              "Night sky observing",
-              "Space launches"
-            ],
-            "inLanguage": "en-GB"
-          },
-          {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://ourastrojourney.co.uk/"
-              },
-              {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "News",
-                "item": "https://ourastrojourney.co.uk/news.html"
-              }
-            ]
-          }
-        ]
-      }
-      </script>
+meta:
+  - meta: true
+    charset: UTF-8
+  - meta: true
+    name: viewport
+    content: width=device-width, initial-scale=1.0
+  - meta: true
+    name: referrer
+    content: strict-origin-when-cross-origin
+  - meta: true
+    name: description
+    content: Astronomy news, night-sky events, meteor showers, eclipses, smart telescope updates, and observing dates worth planning for.
+  - meta: true
+    name: robots
+    content: index, follow, max-image-preview:large
+  - meta: true
+    name: author
+    content: Matt Brambley
+  - meta: true
+    property: og:type
+    content: website
+  - meta: true
+    property: og:url
+    content: https://ourastrojourney.co.uk/news.html
+  - meta: true
+    property: og:site_name
+    content: Our Astro Journey
+  - meta: true
+    property: og:locale
+    content: en_GB
+  - meta: true
+    property: og:title
+    content: Astronomy News & Night Sky Events | Our Astro Journey
+  - meta: true
+    property: og:description
+    content: Astronomy news, night-sky events, meteor showers, eclipses, smart telescope updates, and observing dates worth planning for.
+  - meta: true
+    property: og:image
+    content: https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg
+  - meta: true
+    property: og:image:alt
+    content: Night sky background from Our Astro Journey
+  - meta: true
+    name: theme-color
+    content: "#050812"
 headerHtml: |-
   <header id="header-main">
         <div class="logo-container"><a href="./" class="nav-link logo-link" id="logo"><img src="./assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="1408" height="768"></a></div>
@@ -146,11 +114,9 @@ bodyEndHtml: "
   \    <script src=\"./assets/js/main.js?v=20260917-nav3\"></script>
 
   \  "
+headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/news.html\" />\n    <link rel=\"alternate\" hreflang=\"en-GB\" href=\"https://ourastrojourney.co.uk/news.html\" />\n\n\n\n\n\n\n\n\n\n\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"./assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\" />\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260917-nav4\" />\n    <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\"></script>\n    <script type=\"application/ld+json\">\n    {\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"CollectionPage\",\n          \"name\": \"Astronomy News and Night Sky Events\",\n          \"url\": \"https://ourastrojourney.co.uk/news.html\",\n          \"description\": \"A beginner-focused astronomy news and events page covering smart telescopes, equipment announcements, eclipses, meteor showers, deep-sky seasons, and major space launches.\",\n          \"dateModified\": \"2026-08-15\",\n          \"keywords\": [\n            \"astronomy events calendar\",\n            \"night sky events\",\n            \"meteor shower calendar\",\n            \"lunar eclipse viewing\",\n            \"solar eclipse viewing\",\n            \"Milky Way season\",\n            \"galaxy season\",\n            \"deep-sky observing\"\n          ],\n          \"about\": [\n            \"Astronomy\",\n            \"Astrophotography\",\n            \"Night sky observing\",\n            \"Space launches\"\n          ],\n          \"inLanguage\": \"en-GB\"\n        },\n        {\n          \"@type\": \"BreadcrumbList\",\n          \"itemListElement\": [\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 1,\n              \"name\": \"Home\",\n              \"item\": \"https://ourastrojourney.co.uk/\"\n            },\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 2,\n              \"name\": \"News\",\n              \"item\": \"https://ourastrojourney.co.uk/news.html\"\n            }\n          ]\n        }\n      ]\n    }\n    </script>"
 ---
-
-    
-
-    <main id="page-main" role="main">
+<main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Astronomy News & Night Sky Events</h1>
@@ -167,7 +133,6 @@ bodyEndHtml: "
             <p>Topics include lunar eclipse viewing, safe solar eclipse imaging, meteor shower peaks, Milky Way and galaxy season planning, deep-sky observing, and major crewed spaceflight events. Choose your hemisphere to see the targets most useful from your part of the world.</p>
             <p>Beginners often benefit from keeping a simple observation log with date, conditions, target, and outcome. Over a few months, this creates a practical guide tailored to your own location and equipment.</p>
           </article>
-
           <div class="calendar-wrapper">
             <div class="calendar-controls">
               <div class="month-navigation">
@@ -191,21 +156,18 @@ bodyEndHtml: "
                 <button type="button" class="view-btn" data-view="events" aria-pressed="false">Events</button>
               </div>
             </div>
-
             <div id="monthView">
               <div id="mobileUpcomingList" class="mobile-upcoming-list" aria-live="polite"></div>
               <div class="calendar-grid-container">
                 <div class="calendar-grid" id="calendarGrid"></div>
               </div>
             </div>
-
             <div id="eventsView" style="display: none;">
               <div class="events-sidebar">
                 <h2 class="events-heading"><i class="fas fa-star" aria-hidden="true"></i> Major Space & Astronomical Events</h2>
                 <div id="eventsList"></div>
               </div>
             </div>
-
             <div class="legend">
               <div class="legend-item">
                 <div class="legend-color eclipse"></div>
@@ -225,7 +187,6 @@ bodyEndHtml: "
               </div>
             </div>
           </div>
-
           <article class="feature-card">
             <h2>Plan each event with related pages</h2>
             <ul class="resource-list">
@@ -238,7 +199,6 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
-
     <div id="exportModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
       <div class="modal-content">
         <div class="modal-header">
@@ -258,5 +218,4 @@ bodyEndHtml: "
         </div>
       </div>
     </div>
-
     

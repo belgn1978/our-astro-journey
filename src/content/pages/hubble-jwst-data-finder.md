@@ -1,34 +1,35 @@
 ---
 route: /hubble-jwst-data-finder.html
 source: hubble-jwst-data-finder.html
-title: Hubble &amp; JWST Image Data Downloader | Our Astro Journey
+title: Hubble & JWST Image Data Downloader | Our Astro Journey
 description: This tool has moved. Search and download public Hubble and JWST FITS data from the official MAST archive with beginner-friendly recommendations.
 canonical: https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html
 kind: page
 lang: en-GB
 bodyClass: ""
 bodyAttributes: {}
-headHtml: |-
-  <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta name="robots" content="noindex, follow" />
-      <title>Hubble &amp; JWST Image Data Downloader | Our Astro Journey</title>
-      <meta name="description" content="This tool has moved. Search and download public Hubble and JWST FITS data from the official MAST archive with beginner-friendly recommendations." />
-      <link rel="canonical" href="https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html" />
-      <meta http-equiv="refresh" content="0; url=https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html" />
-      <link rel="stylesheet" href="./assets/css/reset.css" />
-      <link rel="stylesheet" href="./assets/css/styles.css?v=20260917-nav4" />
-      <script>
-        window.location.replace('https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html' + window.location.search);
-      </script>
-    <script src="/assets/js/analytics-control.js?v=20261123-fix2" defer></script>
+meta:
+  - meta: true
+    charset: UTF-8
+  - meta: true
+    name: viewport
+    content: width=device-width, initial-scale=1.0
+  - meta: true
+    name: robots
+    content: noindex, follow
+  - meta: true
+    name: description
+    content: This tool has moved. Search and download public Hubble and JWST FITS data from the official MAST archive with beginner-friendly recommendations.
+  - meta: true
+    http-equiv: refresh
+    content: 0; url=https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html
 headerHtml: ""
 beforeHeaderHtml: ""
 footerHtml: ""
 bodyEndHtml: ""
+headExtrasHtml: "\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html\" />\n\n    <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260917-nav4\" />\n    <script>\n      window.location.replace('https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html' + window.location.search);\n    </script>\n  <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\" defer></script>"
 ---
-
-    <a class="skip-link" href="#page-main">Skip to main content</a>
+<a class="skip-link" href="#page-main">Skip to main content</a>
     <main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">

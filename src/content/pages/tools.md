@@ -8,56 +8,48 @@ kind: page
 lang: en-GB
 bodyClass: ""
 bodyAttributes: {}
-headHtml: |-
-  <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta name="referrer" content="strict-origin-when-cross-origin" />
-      <title>Astronomy Tools | Our Astro Journey</title>
-      <meta name="description" content="Free astronomy tools from Our Astro Journey: target planning, weather, dark skies, ISS transits, and Hubble/JWST FITS data downloads." />
-      <meta name="robots" content="index, follow, max-image-preview:large" />
-      <meta name="author" content="Matt Brambley" />
-      <link rel="canonical" href="https://ourastrojourney.co.uk/tools.html" />
-      <meta property="og:type" content="website" />
-      <meta property="og:url" content="https://ourastrojourney.co.uk/tools.html" />
-      <meta property="og:site_name" content="Our Astro Journey" />
-      <meta property="og:locale" content="en_GB" />
-      <meta property="og:title" content="Astronomy Tools | Our Astro Journey" />
-      <meta property="og:description" content="Explore free astronomy tools for target selection, weather planning, dark-sky finding and ISS transits, plus a Hubble/JWST data resource." />
-      <meta property="og:image" content="https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg" />
-
-
-
-  <meta name="theme-color" content="#050812" />
-      <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/branding/favicon-32x32.png" />
-      <link rel="icon" type="image/png" sizes="16x16" href="./assets/images/branding/favicon-16x16.png" />
-      <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/branding/apple-touch-icon.png" />
-      <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous" />
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-      <link rel="stylesheet" href="./assets/css/reset.css" />
-      <link rel="stylesheet" href="./assets/css/styles.css?v=20260924-subnav-dark1" />
-      <script src="/assets/js/analytics-control.js?v=20261123-fix2"></script>
-      <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "CollectionPage",
-            "name": "Astronomy Tools",
-            "url": "https://ourastrojourney.co.uk/tools.html",
-            "description": "Free astronomy tools for weather planning, dark-sky finding, ISS transit planning, and Hubble/JWST image data downloads.",
-            "inLanguage": "en-GB",
-            "isPartOf": { "@id": "https://ourastrojourney.co.uk/#website" }
-          },
-          {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ourastrojourney.co.uk/" },
-              { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://ourastrojourney.co.uk/tools.html" }
-            ]
-          }
-        ]
-      }
-      </script>
+meta:
+  - meta: true
+    charset: UTF-8
+  - meta: true
+    name: viewport
+    content: width=device-width, initial-scale=1.0
+  - meta: true
+    name: referrer
+    content: strict-origin-when-cross-origin
+  - meta: true
+    name: description
+    content: "Free astronomy tools from Our Astro Journey: target planning, weather, dark skies, ISS transits, and Hubble/JWST FITS data downloads."
+  - meta: true
+    name: robots
+    content: index, follow, max-image-preview:large
+  - meta: true
+    name: author
+    content: Matt Brambley
+  - meta: true
+    property: og:type
+    content: website
+  - meta: true
+    property: og:url
+    content: https://ourastrojourney.co.uk/tools.html
+  - meta: true
+    property: og:site_name
+    content: Our Astro Journey
+  - meta: true
+    property: og:locale
+    content: en_GB
+  - meta: true
+    property: og:title
+    content: Astronomy Tools | Our Astro Journey
+  - meta: true
+    property: og:description
+    content: Explore free astronomy tools for target selection, weather planning, dark-sky finding and ISS transits, plus a Hubble/JWST data resource.
+  - meta: true
+    property: og:image
+    content: https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg
+  - meta: true
+    name: theme-color
+    content: "#050812"
 headerHtml: |-
   <header id="header-main">
         <div class="logo-container"><a href="./" class="nav-link logo-link" id="logo"><img src="./assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="1408" height="768"></a></div>
@@ -118,18 +110,15 @@ bodyEndHtml: "
   \    <script src=\"./assets/js/main.js?v=20260917-nav3\"></script>
 
   \  "
+headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/tools.html\" />\n\n\n\n\n\n\n\n\n\n\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"./assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\" />\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260924-subnav-dark1\" />\n    <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\"></script>\n    <script type=\"application/ld+json\">\n    {\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"CollectionPage\",\n          \"name\": \"Astronomy Tools\",\n          \"url\": \"https://ourastrojourney.co.uk/tools.html\",\n          \"description\": \"Free astronomy tools for weather planning, dark-sky finding, ISS transit planning, and Hubble/JWST image data downloads.\",\n          \"inLanguage\": \"en-GB\",\n          \"isPartOf\": { \"@id\": \"https://ourastrojourney.co.uk/#website\" }\n        },\n        {\n          \"@type\": \"BreadcrumbList\",\n          \"itemListElement\": [\n            { \"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://ourastrojourney.co.uk/\" },\n            { \"@type\": \"ListItem\", \"position\": 2, \"name\": \"Tools\", \"item\": \"https://ourastrojourney.co.uk/tools.html\" }\n          ]\n        }\n      ]\n    }\n    </script>"
 ---
-
-    
-
-    <main id="page-main">
+<main id="page-main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Astronomy Tools</h1>
           <p class="section-intro">Five free tools for choosing a target, planning an observing session, finding darker skies, catching an ISS transit, or working with public Hubble and JWST image data.</p>
         </div>
       </section>
-
       <section aria-labelledby="tools-heading">
         <div class="content-wrapper">
           <nav class="section-subnav" aria-label="Astronomy tools">
@@ -140,7 +129,6 @@ bodyEndHtml: "
             <a href="./iss-transit-planner.html">ISS transits</a>
             <a href="./hubble-jwst-fits-downloader.html?build=20260924e">Hubble &amp; JWST data</a>
           </nav>
-
           <h2 id="tools-heading" class="section-heading">Choose a tool</h2>
           <div class="feature-card-grid">
             <article class="feature-card tool-card">
@@ -171,7 +159,6 @@ bodyEndHtml: "
           </div>
         </div>
       </section>
-
       <section aria-labelledby="tools-help-heading">
         <div class="content-wrapper">
           <div class="feature-card">
@@ -182,5 +169,4 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
-
     

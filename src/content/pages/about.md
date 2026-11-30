@@ -9,70 +9,51 @@ lang: en-GB
 bodyClass: about-page
 bodyAttributes:
   class: about-page
-headHtml: |-
-  <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta name="referrer" content="strict-origin-when-cross-origin" />
-      <title>About Our Astro Journey | Beginner Astronomy And Astrophotography</title>
-      <meta name="description" content="Meet the people behind Our Astro Journey and learn how we test beginner astronomy and astrophotography methods, from phone moon shots to smart telescope sessions." />
-      <meta name="robots" content="index, follow, max-image-preview:large" />
-      <meta name="author" content="Matt Brambley" />
-      <link rel="canonical" href="https://ourastrojourney.co.uk/about.html" />
-      <link rel="alternate" hreflang="en-GB" href="https://ourastrojourney.co.uk/about.html" />
-      <meta property="og:type" content="website" />
-      <meta property="og:url" content="https://ourastrojourney.co.uk/about.html" />
-      <meta property="og:site_name" content="Our Astro Journey" />
-      <meta property="og:locale" content="en_GB" />
-      <meta property="og:title" content="About Our Astro Journey | Beginner Astronomy And Astrophotography" />
-      <meta property="og:description" content="Meet the people behind Our Astro Journey and learn how we approach beginner-friendly astronomy, imaging, and equipment choices in plain English." />
-      <meta property="og:image" content="https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg" />
-
-
-
-  <meta property="og:image:alt" content="Night sky background from Our Astro Journey" />
-      <meta name="theme-color" content="#050812" />
-      <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/branding/favicon-32x32.png" />
-      <link rel="icon" type="image/png" sizes="16x16" href="./assets/images/branding/favicon-16x16.png" />
-      <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/branding/apple-touch-icon.png" />
-      <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous" />
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-      <link rel="stylesheet" href="./assets/css/reset.css" />
-      <link rel="stylesheet" href="./assets/css/styles.css?v=20260917-nav4" />
-      <script src="/assets/js/analytics-control.js?v=20261123-fix2"></script>
-      <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "WebPage",
-            "name": "About Our Astro Journey",
-            "url": "https://ourastrojourney.co.uk/about.html",
-            "description": "Meet the people behind Our Astro Journey and learn how we test beginner astronomy and astrophotography methods.",
-            "inLanguage": "en-GB",
-            "isPartOf": {
-              "@id": "https://ourastrojourney.co.uk/#website"
-            }
-          },
-          {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://ourastrojourney.co.uk/"
-              },
-              {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "About",
-                "item": "https://ourastrojourney.co.uk/about.html"
-              }
-            ]
-          }
-        ]
-      }
-      </script>
+meta:
+  - meta: true
+    charset: UTF-8
+  - meta: true
+    name: viewport
+    content: width=device-width, initial-scale=1.0
+  - meta: true
+    name: referrer
+    content: strict-origin-when-cross-origin
+  - meta: true
+    name: description
+    content: Meet the people behind Our Astro Journey and learn how we test beginner astronomy and astrophotography methods, from phone moon shots to smart telescope sessions.
+  - meta: true
+    name: robots
+    content: index, follow, max-image-preview:large
+  - meta: true
+    name: author
+    content: Matt Brambley
+  - meta: true
+    property: og:type
+    content: website
+  - meta: true
+    property: og:url
+    content: https://ourastrojourney.co.uk/about.html
+  - meta: true
+    property: og:site_name
+    content: Our Astro Journey
+  - meta: true
+    property: og:locale
+    content: en_GB
+  - meta: true
+    property: og:title
+    content: About Our Astro Journey | Beginner Astronomy And Astrophotography
+  - meta: true
+    property: og:description
+    content: Meet the people behind Our Astro Journey and learn how we approach beginner-friendly astronomy, imaging, and equipment choices in plain English.
+  - meta: true
+    property: og:image
+    content: https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg
+  - meta: true
+    property: og:image:alt
+    content: Night sky background from Our Astro Journey
+  - meta: true
+    name: theme-color
+    content: "#050812"
 headerHtml: |-
   <header id="header-main">
         <div class="logo-container"><a href="./" class="nav-link logo-link" id="logo"><img src="./assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="1408" height="768"></a></div>
@@ -133,11 +114,9 @@ bodyEndHtml: "
   \    <script src=\"./assets/js/main.js?v=20260917-nav3\"></script>
 
   \  "
+headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/about.html\" />\n    <link rel=\"alternate\" hreflang=\"en-GB\" href=\"https://ourastrojourney.co.uk/about.html\" />\n\n\n\n\n\n\n\n\n\n\n\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"./assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\" />\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260917-nav4\" />\n    <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\"></script>\n    <script type=\"application/ld+json\">\n    {\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"WebPage\",\n          \"name\": \"About Our Astro Journey\",\n          \"url\": \"https://ourastrojourney.co.uk/about.html\",\n          \"description\": \"Meet the people behind Our Astro Journey and learn how we test beginner astronomy and astrophotography methods.\",\n          \"inLanguage\": \"en-GB\",\n          \"isPartOf\": {\n            \"@id\": \"https://ourastrojourney.co.uk/#website\"\n          }\n        },\n        {\n          \"@type\": \"BreadcrumbList\",\n          \"itemListElement\": [\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 1,\n              \"name\": \"Home\",\n              \"item\": \"https://ourastrojourney.co.uk/\"\n            },\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 2,\n              \"name\": \"About\",\n              \"item\": \"https://ourastrojourney.co.uk/about.html\"\n            }\n          ]\n        }\n      ]\n    }\n    </script>"
 ---
-
-    
-
-    <main id="page-main" role="main">
+<main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">About Our Astrophotography Journey</h1>
@@ -155,7 +134,6 @@ bodyEndHtml: "
             <p>We are also building practical coverage for smart telescope users, including DWARF Mini, DWARF 3, and Seestar-related topics, so newcomers can compare options with honest expectations.</p>
             <p>Our goal is simple: help beginners enjoy the sky more often by combining plain-English guides, real-world image attempts, and transparent review notes.</p>
           </article>
-
           <article class="feature-card">
             <h2>Start here if you are new</h2>
             <p>If you are just getting started, these pages give the quickest route through the site.</p>
@@ -174,5 +152,4 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
-
     

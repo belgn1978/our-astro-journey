@@ -1,142 +1,70 @@
 ---
 route: /
 source: index.html
-title: Beginner Astronomy &amp; Smart Telescope Guides | Our Astro Journey
+title: Beginner Astronomy & Smart Telescope Guides | Our Astro Journey
 description: Beginner astronomy and astrophotography in plain English, with smart telescope guides, honest reviews, planning tools, galleries and practical resources.
 canonical: https://ourastrojourney.co.uk/
 kind: page
 lang: en-GB
 bodyClass: ""
 bodyAttributes: {}
-headHtml: |-
-  <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta name="referrer" content="strict-origin-when-cross-origin" />
-    
-    <!-- Primary Meta Tags -->
-    <title>Beginner Astronomy &amp; Smart Telescope Guides | Our Astro Journey</title>
-    <meta name="description" content="Beginner astronomy and astrophotography in plain English, with smart telescope guides, honest reviews, planning tools, galleries and practical resources.">
-    <meta name="author" content="Matt Brambley">
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <link rel="canonical" href="https://ourastrojourney.co.uk/" />
-    <script>
-      if (window.location.pathname === '/index.html') {
-        window.location.replace('/' + window.location.search + window.location.hash);
-      }
-    </script>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous">
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://ourastrojourney.co.uk/">
-    <meta property="og:site_name" content="Our Astro Journey">
-    <meta property="og:locale" content="en_GB">
-    <meta property="og:title" content="Beginner Astronomy &amp; Smart Telescope Guides | Our Astro Journey">
-    <meta property="og:description" content="Beginner astronomy and astrophotography in plain English, with smart telescope guides, honest reviews, planning tools, galleries and practical resources.">
-    <meta property="og:image" content="https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg">
-
-
-
-  <meta property="og:image:secure_url" content="https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg">
-    <meta property="og:image:alt" content="Our Astro Journey astrophotography blog hero image showing a night sky scene">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta name="theme-color" content="#050812">
-    <link rel="alternate" hreflang="en-GB" href="https://ourastrojourney.co.uk/">
-    
-    <meta name="google-site-verification" content="dpjt1n2T9-E4MhPQJ5DMY9DRUibkKm5IDaVuImVNBQY" />
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/branding/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="./assets/images/branding/favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/branding/apple-touch-icon.png">
-    
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="./assets/css/reset.css" />
-    <link rel="stylesheet" href="./assets/css/styles.css?v=20260919-legal1" />
-    <link rel="stylesheet" href="./assets/css/support.css?v=20261013-2" />
-
-    <!-- Google Analytics -->
-    <script src="/assets/js/analytics-control.js?v=20261123-fix2"></script>
-    
-    <!-- Schema.org structured data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "@id": "https://ourastrojourney.co.uk/#organization",
-          "name": "Our Astro Journey",
-          "url": "https://ourastrojourney.co.uk/",
-          "logo": "https://ourastrojourney.co.uk/assets/images/branding/logo.png",
-          "sameAs": [
-            "https://www.instagram.com/our.astro.journey",
-            "https://www.threads.net/our.astro.journey"
-          ]
-        },
-        {
-          "@type": "WebSite",
-          "@id": "https://ourastrojourney.co.uk/#website",
-          "url": "https://ourastrojourney.co.uk/",
-          "name": "Our Astro Journey",
-          "description": "A beginner-friendly astronomy and astrophotography site with smart telescope guides, moon and deep-sky learning, weather planning, and solar eclipse resources.",
-          "publisher": {
-            "@id": "https://ourastrojourney.co.uk/#organization"
-          },
-          "creator": {
-            "@id": "https://ourastrojourney.co.uk/#person"
-          },
-          "inLanguage": "en-GB"
-        },
-        {
-          "@type": "Person",
-          "@id": "https://ourastrojourney.co.uk/#person",
-          "name": "Matt Brambley",
-          "url": "https://ourastrojourney.co.uk/"
-        },
-        {
-          "@type": "Blog",
-          "@id": "https://ourastrojourney.co.uk/#blog",
-          "name": "Our Astro Journey",
-          "description": "Beginner astrophotography content covering moon photography, nebula and galaxy imaging, weather planning, dark sky locations, astronomy resources, and solar eclipse safety.",
-          "url": "https://ourastrojourney.co.uk/",
-          "author": {
-            "@id": "https://ourastrojourney.co.uk/#person"
-          },
-          "inLanguage": "en-GB"
-        },
-        {
-          "@type": "ItemList",
-          "@id": "https://ourastrojourney.co.uk/#latest-updates",
-          "name": "Latest site updates",
-          "itemListOrder": "https://schema.org/ItemListOrderDescending",
-          "numberOfItems": 3,
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "url": "https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html",
-              "name": "Hubble & JWST Image Data Downloader"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "url": "https://ourastrojourney.co.uk/start-here.html",
-              "name": "Start Here and beginner learning pages"
-            },
-            {
-              "@type": "ListItem",
-              "position": 3,
-              "url": "https://ourastrojourney.co.uk/beginner-learning-path.html",
-              "name": "Beginner astronomy learning path"
-            }
-          ]
-        }
-      ]
-    }
-    </script>
+meta:
+  - meta: true
+    charset: UTF-8
+  - meta: true
+    name: viewport
+    content: width=device-width, initial-scale=1.0
+  - meta: true
+    name: referrer
+    content: strict-origin-when-cross-origin
+  - meta: true
+    name: description
+    content: Beginner astronomy and astrophotography in plain English, with smart telescope guides, honest reviews, planning tools, galleries and practical resources.
+  - meta: true
+    name: author
+    content: Matt Brambley
+  - meta: true
+    name: robots
+    content: index, follow, max-image-preview:large
+  - meta: true
+    property: og:type
+    content: website
+  - meta: true
+    property: og:url
+    content: https://ourastrojourney.co.uk/
+  - meta: true
+    property: og:site_name
+    content: Our Astro Journey
+  - meta: true
+    property: og:locale
+    content: en_GB
+  - meta: true
+    property: og:title
+    content: Beginner Astronomy & Smart Telescope Guides | Our Astro Journey
+  - meta: true
+    property: og:description
+    content: Beginner astronomy and astrophotography in plain English, with smart telescope guides, honest reviews, planning tools, galleries and practical resources.
+  - meta: true
+    property: og:image
+    content: https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg
+  - meta: true
+    property: og:image:secure_url
+    content: https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg
+  - meta: true
+    property: og:image:alt
+    content: Our Astro Journey astrophotography blog hero image showing a night sky scene
+  - meta: true
+    property: og:image:width
+    content: "1200"
+  - meta: true
+    property: og:image:height
+    content: "630"
+  - meta: true
+    name: theme-color
+    content: "#050812"
+  - meta: true
+    name: google-site-verification
+    content: dpjt1n2T9-E4MhPQJ5DMY9DRUibkKm5IDaVuImVNBQY
 headerHtml: |-
   <header id="header-main">
         <div class="logo-container"><a href="./" class="nav-link logo-link" id="logo"><img src="./assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="1408" height="768"></a></div>
@@ -212,10 +140,9 @@ bodyEndHtml: "
   \    <script src=\"./assets/js/support.js?v=20261006-1\"></script>
 
   \  "
+headExtrasHtml: "\n\n\n\n  <!-- Primary Meta Tags -->\n\n\n\n\n  <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/\" />\n  <script>\n    if (window.location.pathname === '/index.html') {\n      window.location.replace('/' + window.location.search + window.location.hash);\n    }\n  </script>\n  <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\">\n\n  <!-- Open Graph / Facebook -->\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  <link rel=\"alternate\" hreflang=\"en-GB\" href=\"https://ourastrojourney.co.uk/\">\n\n\n\n  <!-- Favicon -->\n  <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\">\n  <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"./assets/images/branding/favicon-16x16.png\">\n  <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./assets/images/branding/apple-touch-icon.png\">\n\n  <!-- Stylesheets -->\n  <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\">\n  <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n  <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260919-legal1\" />\n  <link rel=\"stylesheet\" href=\"./assets/css/support.css?v=20261013-2\" />\n\n  <!-- Google Analytics -->\n  <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\"></script>\n\n  <!-- Schema.org structured data -->\n  <script type=\"application/ld+json\">\n  {\n    \"@context\": \"https://schema.org\",\n    \"@graph\": [\n      {\n        \"@type\": \"Organization\",\n        \"@id\": \"https://ourastrojourney.co.uk/#organization\",\n        \"name\": \"Our Astro Journey\",\n        \"url\": \"https://ourastrojourney.co.uk/\",\n        \"logo\": \"https://ourastrojourney.co.uk/assets/images/branding/logo.png\",\n        \"sameAs\": [\n          \"https://www.instagram.com/our.astro.journey\",\n          \"https://www.threads.net/our.astro.journey\"\n        ]\n      },\n      {\n        \"@type\": \"WebSite\",\n        \"@id\": \"https://ourastrojourney.co.uk/#website\",\n        \"url\": \"https://ourastrojourney.co.uk/\",\n        \"name\": \"Our Astro Journey\",\n        \"description\": \"A beginner-friendly astronomy and astrophotography site with smart telescope guides, moon and deep-sky learning, weather planning, and solar eclipse resources.\",\n        \"publisher\": {\n          \"@id\": \"https://ourastrojourney.co.uk/#organization\"\n        },\n        \"creator\": {\n          \"@id\": \"https://ourastrojourney.co.uk/#person\"\n        },\n        \"inLanguage\": \"en-GB\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"@id\": \"https://ourastrojourney.co.uk/#person\",\n        \"name\": \"Matt Brambley\",\n        \"url\": \"https://ourastrojourney.co.uk/\"\n      },\n      {\n        \"@type\": \"Blog\",\n        \"@id\": \"https://ourastrojourney.co.uk/#blog\",\n        \"name\": \"Our Astro Journey\",\n        \"description\": \"Beginner astrophotography content covering moon photography, nebula and galaxy imaging, weather planning, dark sky locations, astronomy resources, and solar eclipse safety.\",\n        \"url\": \"https://ourastrojourney.co.uk/\",\n        \"author\": {\n          \"@id\": \"https://ourastrojourney.co.uk/#person\"\n        },\n        \"inLanguage\": \"en-GB\"\n      },\n      {\n        \"@type\": \"ItemList\",\n        \"@id\": \"https://ourastrojourney.co.uk/#latest-updates\",\n        \"name\": \"Latest site updates\",\n        \"itemListOrder\": \"https://schema.org/ItemListOrderDescending\",\n        \"numberOfItems\": 3,\n        \"itemListElement\": [\n          {\n            \"@type\": \"ListItem\",\n            \"position\": 1,\n            \"url\": \"https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html\",\n            \"name\": \"Hubble & JWST Image Data Downloader\"\n          },\n          {\n            \"@type\": \"ListItem\",\n            \"position\": 2,\n            \"url\": \"https://ourastrojourney.co.uk/start-here.html\",\n            \"name\": \"Start Here and beginner learning pages\"\n          },\n          {\n            \"@type\": \"ListItem\",\n            \"position\": 3,\n            \"url\": \"https://ourastrojourney.co.uk/beginner-learning-path.html\",\n            \"name\": \"Beginner astronomy learning path\"\n          }\n        ]\n      }\n    ]\n  }\n  </script>"
 ---
-
-    
-    <main id="page-main" role="main">
+<main id="page-main" role="main">
       <section id="section-cta">
         <div class="cta-container">
           <img src="./assets/images/branding/hero-ing.jpg" alt="Night sky starfield background" class="cta-img" width="2400" height="1559">
@@ -229,7 +156,6 @@ bodyEndHtml: "
           </div>
         </div>
       </section>
-
     <section id="section-whats-new" class="feature-gallery-section">
       <div class="content-wrapper">
         <h2 class="section-heading">What's New</h2>
@@ -256,7 +182,6 @@ bodyEndHtml: "
         </div>
       </div>
     </section>
-
     <section id="section-about">
       <div class="content-wrapper">
         <h2 class="section-heading">Start Exploring the Site</h2>
@@ -325,7 +250,6 @@ bodyEndHtml: "
         </div>
       </div>
     </section>
-
     <section id="section-galleries" class="feature-gallery-section">
       <div class="content-wrapper">
         <h2 class="section-heading">Explore the Astrophotography Galleries</h2>
@@ -349,7 +273,6 @@ bodyEndHtml: "
         </div>
       </div>
     </section>
-
     <section id="support-oaj" class="oaj-support-section" aria-labelledby="support-oaj-heading">
       <div class="oaj-support-card">
         <h2 id="support-oaj-heading">Support Our Astro Journey</h2>
@@ -358,7 +281,5 @@ bodyEndHtml: "
         <span class="oaj-support-note">Optional one-time support via Ko-fi.</span>
       </div>
     </section>
-
   </main>
-
   

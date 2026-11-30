@@ -1,6 +1,7 @@
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, sep } from 'node:path';
 import { stringify as yamlStringify } from 'yaml';
+import { decodeHTML } from 'entities';
 
 const root = process.cwd();
 const outputRoot = join(root, 'src/content/pages');
@@ -33,7 +34,8 @@ function attributes(source) {
   for (const match of source.matchAll(/([\w:-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g)) {
     const [, name, doubleQuoted, singleQuoted, unquoted] = match;
     if (name.toLowerCase() === 'body') continue;
-    result[name] = doubleQuoted ?? singleQuoted ?? unquoted ?? true;
+    const value = doubleQuoted ?? singleQuoted ?? unquoted ?? true;
+    result[name] = typeof value === 'string' ? decodeHTML(value) : value;
   }
   return result;
 }
@@ -65,11 +67,17 @@ for (const file of files) {
   const bodyMatch = /<body\b([^>]*)>([\s\S]*?)<\/body\s*>/i.exec(document);
   if (!head || !bodyMatch) throw new Error(`Could not parse document head/body: ${route}`);
 
-  const title = firstMatch(head, /<title\b[^>]*>([\s\S]*?)<\/title\s*>/i);
+  const title = decodeHTML(firstMatch(head, /<title\b[^>]*>([\s\S]*?)<\/title\s*>/i));
   const description = firstMatch(head, /<meta\b[^>]*name=["']description["'][^>]*content=["']([^"']*)["'][^>]*>/i)
     || firstMatch(head, /<meta\b[^>]*content=["']([^"']*)["'][^>]*name=["']description["'][^>]*>/i);
   const canonical = firstMatch(head, /<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']*)["'][^>]*>/i)
     || firstMatch(head, /<link\b[^>]*href=["']([^"']*)["'][^>]*rel=["']canonical["'][^>]*>/i);
+
+  const meta = [...head.matchAll(/<meta\b[^>]*>/gi)].map(([tag]) => attributes(tag));
+  const headExtrasHtml = head
+    .replace(/<title\b[^>]*>[\s\S]*?<\/title\s*>/i, '')
+    .replace(/<meta\b[^>]*>/gi, '')
+    .replace(/^[ \t]+$/gm, '');
 
   let bodyHtml = bodyMatch[2];
   const header = /<header\b(?=[^>]*\bid=["']header-main["'])[^>]*>[\s\S]*?<\/header\s*>/i.exec(bodyHtml)?.[0] ?? '';
@@ -82,7 +90,21 @@ for (const file of files) {
   bodyHtml = bodyHtml.replace(header, '').replace(backdrop, '');
   const withoutHeaderLead = headerIndex < 0 ? bodyHtml : bodyHtml.slice(beforeHeaderHtml.length);
   const adjustedFooterIndex = footer ? withoutHeaderLead.indexOf(footer) : -1;
-  const mainHtml = adjustedFooterIndex < 0 ? withoutHeaderLead : withoutHeaderLead.slice(0, adjustedFooterIndex);
+  // Markdown treats raw HTML indented by four spaces as a code block. These
+  // documents are HTML content entries, so discard only outer leading
+  // whitespace while retaining all page markup and its internal indentation.
+  let mainHtml = (adjustedFooterIndex < 0 ? withoutHeaderLead : withoutHeaderLead.slice(0, adjustedFooterIndex)).trimStart();
+  const preservedPre = [];
+  mainHtml = mainHtml.replace(/<pre\b[^>]*>[\s\S]*?<\/pre\s*>/gi, (block) => {
+    const marker = `\u0000OAJPRE${preservedPre.length}\u0000`;
+    preservedPre.push(block);
+    return marker;
+  });
+  // Markdown's raw-HTML block ends at a blank line. Collapse only inter-block
+  // blank lines so the source HTML is compiled as one Astro Content body;
+  // preserve preformatted code and all in-block whitespace.
+  mainHtml = mainHtml.replace(/\n[ \t]*\n+/g, '\n');
+  mainHtml = mainHtml.replace(/\u0000OAJPRE(\d+)\u0000/g, (_, index) => preservedPre[Number(index)]);
   const bodyEndHtml = adjustedFooterIndex < 0 ? '' : withoutHeaderLead.slice(adjustedFooterIndex + footer.length);
 
   const id = entryId(route);
@@ -96,7 +118,8 @@ for (const file of files) {
     lang: attribute(document, 'lang') || 'en-GB',
     bodyClass: attribute(bodyMatch[1], 'class'),
     bodyAttributes: attributes(bodyMatch[1]),
-    headHtml: head,
+    headExtrasHtml,
+    meta,
     headerHtml: `${header}${backdrop}`,
     beforeHeaderHtml,
     mainHtml,
@@ -106,7 +129,8 @@ for (const file of files) {
   const destination = join(outputRoot, `${id}.md`);
   const frontmatter = { ...entry };
   delete frontmatter.mainHtml;
-  const serialized = `---\n${yamlStringify(frontmatter, { lineWidth: 0 })}---\n${mainHtml}`;
+  delete frontmatter.headExtrasHtml;
+  const serialized = `---\n${yamlStringify(frontmatter, { lineWidth: 0 })}headExtrasHtml: ${JSON.stringify(entry.headExtrasHtml)}\n---\n${mainHtml}`;
   if (checkOnly) {
     let existing = '';
     try { existing = await readFile(destination, 'utf8'); } catch (_) { /* reported below */ }
