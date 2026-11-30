@@ -20,11 +20,11 @@ Updated: 30 November 2026
 - The existing Hubble/FITS regression test passes.
 - `npm audit` reports no known vulnerabilities for the dependency tree at the current lockfile.
 - The preview server returns `401` without credentials and `200` with credentials. Both responses include `X-Robots-Tag: noindex, nofollow, noarchive` and `Cache-Control: no-store`.
-- Browser binary downloads are blocked in this execution workspace (Playwright CDN returned HTTP 403). Full Playwright, Axe, interactive-tool and Lighthouse runs are configured for GitHub Actions; the current remote run is in progress and results must be reviewed before marking those checks complete.
+- Browser binary downloads are blocked in this execution workspace (Playwright CDN returned HTTP 403). GitHub Actions installs Chromium and WebKit and runs Chromium checks at mobile (390px), tablet (768px) and desktop (1365px) viewports, plus WebKit checks at the same sizes. These remote browser, Axe, interactive-tool and Lighthouse results must complete successfully before marking those checks verified.
 
 ## Next verification gates
 
-- Run all routes at mobile and desktop sizes with Playwright; exercise ISS lookup/live-position display, weather search, Dark Skies results/filter/map, target search/detail/field-of-view controls, calendar navigation, cookie consent, and tracked affiliate rendering.
+- Complete the current GitHub Actions run for all routes in Chromium and WebKit at mobile, tablet and desktop sizes; review its browser errors and screenshots/reports. Exercise ISS lookup/live-position display, weather search, Dark Skies results/filter/map, target search/detail/field-of-view controls, calendar navigation, cookie consent, and tracked affiliate rendering.
 - Compare Axe findings from the current source and Astro output across all public routes. Fix migration-only regressions and record pre-existing findings separately.
 - Run three-repeat Lighthouse medians for representative home, interview and tool pages using identical local static-server settings for source versus Astro. Measure production separately and record its GitHub Pages cache/compression headers; the previous one-run local-preview comparison was not equivalent to production hosting.
 - Verify QR, affiliate, campaign and Analytics consent behaviour in the protected staging copy. Staging disables Analytics and outbound tracked actions; production output keeps the existing code.

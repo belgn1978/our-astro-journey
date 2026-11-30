@@ -1,9 +1,10 @@
-const { chromium } = require('playwright');
+const { chromium, webkit } = require('playwright');
 const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve('dist');
 const base = process.env.OAJ_TEST_BASE || 'http://127.0.0.1:4173';
+const browserEngine = process.env.OAJ_BROWSER_ENGINE === 'webkit' ? webkit : chromium;
 function htmlFiles(directory = root) {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const file = path.join(directory, entry.name);
@@ -21,9 +22,18 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
 }))];
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || undefined, headless: true, args: ['--no-sandbox'] });
+  const launchOptions = { headless: true };
+  if (browserEngine === chromium) {
+    launchOptions.executablePath = process.env.CHROME_BIN || undefined;
+    launchOptions.args = ['--no-sandbox'];
+  }
+  const browser = await browserEngine.launch(launchOptions);
   const failures = [];
-  for (const viewport of [{ name: 'mobile', width: 390, height: 844 }, { name: 'desktop', width: 1365, height: 900 }]) {
+  for (const viewport of [
+    { name: 'mobile', width: 390, height: 844 },
+    { name: 'tablet', width: 768, height: 1024 },
+    { name: 'desktop', width: 1365, height: 900 },
+  ]) {
     const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
     const page = await context.newPage();
     const pageErrors = [];
