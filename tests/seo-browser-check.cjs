@@ -1,0 +1,117 @@
+const { chromium } = require('playwright');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.resolve('dist');
+function htmlFiles(directory = root) {
+  return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const file = path.join(directory, entry.name);
+    return entry.isDirectory() ? htmlFiles(file) : entry.isFile() && entry.name.endsWith('.html') ? [file] : [];
+  });
+}
+const urls = [...new Set(htmlFiles().flatMap((file) => {
+  const rel = path.relative(root, file).split(path.sep).join('/');
+  if (rel === 'index.html') return ['/', '/index.html'];
+  if (rel.endsWith('/index.html')) {
+    const directory = rel.slice(0, -'index.html'.length);
+    return [`/${directory}`, `/${rel}`];
+  }
+  return [`/${rel}`];
+}))];
+
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || undefined, headless: true, args: ['--no-sandbox'] });
+  const failures = [];
+  for (const viewport of [{ name: 'mobile', width: 390, height: 844 }, { name: 'desktop', width: 1365, height: 900 }]) {
+    const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
+    const page = await context.newPage();
+    const pageErrors = [];
+    page.on('pageerror', (error) => pageErrors.push(error.message));
+    for (const url of urls) {
+      const response = await page.goto(`http://127.0.0.1:4173${url}`, { waitUntil: 'domcontentloaded' });
+      if (!response || response.status() !== 200) failures.push(`${viewport.name} ${url}: response ${response && response.status()}`);
+      await page.locator('h1').first().waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+      const state = await page.evaluate(async () => {
+        const images = [...document.images];
+        images.forEach((image) => { image.loading = 'eager'; });
+        await Promise.all(images.map((image) => image.decode().catch(() => null)));
+        return {
+          title: document.title,
+          heading: document.querySelector('h1')?.textContent?.trim() || '',
+          viewport: innerWidth,
+          documentWidth: document.documentElement.scrollWidth,
+          imagesMissingAlt: images.filter((image) => !image.hasAttribute('alt')).length,
+          brokenImages: images.filter((image) => image.complete && image.naturalWidth === 0).map((image) => image.currentSrc || image.src),
+        };
+      });
+      if (!state.title) failures.push(`${viewport.name} ${url}: title missing`);
+      if (!state.heading && !url.startsWith('/target.html')) failures.push(`${viewport.name} ${url}: visible H1 missing`);
+      if (state.documentWidth > state.viewport + 1) failures.push(`${viewport.name} ${url}: horizontal overflow ${state.documentWidth}px > ${state.viewport}px`);
+      if (state.imagesMissingAlt) failures.push(`${viewport.name} ${url}: ${state.imagesMissingAlt} image(s) missing alt`);
+      if (state.brokenImages.length) failures.push(`${viewport.name} ${url}: broken images ${state.brokenImages.join(', ')}`);
+
+      if (url === '/reviews/entries/') {
+        const miniLink = page.locator('a[data-affiliate="dwarflab"]');
+        const miniHref = await miniLink.getAttribute('href');
+        const miniText = await page.locator('main').innerText();
+        if (!miniHref?.includes('clickref=oaj_mini_review') || !miniHref.includes('www.dwarflab.com%2Fdiscount%2FOAJ5%3Faff%3D510')) failures.push(`${viewport.name} DWARF Mini tracked discount destination changed`);
+        if (!miniText.includes('automatic 5% discount') || !miniText.includes('No manual code entry is required')) failures.push(`${viewport.name} DWARF Mini automatic redemption instructions missing`);
+      }
+      if (url === '/reviews/entries/draco-first-look.html') {
+        const link = page.locator('a[data-affiliate="dwarflab"]');
+        const href = await link.getAttribute('href');
+        const body = await page.locator('main').innerText();
+        if (!href?.includes('clickref=oaj_draco_firstlook') || !href.includes('www.dwarflab.com%2F%3Faff%3D510')) failures.push(`${viewport.name} DRACO tracked destination changed`);
+        if (!body.includes('DRACO and accessories are excluded')) failures.push(`${viewport.name} DRACO OAJ5 exclusion missing`);
+      }
+      if (url === '/affiliate-links.html') {
+        if (!state.title.includes('Discount Codes')) failures.push(`${viewport.name} affiliate page title does not match discount-code intent`);
+        const offer = page.locator('.affiliate-offer-card').filter({ hasText: 'DWARFLAB' }).first();
+        const text = await offer.innerText();
+        const link = offer.locator('a[data-affiliate="dwarflab"]');
+        const href = await link.getAttribute('href');
+        if (!text.includes('OAJ5') || !text.includes('automatically applied') || !text.includes('no manual code entry')) failures.push(`${viewport.name} DWARFLAB automatic redemption instructions missing`);
+        if (await page.locator('#dwarflab-code, [data-copy-target="dwarflab-code"], .copy-code-button').count()) failures.push(`${viewport.name} DWARFLAB copy-code control should be absent`);
+        if ((await link.innerText()).trim() !== 'Get 5% off at DWARFLAB') failures.push(`${viewport.name} DWARFLAB offer button text changed`);
+        if (!href?.includes('clickref=oaj_discounts') || !href.includes('www.dwarflab.com%2Fdiscount%2FOAJ5%3Faff%3D510')) failures.push(`${viewport.name} DWARFLAB discount tracking destination changed`);
+        if (!(await page.locator('a[data-affiliate="move-shoot-move"]').getAttribute('href'))?.includes('aff=735')) failures.push(`${viewport.name} Move Shoot Move affiliate tracking changed`);
+        if (!(await page.locator('a[data-affiliate="zwo"]').getAttribute('href'))?.includes('lnk.rise-ai.com/bhh7JkFpRyk61gs')) failures.push(`${viewport.name} Seestar referral destination changed`);
+      }
+    }
+
+    if (viewport.name === 'mobile') {
+      await page.goto('http://127.0.0.1:4173/reviews.html', { waitUntil: 'domcontentloaded' });
+      await page.locator('#mobile-menu-button').click();
+      if (await page.locator('#mobile-menu-button').getAttribute('aria-expanded') !== 'true') failures.push('mobile navigation did not open');
+      if (await page.locator('#mobile-navigation-main').getAttribute('aria-hidden') !== 'false') failures.push('mobile navigation aria-hidden state did not update');
+      await page.goto('http://127.0.0.1:4173/iss-transit-planner.html', { waitUntil: 'domcontentloaded' });
+      if (!(await page.locator('#iss-location-input').count()) || !(await page.locator('#iss-search-btn').count())) failures.push('ISS transit planner location controls missing');
+      await page.goto('http://127.0.0.1:4173/dark-skies.html', { waitUntil: 'domcontentloaded' });
+      if (!(await page.locator('#darksky-location-input').count()) || !(await page.locator('#darksky-search-btn').count())) failures.push('Dark Skies Finder location controls missing');
+      const consent = await context.newPage();
+      await consent.addInitScript(() => {
+        Object.defineProperty(navigator, 'webdriver', { get: () => false });
+        localStorage.removeItem('oaj_analytics_owner');
+        localStorage.removeItem('oaj_cookie_consent_v1');
+        sessionStorage.removeItem('oaj_analytics_test');
+      });
+      await consent.goto('http://127.0.0.1:4173/reviews.html', { waitUntil: 'domcontentloaded' });
+      await consent.locator('#oaj-cookie-banner').waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+      if (!(await consent.locator('#oaj-cookie-banner').isVisible().catch(() => false))) failures.push('cookie consent banner did not appear for a new visitor');
+      else {
+        await consent.locator('.cookie-reject').click();
+        if (await consent.locator('#oaj-cookie-banner').count()) failures.push('cookie consent banner did not close after rejecting analytics');
+        if (await consent.evaluate(() => localStorage.getItem('oaj_cookie_consent_v1')) !== 'denied') failures.push('cookie rejection was not saved');
+      }
+      await consent.close();
+    }
+    if (pageErrors.length) failures.push(`${viewport.name} uncaught page errors: ${pageErrors.join(' | ')}`);
+    await context.close();
+  }
+  await browser.close();
+  if (failures.length) {
+    console.error(failures.map((failure) => `FAIL ${failure}`).join('\n'));
+    process.exit(1);
+  }
+  console.log(`PASS: ${urls.length} public URL variants at mobile and desktop widths; titles, headings, layout overflow, images, affiliate destinations, responsive navigation, cookie consent, ISS planner and Dark Skies controls.`);
+})().catch((error) => { console.error(error); process.exit(1); });

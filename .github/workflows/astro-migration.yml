@@ -1,0 +1,160 @@
+name: Astro migration build and preview
+
+on:
+  push:
+    branches: [astro-migration]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Check out the migration branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Install project dependencies
+        run: npm ci
+      - name: Build the complete Astro site
+        run: npm run build
+      - name: Validate source and built site SEO, routes and local links
+        run: |
+          python3 -m pip install Pillow
+          python3 tests/seo-validation.py
+          python3 tests/seo-validation.py dist
+      - name: Install browser audit tools
+        run: |
+          npm install --no-save --package-lock=false playwright@1.65.1 lighthouse@13.6.0
+          npx playwright install --with-deps chromium
+      - name: Run page, mobile, accessibility and tool smoke checks
+        run: |
+          python3 scripts/staging-server.py --host 127.0.0.1 --port 4173 > /tmp/oaj-preview.log 2>&1 &
+          echo $! > /tmp/oaj-preview.pid
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then break; fi
+            sleep 1
+          done
+          node tests/seo-browser-check.cjs
+      - name: Compare mobile and desktop Lighthouse results with production
+        run: |
+          set -e
+          mkdir -p reports/lighthouse
+          CHROME_BIN="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
+          for page in index.html affiliate-links.html reviews/entries/draco-first-look.html reviews/entries/death-valley-observatories-interview.html iss-transit-planner.html; do
+            slug=$(echo "$page" | tr '/' '-')
+            npx lighthouse "https://ourastrojourney.co.uk/$page" --quiet --form-factor=mobile --only-categories=performance,accessibility --output=json --output-path="reports/lighthouse/live-$slug.json" --chrome-path="$CHROME_BIN" --chrome-flags="--headless --no-sandbox"
+            npx lighthouse "http://127.0.0.1:4173/$page" --quiet --form-factor=mobile --only-categories=performance,accessibility --output=json --output-path="reports/lighthouse/astro-$slug.json" --chrome-path="$CHROME_BIN" --chrome-flags="--headless --no-sandbox"
+          done
+          for page in index.html affiliate-links.html; do
+            npx lighthouse "https://ourastrojourney.co.uk/$page" --quiet --preset=desktop --only-categories=performance,accessibility --output=json --output-path="reports/lighthouse/live-desktop-$page.json" --chrome-path="$CHROME_BIN" --chrome-flags="--headless --no-sandbox"
+            npx lighthouse "http://127.0.0.1:4173/$page" --quiet --preset=desktop --only-categories=performance,accessibility --output=json --output-path="reports/lighthouse/astro-desktop-$page.json" --chrome-path="$CHROME_BIN" --chrome-flags="--headless --no-sandbox"
+          done
+      - name: Create a compact performance report
+        if: always()
+        run: |
+          node - <<'JS' > reports/lighthouse/comparison.md
+          const fs = require('fs');
+          const files = fs.readdirSync('reports/lighthouse').filter(x => x.endsWith('.json'));
+          const rows = new Map();
+          for (const file of files) {
+            const [kind, ...rest] = file.replace(/\.json$/, '').split('-');
+            const key = rest.join('-');
+            const data = JSON.parse(fs.readFileSync(`reports/lighthouse/${file}`, 'utf8'));
+            const score = id => Math.round((data.categories[id]?.score ?? 0) * 100);
+            rows.set(`${key}:${kind}`, { performance: score('performance'), accessibility: score('accessibility'), lcp: data.audits['largest-contentful-paint']?.displayValue || 'n/a', cls: data.audits['cumulative-layout-shift']?.displayValue || 'n/a', tbt: data.audits['total-blocking-time']?.displayValue || 'n/a' });
+          }
+          console.log('# Lighthouse comparison');
+          console.log('\nProduction and Astro were measured from the same GitHub Actions runner. Scores can vary between runs; no improvement is assumed without the paired results.\n');
+          console.log('| Page and device | Production performance | Astro performance | Production accessibility | Astro accessibility | Production LCP | Astro LCP | Production CLS | Astro CLS |');
+          console.log('|---|---:|---:|---:|---:|---:|---:|---:|---:|');
+          for (const key of [...new Set([...rows.keys()].map(x => x.slice(0, x.lastIndexOf(':'))))].sort()) {
+            const live = rows.get(`${key}:live`), astro = rows.get(`${key}:astro`);
+            if (live && astro) console.log(`| ${key} | ${live.performance} | ${astro.performance} | ${live.accessibility} | ${astro.accessibility} | ${live.lcp} | ${astro.lcp} | ${live.cls} | ${astro.cls} |`);
+          }
+          JS
+          cat reports/lighthouse/comparison.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Prepare noindex, analytics-free staging files
+        run: |
+          node scripts/prepare-preview.mjs
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path('dist')
+          pages = list(root.rglob('*.html'))
+          assert pages, 'No HTML pages were generated'
+          for page in pages:
+              text = page.read_text(encoding='utf-8')
+              assert 'noindex,nofollow,noarchive' in text, f'Missing noindex directive: {page}'
+              assert 'analytics-control.js' not in text, f'Analytics loader remains: {page}'
+          assert 'Disallow: /' in (root / 'robots.txt').read_text(encoding='utf-8')
+          print(f'PASS: {len(pages)} preview pages are noindex and omit the analytics loader.')
+          PY
+      - name: Upload build and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: astro-migration-build-and-reports
+          path: |
+            dist/
+            reports/lighthouse/
+          if-no-files-found: error
+          retention-days: 14
+
+  phone-preview:
+    if: github.event_name == 'push'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 115
+    steps:
+      - name: Check out the migration branch
+        uses: actions/checkout@v4
+      - name: Download the verified staging build
+        uses: actions/download-artifact@v4
+        with:
+          name: astro-migration-build-and-reports
+          path: preview-artifact
+      - name: Serve the static preview with noindex headers
+        run: |
+          python3 scripts/staging-server.py --directory preview-artifact/dist --host 127.0.0.1 --port 4173 > /tmp/oaj-preview.log 2>&1 &
+          echo $! > /tmp/oaj-preview.pid
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent -I http://127.0.0.1:4173/ | grep -qi 'X-Robots-Tag: noindex'
+      - name: Open a temporary phone-accessible preview
+        id: tunnel
+        run: |
+          curl --fail --location --retry 3 https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 --output /tmp/cloudflared
+          chmod +x /tmp/cloudflared
+          /tmp/cloudflared tunnel --url http://127.0.0.1:4173 --no-autoupdate --loglevel info > /tmp/cloudflared.log 2>&1 &
+          echo $! > /tmp/cloudflared.pid
+          for attempt in $(seq 1 60); do
+            url=$(grep -Eo 'https://[a-zA-Z0-9.-]+\.trycloudflare\.com' /tmp/cloudflared.log | head -1 || true)
+            if [ -n "$url" ]; then break; fi
+            sleep 2
+          done
+          if [ -z "$url" ]; then cat /tmp/cloudflared.log; exit 1; fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          {
+            echo '## Astro migration phone preview'
+            echo
+            echo "**Preview URL:** $url"
+            echo
+            echo 'This temporary preview expires when this workflow run ends. It is marked noindex, does not load Google Analytics, and disables tracked affiliate, donation and campaign actions.'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Temporary preview ready: $url"
+      - name: Keep the preview available for review
+        run: sleep 105m
