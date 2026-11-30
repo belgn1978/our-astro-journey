@@ -166,6 +166,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install visual report dependency
+        run: python3 -m pip install Pillow
       - name: Install project dependencies
         run: npm ci
       - name: Download the preflight-validated build
@@ -185,6 +187,7 @@ jobs:
           path: ~/.cache/ms-playwright
           key: ${{ runner.os }}-oaj-playwright-1.65.1-chromium-webkit
       - name: Confirm full-suite source and browser prerequisites
+        id: test-prerequisites
         run: |
           test -f dist/index.html
           test -f tests/astro-functional-tools.cjs
@@ -195,12 +198,18 @@ jobs:
           npx playwright install-deps chromium webkit
           npx playwright install chromium webkit
           node -e "for (const name of ['playwright','lighthouse','@axe-core/playwright','sharp']) require.resolve(name)"
+          python3 -c 'from PIL import Image, ImageChops, ImageStat; print("Pillow", Image.__version__)'
       - name: Compare optimized image quality with the pre-optimization source
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' }}
         run: npm run images:quality
       - name: Verify protected staging media byte ranges
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' }}
         run: python3 tests/staging-server-range.py
-      - name: Run page, mobile, accessibility and tool smoke checks
+      - name: Start local source, Astro and pre-optimization servers
+        id: comparison-servers
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' }}
         run: |
+          set -euo pipefail
           python3 scripts/staging-server.py --directory . --host 127.0.0.1 --port 4173 > /tmp/oaj-source.log 2>&1 &
           echo $! > /tmp/oaj-source.pid
           python3 scripts/staging-server.py --directory dist --host 127.0.0.1 --port 4174 > /tmp/oaj-astro.log 2>&1 &
@@ -209,20 +218,41 @@ jobs:
           git archive d9e59b3b1a2df2a350dec8d00ecdd452d78a3924 | tar -x -C /tmp/oaj-pre-optimization
           python3 scripts/staging-server.py --directory /tmp/oaj-pre-optimization --host 127.0.0.1 --port 4175 > /tmp/oaj-baseline.log 2>&1 &
           echo $! > /tmp/oaj-baseline.pid
+          ready=false
           for attempt in $(seq 1 30); do
-            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null && curl --fail --silent http://127.0.0.1:4174/ > /dev/null && curl --fail --silent http://127.0.0.1:4175/ > /dev/null; then break; fi
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null && curl --fail --silent http://127.0.0.1:4174/ > /dev/null && curl --fail --silent http://127.0.0.1:4175/ > /dev/null; then ready=true; break; fi
             sleep 1
           done
-          OAJ_TEST_BASE=http://127.0.0.1:4174 node tests/seo-browser-check.cjs
-          OAJ_TEST_BASE=http://127.0.0.1:4174 OAJ_BROWSER_ENGINE=webkit node tests/seo-browser-check.cjs
-          OAJ_TEST_BASE=http://127.0.0.1:4174 node tests/astro-functional-tools.cjs
-          node tests/hubble-download.test.cjs
-          node tests/astro-component-contract.cjs
+          test "$ready" = true
+      - name: Run Chromium page and SEO checks
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' && steps.comparison-servers.outcome == 'success' }}
+        run: OAJ_TEST_BASE=http://127.0.0.1:4174 node tests/seo-browser-check.cjs
+      - name: Run WebKit page and SEO checks
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' && steps.comparison-servers.outcome == 'success' }}
+        run: OAJ_TEST_BASE=http://127.0.0.1:4174 OAJ_BROWSER_ENGINE=webkit node tests/seo-browser-check.cjs
+      - name: Verify interactive astronomy tools
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' && steps.comparison-servers.outcome == 'success' }}
+        run: OAJ_TEST_BASE=http://127.0.0.1:4174 node tests/astro-functional-tools.cjs
+      - name: Verify Hubble download regression checks
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' }}
+        run: node tests/hubble-download.test.cjs
+      - name: Verify native Astro component contracts
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' }}
+        run: node tests/astro-component-contract.cjs
+      - name: Compare source and Astro accessibility findings
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' && steps.comparison-servers.outcome == 'success' }}
+        run: |
           CHROME_BIN="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")" \
             OAJ_SOURCE_BASE=http://127.0.0.1:4173 OAJ_ASTRO_BASE=http://127.0.0.1:4174 node tests/astro-accessibility-check.cjs
-          CHROME_BIN="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")" node tests/astro-visual-comparison.cjs
-          python3 tests/summarize-visual-comparison.py
+      - name: Capture visual regression screenshots
+        id: visual-capture
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' && steps.comparison-servers.outcome == 'success' }}
+        run: CHROME_BIN="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")" node tests/astro-visual-comparison.cjs
+      - name: Summarize visual comparison screenshots
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' && steps.visual-capture.outcome == 'success' }}
+        run: python3 tests/summarize-visual-comparison.py
       - name: Run repeated controlled Lighthouse comparisons
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' && steps.comparison-servers.outcome == 'success' }}
         run: |
           CHROME_BIN="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")" node scripts/controlled-lighthouse.mjs
           cat reports/lighthouse/controlled-comparison.md >> "$GITHUB_STEP_SUMMARY"
