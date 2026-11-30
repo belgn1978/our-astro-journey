@@ -1,6 +1,6 @@
 # Public page and route inventory
 
-Baseline: current production source synced into the `astro-migration` branch on 30 November 2026. The repository contains 36 public HTML documents and the sitemap lists 189 URL entries, including query-based target catalogue routes. The sitemap is copied into the Astro build unchanged at this stage.
+Baseline: current production source synced into the `astro-migration` branch on 30 November 2026. The initial broad `*.html` count of 38 included **36 public documents plus two prototype fragments** (`src/content/home-rest.html` and `src/content/dvo-main.html`). Those fragments were never public routes: the homepage and DVO interview already existed as complete public documents. The fragments have now been removed; their content is represented by the complete page entries. The build emits all 36 public documents. The sitemap lists 189 URL entries because catalogue URLs include query-string variants that share the same three catalogue templates.
 
 | Page area | Existing public routes | Functionality to retain |
 |---|---|---|
@@ -20,6 +20,8 @@ Baseline: current production source synced into the `astro-migration` branch on 
 
 ## Current build mapping
 
-The Astro build emits the three originally prototyped routes and 31 additional routes through the catch-all document adapter. The two nested directory index documents are copied to their exact existing `index.html` paths to preserve slash routes. All 36 generated documents have been byte-compared against their source versions. This establishes route and content coverage; it does not yet count as completed interaction testing or conversion to Astro-authored page templates.
+Each public page has a typed Astro content entry with its route, page category, title, description, canonical URL, original head metadata, shared navigation/footer fragments, and body content. The reusable Astro layout owns the document shell and assembles each entry. Dedicated content collections expose articles, tools, guides, legal pages and galleries. Existing rich page markup is preserved in the collection body so the migration does not rewrite or degrade astronomy content. The two nested review index pages are emitted as directory indexes to preserve both slash and `.html` URLs.
+
+The extractor reads the current production HTML source and refreshes collection entries before every build. A parity check compares all 36 source and generated pages for headings, navigation and other links, image sources and alternative text, scripts, structured data, and body attributes. The 189 sitemap entries are checked separately against the emitted route templates.
 
 The separate Content Control application, its MariaDB tracker, IONOS PHP endpoints and any other subdomains are outside this public-site inventory and remain outside the migration output.

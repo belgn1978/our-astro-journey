@@ -1,7 +1,0 @@
----
-import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import LegacyDocument from '../../../components/LegacyDocument.astro';
-const html = await readFile(join(process.cwd(), 'reviews/entries/death-valley-observatories-interview.html'), 'utf8');
----
-<LegacyDocument html={html} />

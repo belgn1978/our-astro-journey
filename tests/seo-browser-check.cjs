@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve('dist');
+const base = process.env.OAJ_TEST_BASE || 'http://127.0.0.1:4173';
 function htmlFiles(directory = root) {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const file = path.join(directory, entry.name);
@@ -28,7 +29,7 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
     const pageErrors = [];
     page.on('pageerror', (error) => pageErrors.push(error.message));
     for (const url of urls) {
-      const response = await page.goto(`http://127.0.0.1:4173${url}`, { waitUntil: 'domcontentloaded' });
+      const response = await page.goto(`${base}${url}`, { waitUntil: 'domcontentloaded' });
       if (!response || response.status() !== 200) failures.push(`${viewport.name} ${url}: response ${response && response.status()}`);
       await page.locator('h1').first().waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
       const state = await page.evaluate(async () => {
@@ -80,13 +81,13 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
     }
 
     if (viewport.name === 'mobile') {
-      await page.goto('http://127.0.0.1:4173/reviews.html', { waitUntil: 'domcontentloaded' });
+      await page.goto(`${base}/reviews.html`, { waitUntil: 'domcontentloaded' });
       await page.locator('#mobile-menu-button').click();
       if (await page.locator('#mobile-menu-button').getAttribute('aria-expanded') !== 'true') failures.push('mobile navigation did not open');
       if (await page.locator('#mobile-navigation-main').getAttribute('aria-hidden') !== 'false') failures.push('mobile navigation aria-hidden state did not update');
-      await page.goto('http://127.0.0.1:4173/iss-transit-planner.html', { waitUntil: 'domcontentloaded' });
+      await page.goto(`${base}/iss-transit-planner.html`, { waitUntil: 'domcontentloaded' });
       if (!(await page.locator('#iss-location-input').count()) || !(await page.locator('#iss-search-btn').count())) failures.push('ISS transit planner location controls missing');
-      await page.goto('http://127.0.0.1:4173/dark-skies.html', { waitUntil: 'domcontentloaded' });
+      await page.goto(`${base}/dark-skies.html`, { waitUntil: 'domcontentloaded' });
       if (!(await page.locator('#darksky-location-input').count()) || !(await page.locator('#darksky-search-btn').count())) failures.push('Dark Skies Finder location controls missing');
       const consent = await context.newPage();
       await consent.addInitScript(() => {
@@ -95,7 +96,7 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
         localStorage.removeItem('oaj_cookie_consent_v1');
         sessionStorage.removeItem('oaj_analytics_test');
       });
-      await consent.goto('http://127.0.0.1:4173/reviews.html', { waitUntil: 'domcontentloaded' });
+      await consent.goto(`${base}/reviews.html`, { waitUntil: 'domcontentloaded' });
       await consent.locator('#oaj-cookie-banner').waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
       if (!(await consent.locator('#oaj-cookie-banner').isVisible().catch(() => false))) failures.push('cookie consent banner did not appear for a new visitor');
       else {

@@ -1,7 +1,9 @@
 ---
-import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import LegacyDocument from '../components/LegacyDocument.astro';
-const html = await readFile(join(process.cwd(), 'index.html'), 'utf8');
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+const page = await getEntry('pages', 'home');
+if (!page) throw new Error('The homepage content entry is missing.');
 ---
-<LegacyDocument html={html} />
+<BaseLayout page={page}>
+  <Fragment set:html={page.body} />
+</BaseLayout>

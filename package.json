@@ -1,5 +1,5 @@
 {
-  "name": "our-astro-journey-prototype",
+  "name": "our-astro-journey",
   "private": true,
   "type": "module",
   "engines": {
@@ -7,11 +7,15 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/copy-prototype-assets.mjs",
-    "preview": "astro preview"
+    "build": "astro build && node scripts/copy-public-assets.mjs",
+    "preview": "astro preview",
+    "content:extract": "node scripts/extract-astro-content.mjs",
+    "prebuild": "node scripts/extract-astro-content.mjs",
+    "content:check": "node scripts/extract-astro-content.mjs --check"
   },
   "devDependencies": {
     "astro": "7.4.13",
-    "sharp": "0.35.5"
+    "sharp": "0.35.5",
+    "yaml": "^2.9.1"
   }
 }

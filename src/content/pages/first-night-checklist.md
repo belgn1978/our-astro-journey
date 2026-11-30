@@ -1,0 +1,232 @@
+---
+route: /first-night-checklist.html
+source: first-night-checklist.html
+title: First Night Astronomy & Astrophotography Checklist | Our Astro Journey
+description: "Use this practical first-night astronomy and astrophotography checklist for beginners: setup prep, weather checks, an easy target, and useful session notes."
+canonical: https://ourastrojourney.co.uk/first-night-checklist.html
+kind: guide
+lang: en-GB
+bodyClass: guide-page
+bodyAttributes:
+  class: guide-page
+headHtml: |-
+  <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <meta name="referrer" content="strict-origin-when-cross-origin" />
+      <title>First Night Astronomy & Astrophotography Checklist | Our Astro Journey</title>
+      <meta name="description" content="Use this practical first-night astronomy and astrophotography checklist for beginners: setup prep, weather checks, an easy target, and useful session notes." />
+      <meta name="robots" content="index, follow, max-image-preview:large" />
+      <meta name="author" content="Matt Brambley" />
+      <link rel="canonical" href="https://ourastrojourney.co.uk/first-night-checklist.html" />
+      <link rel="alternate" hreflang="en-GB" href="https://ourastrojourney.co.uk/first-night-checklist.html" />
+      <meta property="og:type" content="article" />
+      <meta property="og:url" content="https://ourastrojourney.co.uk/first-night-checklist.html" />
+      <meta property="og:site_name" content="Our Astro Journey" />
+      <meta property="og:locale" content="en_GB" />
+      <meta property="og:title" content="First Night Astronomy & Astrophotography Checklist | Our Astro Journey" />
+      <meta property="og:description" content="Follow this beginner first-night checklist to reduce setup errors and finish with a useful result." />
+      <meta property="og:image" content="https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg" />
+
+
+
+  <meta property="og:image:alt" content="Night sky background from Our Astro Journey" />
+      <meta name="theme-color" content="#050812" />
+      <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/branding/favicon-32x32.png" />
+      <link rel="icon" type="image/png" sizes="16x16" href="./assets/images/branding/favicon-16x16.png" />
+      <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/branding/apple-touch-icon.png" />
+      <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous" />
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+      <link rel="stylesheet" href="./assets/css/reset.css" />
+      <link rel="stylesheet" href="./assets/css/styles.css?v=20260924-subnav-dark1" />
+      <script src="/assets/js/analytics-control.js?v=20261123-fix2"></script>
+      <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "HowTo",
+            "name": "First Night Astronomy Checklist",
+            "description": "A step-by-step first-night checklist for astronomy beginners.",
+            "url": "https://ourastrojourney.co.uk/first-night-checklist.html",
+            "inLanguage": "en-GB"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://ourastrojourney.co.uk/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "First Night Checklist",
+                "item": "https://ourastrojourney.co.uk/first-night-checklist.html"
+              }
+            ]
+          }
+        ]
+      }
+      </script>
+headerHtml: |-
+  <header id="header-main">
+        <div class="logo-container"><a href="./" class="nav-link logo-link" id="logo"><img src="./assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="1408" height="768"></a></div>
+        <button type="button" id="mobile-menu-button" class="mobile-menu-toggle" aria-label="Open navigation menu" aria-controls="mobile-navigation-main" aria-expanded="false">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+        <nav id="navigation-main" aria-label="Primary navigation">
+          <a href="./tools.html" class="nav-link">Tools</a>
+          <a href="./gallery.html" class="nav-link">Gallery</a>
+          <a href="./reviews.html" class="nav-link">Reviews</a>
+          <a href="./useful-resources.html" class="nav-link" aria-current="true">Resources</a>
+          <a href="./news.html" class="nav-link">News</a>
+          <a href="./articles.html" class="nav-link">Articles</a>
+          <a href="./affiliate-links.html" class="nav-link">Discounts &amp; Deals</a>
+          <a href="./about.html" class="nav-link">About</a>
+          <a href="./contact.html" class="nav-link">Contact</a>
+        </nav>
+        <nav id="mobile-navigation-main" class="mobile-navigation" aria-label="Mobile primary navigation" aria-hidden="true">
+          <button type="button" id="mobile-menu-close" class="mobile-menu-close" aria-label="Close navigation menu"><i class="fas fa-times" aria-hidden="true"></i></button>
+          <a href="./tools.html" class="nav-link mobile-nav-link">Tools</a>
+          <a href="./gallery.html" class="nav-link mobile-nav-link">Gallery</a>
+          <a href="./reviews.html" class="nav-link mobile-nav-link">Reviews</a>
+          <a href="./useful-resources.html" class="nav-link mobile-nav-link" aria-current="true">Resources</a>
+          <a href="./news.html" class="nav-link mobile-nav-link">News</a>
+          <a href="./articles.html" class="nav-link">Articles</a>
+          <a href="./affiliate-links.html" class="nav-link">Discounts &amp; Deals</a>
+          <a href="./about.html" class="nav-link mobile-nav-link">About</a>
+          <a href="./contact.html" class="nav-link mobile-nav-link">Contact</a>
+        </nav>
+      </header><div id="mobile-nav-backdrop" class="mobile-nav-backdrop" aria-hidden="true"></div>
+beforeHeaderHtml: "
+
+  \    <a class=\"skip-link\" href=\"#page-main\">Skip to main content</a>
+
+  \    "
+footerHtml: |-
+  <footer>
+        <div class="footer-content">
+          <div class="social-container">
+            <p class="footer-heading">Connect With Us</p>
+            <div class="social-links">
+              <a href="https://www.instagram.com/our.astro.journey" target="_blank" rel="noopener noreferrer" aria-label="Our Astro Journey on Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a href="https://www.threads.net/our.astro.journey" target="_blank" rel="noopener noreferrer" aria-label="Our Astro Journey on Threads"><i class="fa-brands fa-threads"></i></a>
+              <a href="https://www.tiktok.com/@ourastrojourney" target="_blank" rel="noopener noreferrer" aria-label="Our Astro Journey on TikTok"><i class="fa-brands fa-tiktok"></i></a>
+              <a href="https://www.youtube.com/@OurAstroJourneyYT" target="_blank" rel="noopener noreferrer" aria-label="Our Astro Journey on YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+            </div>
+          </div>
+          <div class="copyright-container">
+            <p>&copy; 2026 Matt Brambley | OurAstroJourney</p>
+          </div>
+        </div>
+      </footer>
+bodyEndHtml: "
+
+
+  \    <script src=\"./assets/js/main.js?v=20260917-nav3\"></script>
+
+  \  "
+---
+
+    
+
+    <main id="page-main" role="main">
+      <section class="page-hero">
+        <div class="content-wrapper">
+          <h1 class="section-heading">First Night Astronomy Checklist</h1>
+          <p class="section-intro">Use this checklist to avoid common setup errors and leave your first session with useful results instead of frustration.</p>
+          <div class="guide-action-row">
+            <a class="button" href="./weather.html">Check weather first</a>
+            <a class="button button-secondary" href="./smart-telescope-setup.html">Setup guide</a>
+          </div>
+        </div>
+      </section>
+        <div class="content-wrapper">
+          <nav class="section-subnav" aria-label="Resource sections">
+            <a href="./useful-resources.html">Resources home</a>
+            <a href="./start-here.html">Start here</a>
+            <a href="./beginner-learning-path.html">Learning path</a>
+            <a href="./first-night-checklist.html" aria-current="page">First-night checklist</a>
+            <a href="./smart-telescope-setup.html">Smart telescope setup</a>
+            <a href="./common-beginner-mistakes.html">Common mistakes</a>
+            <a href="./solar-eclipse-guide.html">Solar eclipse guide</a>
+            <a href="./affiliate-links.html">Discounts & links</a>
+          </nav>
+        </div>
+
+
+      <section>
+        <div class="content-wrapper feature-card-grid guide-card-grid">
+          <h2 class="section-subheading">Checklist</h2>
+
+          <article class="feature-card">
+            <h3>1. Before sunset</h3>
+            <ul class="guide-list">
+              <li>Charge everything: telescope, phone, accessories.</li>
+              <li>Check app and firmware updates while still indoors.</li>
+              <li>Pack dew control, warm layers, and spare power.</li>
+              <li>Pick one realistic target only.</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <h3>2. Location and conditions</h3>
+            <ul class="guide-list">
+              <li>Confirm cloud and seeing on <a href="./weather.html">weather planning</a>.</li>
+              <li>If target is faint, use <a href="./dark-skies.html">dark sky guidance</a>.</li>
+              <li>Avoid direct local lights if possible.</li>
+              <li>Set up on stable ground.</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <h3>3. Setup and alignment</h3>
+            <ul class="guide-list">
+              <li>Level setup as well as you can.</li>
+              <li>Follow default alignment flow in the app.</li>
+              <li>Do not rush first connection and calibration steps.</li>
+              <li>Take a test frame before committing to a long capture.</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <h3>4. Capture routine</h3>
+            <ul class="guide-list">
+              <li>Start with short runs and check star shape or lunar detail.</li>
+              <li>Change one setting at a time only.</li>
+              <li>If conditions worsen, pivot to a brighter target.</li>
+              <li>Save one original frame and one edited version.</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <h3>5. End-of-session notes</h3>
+            <ul class="guide-list">
+              <li>What target did you attempt?</li>
+              <li>What condition blocked quality (cloud, dew, vibration, focus)?</li>
+              <li>What one change will you make next session?</li>
+              <li>What did you do well that you should repeat?</li>
+            </ul>
+          </article>
+
+          <article class="feature-card guide-red-flags-card">
+            <h3>Red flag checklist</h3>
+            <ul class="guide-list">
+              <li>Trying too many targets in one night.</li>
+              <li>Updating firmware outside at the last minute.</li>
+              <li>Skipping weather checks and hoping for clear breaks.</li>
+              <li>Changing many settings without logging changes.</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <h3>What to do after your first session</h3>
+            <p>Use the <a href="./beginner-learning-path.html">beginner astronomy and astrophotography learning path</a> to choose a sensible next step, from planning around conditions to building a repeatable routine.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    

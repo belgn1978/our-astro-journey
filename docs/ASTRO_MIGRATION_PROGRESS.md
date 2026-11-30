@@ -4,27 +4,33 @@ Updated: 30 November 2026
 
 ## Current state
 
-- All development is isolated on `astro-migration`. The branch is being refreshed from the current production `main`; production, GitHub Pages, DNS, IONOS, and Content Control have not been changed.
-- Astro's static build now emits every one of the 36 public HTML source pages at its existing route, plus the 189-URL sitemap and the existing downloadable files and public assets.
-- Three original directory-index routes are currently preserved by the build asset-copy step because Astro's `format: file` route mapping does not retain nested `index.html` paths reliably.
-- Existing HTML is being passed through a shared Astro document adapter to preserve its current copy, metadata, scripts, layout and tracking exactly. This is a compatibility stage; shared page templates and Astro-authored content have not yet replaced the legacy HTML sources across the site.
-- The branch build excludes `backend-ionos/` and does not deploy PHP endpoints or any Content Control files.
+- Work is isolated on `astro-migration`. The migration branch contains production `main` commit `1adff0e233cde9a27018bd8a84d9f959af378539` as an ancestor; the Actions workflow now rejects a build if it falls behind `main`.
+- Production, its GitHub Pages deployment, DNS, IONOS configuration and live Content Control have not been modified.
+- The original inventory count of 38 `.html` files was reconciled: 36 were public routes; `src/content/home-rest.html` and `src/content/dvo-main.html` were internal fragments from the early prototype, not omitted pages. Those fragments are removed. The complete homepage and DVO interview remain in the public route inventory.
+- Full-document passthrough routes were replaced by Astro static routes, a typed content collection with page, article, tool, guide, legal and gallery collections, a shared Astro layout, and reusable navigation/footer components. The existing public page head markup and rich body HTML are kept in collection entries to preserve SEO, page-specific scripts, visual identity and astronomy image detail while the framework owns route generation and page assembly.
+- The build produces 34 Astro prerendered HTML files plus the two nested review index documents at their existing directory/index paths, for 36 public HTML documents total. All assets, download files, sitemap, production `robots.txt` and `CNAME` are copied into the build.
+- The source HTML remains the synchronization input for content entries. Every build refreshes the entries first, so a future Content Control page update that changes a source `.html` file is reflected in the Astro output. No Content Control application or server-side code has been changed.
 
-## Verified locally in the remote workspace
+## Verified in the current remote execution workspace
 
-- `npm ci` and `npm run build` succeed.
-- A byte comparison confirms all 36 generated HTML files currently match their production source files; no route content was dropped during this compatibility pass.
-- `python3 tests/seo-validation.py` and `python3 tests/seo-validation.py dist` each pass with zero errors: 36 pages, 189 sitemap URLs, structured data and local links checked.
-- A staging-only preparation step adds `noindex`, disallows crawling, removes the Analytics loader and blocks tracked affiliate, donation and campaign actions. The preview server adds `X-Robots-Tag: noindex` and `Cache-Control: no-store`; these changes affect only the preview output.
+- `npm ci` and `npm run build` pass.
+- Source and generated SEO validation each report 36 HTML pages, 189 sitemap URLs, 27 structured-data blocks, 91 image alt-text checks, and zero errors or warnings.
+- A page parity check passes across all 36 pages for headings, links, images and alt text, script sources, JSON-LD and body attributes.
+- The existing Hubble/FITS regression test passes.
+- The preview server returns `401` without credentials and `200` with credentials. Both responses include `X-Robots-Tag: noindex, nofollow, noarchive` and `Cache-Control: no-store`.
+- Browser binary downloads are blocked in this workspace. Full Playwright, Axe, interactive-tool and Lighthouse runs are configured for GitHub Actions; results must be reviewed after the next branch run.
 
-## Remaining before production approval
+## Next verification gates
 
-- Run the new GitHub Actions build, Playwright suite and paired Lighthouse checks; this workspace cannot download Playwright's Chromium bundle, so those browser checks have not yet run here.
-- Establish and inspect the temporary Android-accessible preview after Actions succeeds.
-- Verify each interactive astronomy tool and API behavior in a browser, including the ISS planner, Dark Skies Finder, weather and target catalogue. Static source and generated-site link checks are not substitutes for these interaction tests.
-- Convert the remaining HTML sources to maintainable Astro templates and reusable layouts while comparing every output against the source. The compatibility adapter is not the final content architecture.
-- Complete visual, accessibility, security, analytics-consent and performance comparisons against production; document backup and rollback before any cutover proposal.
+- Run all routes at mobile and desktop sizes with Playwright; exercise ISS lookup/live-position display, weather search, Dark Skies results/filter/map, target search/detail/field-of-view controls, calendar navigation, cookie consent, and tracked affiliate rendering.
+- Compare Axe findings from the current source and Astro output across all public routes. Fix migration-only regressions and record pre-existing findings separately.
+- Run three-repeat Lighthouse medians for representative home, interview and tool pages using identical local static-server settings for source versus Astro. Measure production separately and record its GitHub Pages cache/compression headers; the previous one-run local-preview comparison was not equivalent to production hosting.
+- Verify QR, affiliate, campaign and Analytics consent behaviour in the protected staging copy. Staging disables Analytics and outbound tracked actions; production output keeps the existing code.
+- Investigate the Content Control publishing flow in an isolated fixture. Its dashboard/server code is not in this website repository; changes to the live dashboard, IONOS, PHP, MariaDB and credentials remain prohibited.
+- Finish broader external-link, download, responsive, browser-console and security review. Add the production snapshot and rollback checks to the deployment runbook.
 
-## Deployment boundary
+## Preview and deployment boundary
 
-No production workflow, production branch, Pages setting, DNS, server configuration, database, PHP endpoint or Content Control deployment has been changed. The old manual IONOS workflow is not used. No production deployment is authorized until the completed staging version is reviewed and explicitly approved.
+GitHub Actions creates a temporary Cloudflare Tunnel preview only after the verified static build and tests complete. The preview requires a random per-run HTTP Basic Auth password, sends noindex/no-store headers, disables Google Analytics and intercepts tracked affiliate, donation and campaign actions. URL and password are published as separate one-day workflow artifacts; the URL alone is written to the Actions summary. The tunnel expires when its workflow run ends.
+
+The unmodified production-ready static build is uploaded as its own Actions artifact. A separate sanitized build artifact feeds the protected phone preview. Neither artifact is deployed. No production deployment workflow, production branch, Pages setting, DNS record, IONOS server, database, PHP endpoint, Content Control app or secret has been changed. No production deployment is authorized until the completed staged site has been reviewed and explicitly approved.
