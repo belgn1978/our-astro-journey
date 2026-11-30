@@ -29,6 +29,11 @@ const viewports = [{ name: 'mobile', width: 390, height: 844 }, { name: 'desktop
     for (const [variant, base] of [['source', sourceBase], ['astro', astroBase]]) {
       const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
       const page = await context.newPage();
+      // Keep legacy absolute same-site redirects inside this source/Astro variant.
+      await page.route('https://ourastrojourney.co.uk/**', route => {
+        const destination = new URL(route.request().url());
+        return route.continue({ url: `${base}${destination.pathname}${destination.search}${destination.hash}` });
+      });
       const results = [];
       for (const url of urls) {
         await page.goto(`${base}${url}`, { waitUntil: 'domcontentloaded' });

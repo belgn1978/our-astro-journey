@@ -18,6 +18,8 @@ const stagingGuard = `<script>window.__OAJ_ANALYTICS_DISABLED__=true;document.ad
 
 for (const file of htmlFiles) {
   let html = await readFile(file, 'utf8');
+  // Keep legacy absolute same-site redirects inside the protected preview.
+  html = html.replace(/(window\.location\.replace\(\s*['\"])https:\/\/ourastrojourney\.co\.uk(?=\/)/gi, '$1');
   html = html.replace(/<script\b[^>]*analytics-control\.js[^>]*>\s*<\/script>/gi, '');
   html = html.replace(/<meta\s+name=["']robots["'][^>]*>/gi, '');
   html = html.replace(/<\/head>/i, `${robotsTag}<script>window.__OAJ_ANALYTICS_DISABLED__=true;</script></head>`);

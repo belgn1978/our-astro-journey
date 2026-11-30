@@ -116,6 +116,8 @@ jobs:
               text = page.read_text(encoding='utf-8')
               assert 'noindex,nofollow,noarchive' in text, f'Missing noindex directive: {page}'
               assert 'analytics-control.js' not in text, f'Analytics loader remains: {page}'
+              import re
+              assert not re.search(r"window\.location\.replace\(\s*['\"]https://ourastrojourney\.co\.uk/", text), f'Preview redirect leaves the protected staging site: {page}'
           assert 'Disallow: /' in (root / 'robots.txt').read_text(encoding='utf-8')
           print(f'PASS: {len(pages)} preview pages are noindex and omit the analytics loader.')
           PY

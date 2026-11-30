@@ -36,6 +36,11 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
   ]) {
     const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
     const page = await context.newPage();
+    // Keep legacy absolute same-site redirects inside the isolated local test server.
+    await page.route('https://ourastrojourney.co.uk/**', route => {
+      const destination = new URL(route.request().url());
+      return route.continue({ url: `${base}${destination.pathname}${destination.search}${destination.hash}` });
+    });
     const pageErrors = [];
     page.on('pageerror', (error) => pageErrors.push(error.message));
     for (const url of urls) {
