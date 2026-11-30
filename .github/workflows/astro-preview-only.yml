@@ -1,0 +1,145 @@
+name: Astro phone preview only
+
+on:
+  push:
+    branches:
+      - astro-preview-access
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: astro-phone-preview-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 115
+    steps:
+      - name: Check out preview access workflow
+        uses: actions/checkout@v4
+
+      - name: Download the previously verified Astro preview build
+        uses: actions/download-artifact@v4
+        with:
+          name: astro-migration-preview-and-reports
+          path: preview-artifact
+          repository: ${{ github.repository }}
+          run-id: 46428335329
+          github-token: ${{ github.token }}
+
+      - name: Confirm the artifact is preview-prepared
+        run: |
+          test -f preview-artifact/dist/index.html
+          test -f preview-artifact/dist/robots.txt
+          grep -q 'Disallow: /' preview-artifact/dist/robots.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          pages = list(Path('preview-artifact/dist').rglob('*.html'))
+          assert len(pages) == 36, f'Expected the verified 36-page build, found {len(pages)}'
+          for page in pages:
+              html = page.read_text(encoding='utf-8')
+              assert 'noindex,nofollow,noarchive' in html, f'Missing noindex: {page}'
+              assert 'analytics-control.js' not in html, f'Analytics loader remains: {page}'
+              assert 'STAGING PREVIEW' in html, f'Missing preview banner: {page}'
+              assert '__OAJ_ANALYTICS_DISABLED__=true' in html, f'Analytics guard missing: {page}'
+          print(f'Preview artifact check passed for {len(pages)} noindex, analytics-disabled pages.')
+          PY
+
+      - name: Create an ephemeral phone login and encrypted handoff
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import secrets
+          credential = 'oaj-review:' + secrets.token_urlsafe(24)
+          Path('/tmp/oaj-preview-auth').write_text(credential, encoding='utf-8')
+          Path('/tmp/oaj-preview-access.enc.in').write_text(credential, encoding='utf-8')
+          PY
+          chmod 600 /tmp/oaj-preview-auth /tmp/oaj-preview-access.enc.in
+          credential="$(cat /tmp/oaj-preview-auth)"
+          printf '::add-mask::%s\n' "$credential"
+          openssl pkeyutl -encrypt -pubin -inkey .github/preview-access-public-2026.pem \
+            -in /tmp/oaj-preview-access.enc.in -out /tmp/preview-access.enc \
+            -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256
+          unset credential
+          rm -f /tmp/oaj-preview-access.enc.in
+
+      - name: Start the protected noindex static server
+        run: |
+          set -euo pipefail
+          python3 scripts/staging-server.py --directory preview-artifact/dist --host 127.0.0.1 --port 4173 --basic-auth-file /tmp/oaj-preview-auth > /tmp/oaj-preview.log 2>&1 &
+          echo $! > /tmp/oaj-preview.pid
+          for attempt in $(seq 1 30); do
+            code="$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:4173/ || true)"
+            if [ "$code" = 401 ]; then break; fi
+            sleep 1
+          done
+          test "$code" = 401
+          credential="$(cat /tmp/oaj-preview-auth)"
+          curl --fail --silent --user "$credential" -I http://127.0.0.1:4173/ | grep -qi 'X-Robots-Tag: noindex'
+          curl --fail --silent --user "$credential" http://127.0.0.1:4173/ | cmp - preview-artifact/dist/index.html
+          curl --fail --silent --user "$credential" http://127.0.0.1:4173/robots.txt | grep -q 'Disallow: /'
+          unset credential
+          echo 'Local preview check passed: anonymous 401; authenticated page, noindex header, robots policy and preview body verified.'
+
+      - name: Open a temporary HTTPS tunnel
+        id: tunnel
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 --output /tmp/cloudflared
+          chmod +x /tmp/cloudflared
+          /tmp/cloudflared tunnel --url http://127.0.0.1:4173 --no-autoupdate --loglevel info > /tmp/cloudflared.log 2>&1 &
+          echo $! > /tmp/cloudflared.pid
+          url=''
+          for attempt in $(seq 1 60); do
+            url="$(grep -Eo 'https://[a-zA-Z0-9.-]+\.trycloudflare\.com' /tmp/cloudflared.log | head -1 || true)"
+            if [ -n "$url" ]; then break; fi
+            sleep 2
+          done
+          test -n "$url"
+          code=''
+          for attempt in $(seq 1 30); do
+            code="$(curl --silent --output /dev/null --write-out '%{http_code}' "$url/" || true)"
+            if [ "$code" = 401 ]; then break; fi
+            sleep 2
+          done
+          test "$code" = 401
+          credential="$(cat /tmp/oaj-preview-auth)"
+          curl --fail --silent --user "$credential" -I "$url/" | grep -qi 'X-Robots-Tag: noindex'
+          curl --fail --silent --user "$credential" "$url/robots.txt" | grep -q 'Disallow: /'
+          curl --fail --silent --user "$credential" "$url/" | cmp - preview-artifact/dist/index.html
+          unset credential
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          printf '%s\n' "$url" > preview-url.txt
+          {
+            echo '## Temporary Astro phone preview'
+            echo
+            echo "**Preview URL:** $url"
+            echo
+            echo 'The preview requires HTTP Basic Auth, expires with this workflow run, sends no analytics and disables tracked affiliate, donation and campaign actions.'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo 'Tunnel verification passed: anonymous 401; authenticated page and noindex policy verified.'
+
+      - name: Publish the non-secret preview address
+        uses: actions/upload-artifact@v4
+        with:
+          name: astro-preview-only-url
+          path: preview-url.txt
+          retention-days: 1
+
+      - name: Publish the encrypted login handoff
+        uses: actions/upload-artifact@v4
+        with:
+          name: astro-preview-only-access-encrypted
+          path: /tmp/preview-access.enc
+          retention-days: 1
+
+      - name: Remove transient credential files
+        if: always()
+        run: rm -f /tmp/oaj-preview-auth /tmp/oaj-preview-access.enc.in /tmp/preview-access.enc
+
+      - name: Keep this preview available for phone review
+        run: sleep 105m
