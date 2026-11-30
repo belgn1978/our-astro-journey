@@ -39,7 +39,8 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
     // Keep legacy absolute same-site redirects inside the isolated local test server.
     await page.route('https://ourastrojourney.co.uk/**', route => {
       const destination = new URL(route.request().url());
-      return route.continue({ url: `${base}${destination.pathname}${destination.search}${destination.hash}` });
+      const localUrl = `${base}${destination.pathname}${destination.search}${destination.hash}`;
+      return route.fulfill({ status: 302, headers: { location: localUrl } });
     });
     const pageErrors = [];
     page.on('pageerror', (error) => pageErrors.push(error.message));
