@@ -29,6 +29,9 @@ for (let sample = 1; sample <= 3; sample++) {
         '--only-categories=performance,accessibility', '--output=json',
         `--output-path=${reportDirectory}/${file}`, `--chrome-path=${chromePath}`,
         '--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage',
+        '--blocked-url-patterns', 'https://www.googletagmanager.com/*',
+        '--blocked-url-patterns', 'https://www.google-analytics.com/*',
+        '--blocked-url-patterns', 'https://analytics.google.com/*',
       ];
       const result = spawnSync('npx', args, { stdio: 'inherit', env: process.env });
       if (result.status !== 0) throw new Error(`Lighthouse failed: ${variant.id} ${page.id} ${page.device} sample ${sample}`);
@@ -45,8 +48,11 @@ for (const page of pages) {
   const results = {};
   for (const variant of variants) {
     const samples = [];
+    const requests = new Map();
+    const signalRows = new Map();
     for (let sample = 1; sample <= 3; sample++) {
-      const json = JSON.parse(await readFile(`${reportDirectory}/${variant.id}-${page.id}-${page.device}-${sample}.json`, 'utf8'));
+      const reportFile = reportDirectory + '/' + variant.id + '-' + page.id + '-' + page.device + '-' + sample + '.json';
+      const json = JSON.parse(await readFile(reportFile, 'utf8'));
       samples.push({
         performance: (json.categories.performance.score ?? 0) * 100,
         accessibility: (json.categories.accessibility.score ?? 0) * 100,
@@ -55,16 +61,52 @@ for (const page of pages) {
         tbt: json.audits['total-blocking-time'].numericValue,
         bytes: json.audits['total-byte-weight'].numericValue,
       });
+      const requestItems = json.audits['network-requests']?.details?.items || [];
+      for (const item of requestItems) {
+        if (!item.url || (item.transferSize ?? 0) < 30000) continue;
+        let label = item.url;
+        try {
+          const parsed = new URL(item.url);
+          label = parsed.host + parsed.pathname;
+        } catch {}
+        const old = requests.get(label) || { sizes: [], type: item.resourceType || 'other', statuses: [] };
+        old.sizes.push(item.transferSize ?? 0);
+        if (item.statusCode) old.statuses.push(item.statusCode);
+        requests.set(label, old);
+      }
+      for (const id of ['uses-optimized-images', 'uses-responsive-images', 'modern-image-formats', 'uses-long-cache-ttl', 'render-blocking-resources']) {
+        const audit = json.audits[id];
+        if (!audit || audit.score === null || audit.score >= 1) continue;
+        const signal = {
+          savings: audit.details?.overallSavingsBytes ?? 0,
+          details: (audit.details?.items || []).slice(0, 5).map(item => {
+            const url = item.url || item.node?.nodeLabel || item.node?.snippet || '';
+            return String(url).slice(0, 220);
+          }),
+        };
+        const existing = signalRows.get(id) || [];
+        existing.push(signal);
+        signalRows.set(id, existing);
+      }
     }
     results[variant.id] = Object.fromEntries(Object.keys(samples[0]).map(key => [key, median(samples.map(sample => sample[key]))]));
+    results[variant.id].largeResources = [...requests.entries()]
+      .map(([url, info]) => ({ url, type: info.type, medianTransferBytes: median(info.sizes), samples: info.sizes.length, statuses: [...new Set(info.statuses)] }))
+      .sort((a, b) => b.medianTransferBytes - a.medianTransferBytes)
+      .slice(0, 5);
+    results[variant.id].auditSignals = [...signalRows.entries()].map(([id, items]) => ({
+      id,
+      medianSavingsBytes: median(items.map(item => item.savings)),
+      affected: [...new Set(items.flatMap(item => item.details))].slice(0, 5),
+    }));
   }
-  rows.push({ page: `${page.id} (${page.device})`, ...results });
+  rows.push({ page: page.id + ' (' + page.device + ')', ...results });
 }
-const fmt = (value, unit = '') => `${Number.isFinite(value) ? (Number.isInteger(value) ? value : value.toFixed(2)) : 'n/a'}${unit}`;
+const fmt = (value, unit = '') => (Number.isFinite(value) ? (Number.isInteger(value) ? value : value.toFixed(2)) : 'n/a') + unit;
 const lines = [
   '# Controlled Lighthouse comparison',
   '',
-  'Each cell is the median of three Lighthouse runs on the same GitHub Actions runner. Production is measured separately from the branch source snapshot and Astro output. Source and Astro use the same local static server with identical no-store headers and no compression; therefore their paired difference isolates the generated HTML/build change far better than a local preview versus GitHub Pages comparison. Production versus either local host also includes GitHub Pages CDN, gzip and cache effects.',
+  'Each cell is the median of three Lighthouse runs on the same GitHub Actions runner. Production is measured separately from the branch source snapshot and Astro output. Source and Astro use the same local static server with identical no-store headers and no compression; therefore their paired difference isolates the generated HTML/build change far better than a local preview versus GitHub Pages comparison. Production versus either local host also includes production hosting and delivery effects. Analytics endpoints are blocked in every run.',
   '',
   '| Page/device | Variant | Performance | Accessibility | LCP | CLS | TBT | Total bytes |',
   '|---|---|---:|---:|---:|---:|---:|---:|',
@@ -72,10 +114,26 @@ const lines = [
 for (const row of rows) {
   for (const id of ['source', 'astro', 'production']) {
     const r = row[id];
-    lines.push(`| ${row.page} | ${id} | ${fmt(r.performance)} | ${fmt(r.accessibility)} | ${fmt(r.lcp, ' s')} | ${fmt(r.cls)} | ${fmt(r.tbt, ' ms')} | ${fmt(r.bytes, ' B')} |`);
+    lines.push('| ' + row.page + ' | ' + id + ' | ' + fmt(r.performance) + ' | ' + fmt(r.accessibility) + ' | ' + fmt(r.lcp, ' s') + ' | ' + fmt(r.cls) + ' | ' + fmt(r.tbt, ' ms') + ' | ' + fmt(r.bytes, ' B') + ' |');
+  }
+}
+lines.push('', '## Largest measured resources', '', 'Each resource row is the median transfer size across its three runs. URLs are reduced to host and path, without query strings.', '');
+for (const row of rows) {
+  for (const id of ['source', 'astro', 'production']) {
+    for (const asset of row[id].largeResources) {
+      lines.push('- ' + row.page + ', ' + id + ': ' + asset.url + ' — ' + fmt(asset.medianTransferBytes, ' B') + ' (' + asset.type + ', ' + asset.samples + '/3 samples' + (asset.statuses.length ? ', HTTP ' + asset.statuses.join('/') : '') + ')');
+    }
+  }
+}
+lines.push('', '## Lighthouse optimization findings', '');
+for (const row of rows) {
+  for (const id of ['source', 'astro', 'production']) {
+    for (const signal of row[id].auditSignals) {
+      lines.push('- ' + row.page + ', ' + id + ', ' + signal.id + ': estimated savings ' + fmt(signal.medianSavingsBytes, ' B') + '; ' + (signal.affected.join('; ') || 'no request-level details'));
+    }
   }
 }
 lines.push('', 'No performance improvement is inferred from a score alone. The paired source/Astro medians are the primary indicator of migration impact; run-to-run noise and page-specific LCP content should be considered before acting on small deltas.');
-await writeFile(`${reportDirectory}/controlled-comparison.md`, `${lines.join('\n')}\n`);
-await writeFile(`${reportDirectory}/controlled-comparison.json`, `${JSON.stringify(rows, null, 2)}\n`);
+await writeFile(reportDirectory + '/controlled-comparison.md', lines.join('\n') + '\n');
+await writeFile(reportDirectory + '/controlled-comparison.json', JSON.stringify(rows, null, 2) + '\n');
 console.log(lines.join('\n'));

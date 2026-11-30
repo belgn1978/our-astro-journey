@@ -84,6 +84,7 @@ jobs:
           OAJ_TEST_BASE=http://127.0.0.1:4174 OAJ_BROWSER_ENGINE=webkit node tests/seo-browser-check.cjs
           OAJ_TEST_BASE=http://127.0.0.1:4174 node tests/astro-functional-tools.cjs
           node tests/hubble-download.test.cjs
+          node tests/astro-component-contract.cjs
           CHROME_BIN="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")" \
             OAJ_SOURCE_BASE=http://127.0.0.1:4173 OAJ_ASTRO_BASE=http://127.0.0.1:4174 node tests/astro-accessibility-check.cjs
       - name: Run repeated controlled Lighthouse comparisons
@@ -94,7 +95,9 @@ jobs:
             echo
             echo '## Production hosting response headers'
             echo '```text'
-            curl --silent --head --compressed https://ourastrojourney.co.uk/ | grep -Ei '^(HTTP/|content-encoding:|cache-control:|age:|x-proxy-cache:|vary:|via:)'
+            headers="$(curl --silent --head --location --compressed https://ourastrojourney.co.uk/ | grep -Ei '^(HTTP/|content-encoding:|cache-control:|age:|x-proxy-cache:|vary:|via:)' || true)"
+            echo "$headers"
+            printf '%s\n' "$headers"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload unmodified production build artifact

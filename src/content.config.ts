@@ -5,6 +5,55 @@ import { join } from 'node:path';
 import { parse as parseYaml } from 'yaml';
 
 const contentDirectory = new URL('./content/pages/', import.meta.url);
+const htmlAttributes = z.record(z.string(), z.union([z.string(), z.boolean()]));
+const linkSchema = z.object({
+  attributes: htmlAttributes,
+  text: z.string(),
+  iconAttributes: htmlAttributes.nullable(),
+});
+const leadingSchema = z.object({
+  notice: z.object({ attributes: htmlAttributes, text: z.string() }).nullable(),
+  spacerAttributes: htmlAttributes.nullable(),
+  skipLink: z.object({ attributes: htmlAttributes, text: z.string() }).nullable(),
+});
+const headerSchema = z.object({
+  attributes: htmlAttributes,
+  logoContainerAttributes: htmlAttributes,
+  logoLinkAttributes: htmlAttributes,
+  logoImageAttributes: htmlAttributes,
+  toggleButtonAttributes: htmlAttributes,
+  toggleIconAttributes: htmlAttributes.nullable(),
+  desktopNavAttributes: htmlAttributes,
+  desktopLinks: z.array(linkSchema),
+  mobileNavAttributes: htmlAttributes,
+  mobileCloseButtonAttributes: htmlAttributes,
+  mobileCloseIconAttributes: htmlAttributes.nullable(),
+  mobileLinks: z.array(linkSchema),
+  backdropAttributes: htmlAttributes.nullable(),
+}).nullable();
+const footerSchema = z.object({
+  type: z.enum(['standard', 'inline']),
+  attributes: htmlAttributes,
+  footerContentAttributes: htmlAttributes.nullable().optional(),
+  socialContainerAttributes: htmlAttributes.nullable().optional(),
+  headingAttributes: htmlAttributes.nullable().optional(),
+  headingText: z.string().optional(),
+  socialLinksContainerAttributes: htmlAttributes.nullable().optional(),
+  socialLinks: z.array(linkSchema).optional(),
+  legalNavAttributes: htmlAttributes.nullable().optional(),
+  legalLinks: z.array(linkSchema).optional(),
+  cookieButtonAttributes: htmlAttributes.nullable().optional(),
+  cookieButtonText: z.string().optional(),
+  copyrightContainerAttributes: htmlAttributes.nullable().optional(),
+  copyrightParagraphAttributes: htmlAttributes.nullable().optional(),
+  copyrightText: z.string().optional(),
+  inlineParts: z.array(z.object({
+    type: z.enum(['text', 'a', 'button', 'span']),
+    attributes: htmlAttributes.optional(),
+    text: z.string(),
+  })),
+}).nullable();
+
 const pageSchema = z.object({
   route: z.string(),
   source: z.string(),
@@ -17,9 +66,9 @@ const pageSchema = z.object({
   bodyAttributes: z.record(z.string(), z.union([z.string(), z.boolean()])),
   headExtrasHtml: z.string(),
   meta: z.array(z.record(z.string(), z.union([z.string(), z.boolean()]))),
-  headerHtml: z.string(),
-  beforeHeaderHtml: z.string(),
-  footerHtml: z.string(),
+  headerData: headerSchema,
+  beforeHeaderData: leadingSchema,
+  footerData: footerSchema,
   bodyEndHtml: z.string(),
 });
 

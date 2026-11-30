@@ -10,9 +10,9 @@ interface Props {
       title: string;
       meta: Record<string, string | boolean>[];
       headExtrasHtml: string;
-      headerHtml: string;
-      beforeHeaderHtml: string;
-      footerHtml: string;
+      headerData: Record<string, unknown> | null;
+      beforeHeaderData: Record<string, unknown>;
+      footerData: Record<string, unknown> | null;
       bodyEndHtml: string;
       bodyAttributes: Record<string, string | boolean>;
     };
@@ -27,10 +27,9 @@ const { page } = Astro.props;
     <Fragment set:html={page.data.headExtrasHtml} />
   </head>
   <body {...page.data.bodyAttributes}>
-    <Fragment set:html={page.data.beforeHeaderHtml} />
-    <SiteHeader html={page.data.headerHtml} />
+    <SiteHeader header={page.data.headerData} leading={page.data.beforeHeaderData} />
     <slot />
-    <SiteFooter html={page.data.footerHtml} />
+    <SiteFooter footer={page.data.footerData} />
     <Fragment set:html={page.data.bodyEndHtml} />
   </body>
 </html>

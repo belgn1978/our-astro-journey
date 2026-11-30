@@ -1,5 +1,68 @@
 ---
-interface Props { html: string }
-const { html } = Astro.props;
+interface LinkItem {
+  attributes: Record<string, string | boolean>;
+  text: string;
+  iconAttributes: Record<string, string | boolean> | null;
+}
+
+interface HeaderModel {
+  attributes: Record<string, string | boolean>;
+  logoContainerAttributes: Record<string, string | boolean>;
+  logoLinkAttributes: Record<string, string | boolean>;
+  logoImageAttributes: Record<string, string | boolean>;
+  toggleButtonAttributes: Record<string, string | boolean>;
+  toggleIconAttributes: Record<string, string | boolean> | null;
+  desktopNavAttributes: Record<string, string | boolean>;
+  desktopLinks: LinkItem[];
+  mobileNavAttributes: Record<string, string | boolean>;
+  mobileCloseButtonAttributes: Record<string, string | boolean>;
+  mobileCloseIconAttributes: Record<string, string | boolean> | null;
+  mobileLinks: LinkItem[];
+  backdropAttributes: Record<string, string | boolean> | null;
+}
+
+interface LeadingModel {
+  notice: { attributes: Record<string, string | boolean>; text: string } | null;
+  spacerAttributes: Record<string, string | boolean> | null;
+  skipLink: { attributes: Record<string, string | boolean>; text: string } | null;
+}
+
+const { header, leading } = Astro.props as { header: HeaderModel | null; leading: LeadingModel };
 ---
-<Fragment set:html={html} />
+{leading?.notice && <div {...leading.notice.attributes}>{leading.notice.text}</div>}
+{leading?.spacerAttributes && <div {...leading.spacerAttributes}></div>}
+{leading?.skipLink && <a {...leading.skipLink.attributes}>{leading.skipLink.text}</a>}
+{header && (
+  <>
+    <header {...header.attributes}>
+      <div {...header.logoContainerAttributes}>
+        <a {...header.logoLinkAttributes}>
+          <img {...header.logoImageAttributes} />
+        </a>
+      </div>
+      <button {...header.toggleButtonAttributes}>
+        {header.toggleIconAttributes && <i {...header.toggleIconAttributes}></i>}
+      </button>
+      <nav {...header.desktopNavAttributes}>
+        {header.desktopLinks.map((link) => (
+          <a {...link.attributes}>
+            {link.iconAttributes && <i {...link.iconAttributes}></i>}
+            {link.text}
+          </a>
+        ))}
+      </nav>
+      <nav {...header.mobileNavAttributes}>
+        <button {...header.mobileCloseButtonAttributes}>
+          {header.mobileCloseIconAttributes && <i {...header.mobileCloseIconAttributes}></i>}
+        </button>
+        {header.mobileLinks.map((link) => (
+          <a {...link.attributes}>
+            {link.iconAttributes && <i {...link.iconAttributes}></i>}
+            {link.text}
+          </a>
+        ))}
+      </nav>
+    </header>
+    {header.backdropAttributes && <div {...header.backdropAttributes}></div>}
+  </>
+)}

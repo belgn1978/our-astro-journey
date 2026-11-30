@@ -1,5 +1,81 @@
 ---
-interface Props { html: string }
-const { html } = Astro.props;
+interface LinkItem {
+  attributes: Record<string, string | boolean>;
+  text: string;
+  iconAttributes: Record<string, string | boolean> | null;
+}
+
+interface FooterPart {
+  type: 'text' | 'a' | 'button' | 'span';
+  attributes?: Record<string, string | boolean>;
+  text: string;
+}
+
+interface FooterModel {
+  type: 'standard' | 'inline';
+  attributes: Record<string, string | boolean>;
+  footerContentAttributes?: Record<string, string | boolean> | null;
+  socialContainerAttributes?: Record<string, string | boolean> | null;
+  headingAttributes?: Record<string, string | boolean> | null;
+  headingText?: string;
+  socialLinksContainerAttributes?: Record<string, string | boolean> | null;
+  socialLinks?: LinkItem[];
+  legalNavAttributes?: Record<string, string | boolean> | null;
+  legalLinks?: LinkItem[];
+  cookieButtonAttributes?: Record<string, string | boolean> | null;
+  cookieButtonText?: string;
+  copyrightContainerAttributes?: Record<string, string | boolean> | null;
+  copyrightParagraphAttributes?: Record<string, string | boolean> | null;
+  copyrightText?: string;
+  inlineParts?: FooterPart[];
+}
+
+const { footer } = Astro.props as { footer: FooterModel | null };
 ---
-<Fragment set:html={html} />
+{footer?.type === 'inline' ? (
+  <footer {...footer.attributes}>
+    {footer.inlineParts?.map((part) => part.type === 'text'
+      ? part.text
+      : part.type === 'a'
+        ? <a {...part.attributes}>{part.text}</a>
+        : part.type === 'button'
+          ? <button {...part.attributes}>{part.text}</button>
+          : <span {...part.attributes}>{part.text}</span>)}
+  </footer>
+) : footer?.type === 'standard' ? (
+  <footer {...footer.attributes}>
+    <div {...footer.footerContentAttributes}>
+      {footer.socialContainerAttributes && (
+        <div {...footer.socialContainerAttributes}>
+          {footer.headingAttributes && <p {...footer.headingAttributes}>{footer.headingText}</p>}
+          {footer.socialLinksContainerAttributes && (
+            <div {...footer.socialLinksContainerAttributes}>
+              {footer.socialLinks?.map((link) => (
+                <a {...link.attributes}>
+                  {link.iconAttributes && <i {...link.iconAttributes}></i>}
+                  {link.text}
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+      {footer.legalNavAttributes && (
+        <nav {...footer.legalNavAttributes}>
+          {footer.legalLinks?.map((link) => (
+            <a {...link.attributes}>
+              {link.iconAttributes && <i {...link.iconAttributes}></i>}
+              {link.text}
+            </a>
+          ))}
+          {footer.cookieButtonAttributes && <button {...footer.cookieButtonAttributes}>{footer.cookieButtonText}</button>}
+        </nav>
+      )}
+      {footer.copyrightContainerAttributes && (
+        <div {...footer.copyrightContainerAttributes}>
+          <p {...footer.copyrightParagraphAttributes}>{footer.copyrightText}</p>
+        </div>
+      )}
+    </div>
+  </footer>
+) : null}
