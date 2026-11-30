@@ -19,12 +19,8 @@ for (const directory of staticDirectories) {
 }
 
 for (const file of ['reviews/index.html', 'reviews/entries/index.html']) {
-  const source = join(root, file);
   try {
-    await stat(source);
-    const destination = join(output, file);
-    await mkdir(join(destination, '..'), { recursive: true });
-    await cp(source, destination, { force: true });
+    await cp(join(root, file), join(output, file), { force: true });
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
   }

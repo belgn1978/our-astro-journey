@@ -1,72 +1,54 @@
 # Astro migration progress
 
-Updated: 30 November 2026 (after Actions run 46420585482)
+Updated: 30 November 2026 — `astro-final-phase` continuation
 
-## Safety boundary
+## Current safety boundary
 
-- All work remains on `astro-migration`. Production `main`, the GitHub Pages production deployment, DNS, IONOS and live Content Control have not been changed.
-- The migration branch is required by CI to contain the current `main` commit. The last verified source comparison matched all 36 current public HTML pages.
-- No production deployment is authorized. The production build artifact is stored separately from the sanitized staging artifact.
+- Work is isolated on `astro-final-phase`; the live site, `main`, production Pages deployment, custom-domain setting, DNS, IONOS and Content Control have not been changed.
+- Production remains the existing site at `https://ourastrojourney.co.uk/`. No production deployment is authorized.
+- Content Control is campaign tracking only. Content publishing compatibility is not part of the acceptance criteria.
 
-## Inventory and current site model
+## Architecture work completed in this continuation
 
-- The original 38 `.html` files reconcile to 36 public routes plus two prototype fragments (`home-rest.html` and `dvo-main.html`). All 36 public routes are generated at their existing URLs, including `.html` paths and both review index paths. The 189 sitemap URLs, media, downloadable files, `robots.txt` and `CNAME` are copied into the build.
-- The collections cover pages, articles, review listings, tools, guides, galleries and legal pages. Source HTML is still the publishing input so the existing Content Control style publisher can update content without changing its workflow.
-- The migration now converts page content to Astro's `render(entry)` / `<Content />` path. Navigation, mobile menu, skip link/banner, footer and metadata are represented as typed collection data and rendered by Astro components. The extractor no longer stores the shared header/footer as raw HTML fragments. Page-specific source content, scripts and head extras are retained.
-- The latest CI parity check passed after component conversion: titles, meta attributes, headings, links, images/alt text, scripts, JSON-LD and body attributes match for all 36 source pages. Live production/source parity also passed for the same 36 routes.
+- Replaced the source-HTML extraction script with Astro's native Markdown glob content loader.
+- Removed the catch-all `[...slug].astro` route. The build generates 34 explicit Astro route components from validated collection entries; the two review-directory `index.html` compatibility aliases are copied as static files because Astro normalizes those route names.
+- Added typed editorial fields and a reusable editorial layout for articles, reviews and observatory interviews. The DRACO and Seestar S30 Plus review headline and standfirst now live in frontmatter and render through the reusable review template. A section-page template supports native Astro page headings for tools, guides, galleries and information pages.
+- Kept the existing typed navigation, footer, metadata and base layout components. New collection entries can omit legacy header/footer fragments and use the common Astro shell.
+- Added [ASTRO_CONTENT_AUTHORING.md](ASTRO_CONTENT_AUTHORING.md) with a concise template for future articles, reviews and interviews.
+- Removed the isolated Content Control HTML-sync test from the workflow and repository. The campaign tracking service itself remains untouched.
 
-## Latest completed GitHub Actions verification
+## Local verification for this continuation
 
-Run 46413145025, commit `4f331b6badc87ecb3141d65527c41750e8a39b9a`:
-https://github.com/belgn1978/our-astro-journey/actions/runs/46413145025
+Passed after native collection and route changes:
 
-The verification job passed, including the genuine Astro content renderer/components, 36-page production comparison, test publishing fixture, Chromium/WebKit checks, interactive tools, consent/tracking, axe comparison, controlled Lighthouse runs and generation of separate production and sanitized preview artifacts.
+- `npm run build`: 34 Astro routes built, plus the two static review-index aliases, yielding all 36 public HTML documents.
+- `npm run content:check`: 34 explicit routes verified against the collection.
+- `python3 tests/astro-content-parity.py dist`: all 36 pages match source for titles, metadata, headings, links, images/alt text, scripts, JSON-LD and body attributes.
+- `python3 tests/seo-validation.py dist`: 36 HTML pages, 189 sitemap URLs and 27 JSON-LD blocks; zero errors and warnings.
+- Astro component contract, Hubble regression and protected-server byte-range tests passed.
+- Optimized-image comparisons against the pre-optimization commit passed quality thresholds. Logo: 43.65 dB PSNR / 0.9992 SSIM. Homepage AVIF: 38.40–38.85 dB / 0.9606–0.9733 SSIM. DWARF Mini derivatives: 42.78–43.28 dB / 0.9994–0.9995 SSIM. Seestar S30 Plus derivatives: 37.50–40.36 dB / 0.9964–0.9982 SSIM. Photo thresholds are 35 dB and 0.95 SSIM.
 
-Verified successfully:
+These are targeted local checks, not the final release verification. Local Chromium/Playwright remains unavailable in this workspace; the final browser suite must run in GitHub Actions.
 
-- Astro static build, the 36-page inventory, content-sync fixture, collection freshness check, source/Astro parity and current-live/source parity.
-- SEO checks on source and build: 36 HTML pages, 189 sitemap URLs, 27 JSON-LD blocks, 91 image-alt checks, no validation errors or warnings.
-- Chromium and WebKit sweeps across 39 URL variants at mobile, tablet and desktop sizes.
-- Functional checks for ISS lookup/live-position, weather, Dark Skies filtering/map, target search/details/FOV and calendar navigation, using deterministic API fixtures.
-- Cookie consent, analytics single-loader/event checks, affiliate tracking and QR event checks in the isolated test site.
-- Hubble/FITS regression check.
-- Axe comparison over 39 route variants at mobile and desktop: source and Astro each had 3 mobile and 2 desktop findings; no new Astro-only findings.
-- Three-run Lighthouse medians: source/Astro mobile scores were home 69/68 (LCP 10.36/10.36 s), DVO 71/71 (7.65/7.65 s), ISS 90/90 (2.88/2.88 s), affiliate 90/90 (2.88/2.88 s), and DWARF Mini review 85/83 (3.33/3.48 s); desktop home 92/93 (1.73/1.69 s). Accessibility scored 100 in each measured case. Paired transfer sizes were essentially identical except the review page where Astro was about 19 KB higher. These results do not demonstrate a broad migration speed improvement.
-- Protected preview preparation for 36 pages: noindex/noarchive directives, disallow-all robots policy, no Analytics loader and no tracked outbound actions. The preview server verified unauthenticated 401, authenticated 200 and noindex/no-store headers.
+## Final verification still required
 
-The paired source/Astro runs used identical local responses with no compression or caching. Production scores were higher (75 home, 78 DVO, 99 ISS, 99 affiliate, 99 review, 97 desktop home), with lower measured LCP and bytes. That comparison also includes GitHub Pages delivery and CDN differences and is not an Astro gain. Request-level diagnostics identified the local DWARF Mini review video as a 14.1 MB transfer on both local hosts, while the production Lighthouse run transferred only about 1.38 MB total. The source HTML uses `preload="metadata"`; the Python static test/preview server did not honor byte-range requests, so a metadata read downloaded the full video. This is a test-server fidelity issue rather than a demonstrated Astro regression. A follow-up change adds protected-server Range support, an isolated test for 206/416 behavior, and a read-only production Range probe before the next comparison. Analytics endpoints were blocked in every Lighthouse run. Large shared assets include the 585 KB homepage hero, 304 KB logo and 107 KB stylesheet. Lighthouse did not produce optimization audit findings for the selected image, cache, responsive-image or render-blocking checks. No Astro speed gain or image-quality tradeoff is claimed.
+A single full Actions run on the completed candidate is configured to perform:
 
-## Content Control and protected preview
+- Chromium and WebKit route/layout checks, tool interaction fixtures, Hubble regression, analytics/cookie/affiliate tests, and explicit assertions that no analytics request or GA configuration occurs before consent.
+- Accessibility comparison, representative mobile/desktop screenshot regression, image-quality checks and three-run Lighthouse comparisons.
+- Controlled Lighthouse comparisons across the pre-image-optimization snapshot, current source HTML, Astro build and live production. The same local static server is used for the first three variants. The report records transfer sizes, the LCP element and Lighthouse breakdown details to identify the homepage bottleneck.
+- Protected preview preparation and tunnel checks, including unauthenticated 401, authenticated content, noindex/no-store headers, and analytics/tracked-outbound-action removal.
 
-- The isolated content-sync fixture edits a temporary HTML source, builds it through the extractor and confirms the change appears in generated output, then restores the source. It passed in the latest run.
-- No dashboard code, login/session correction, campaigns, MariaDB, PHP endpoint, server, secret or deployment workflow was changed. This verifies the website publishing input contract, not an end-to-end authenticated Content Control session.
-- Run 46413145025 produced a new protected phone-preview tunnel and an encrypted credential artifact using the current public key. GitHub Actions' local tunnel check passed before publishing. The preview artifact is noindex, analytics-free, and removes tracked outbound actions.
-- The external cloud-browser request to the former tunnel was blocked, so it could not be used to verify the content. The range test exposed the more important issue: `NoIndexHandler` subclassed `SimpleHTTPRequestHandler` without forwarding the configured directory, so the tunnel served the Actions working directory rather than `preview-artifact/dist`. That preview was not fit for user review. The handler now explicitly binds to the requested directory; the isolated test verifies that the page returned at `/` is from the configured preview folder, and CI also compares the tunneled root response byte-for-byte to the sanitized build's `index.html`.
-- The fixture verifies source-HTML synchronization but not an authenticated end-to-end Content Control session. The live Content Control dashboard and its infrastructure remain unchanged.
+The previous verification already covered all 36 public pages, 39 URL variants, Chromium/WebKit, the astronomy tool smoke checks, accessibility parity and representative visual comparisons. Those results remain useful history, but this continuation changes route and editorial rendering, so the final candidate must receive a fresh comprehensive run.
 
-## Open verification gates
+## Deployment and rollback readiness
 
-- Add a rendered screenshot comparison between repository source, Astro output and current production on representative routes and mobile/desktop sizes; inspect flagged captures before interpreting visual changes.
-- Obtain the current GitHub Pages configuration through a read-only workflow token query. No Pages settings or production workflow will be changed.
-- Android access to the protected Cloudflare preview has not been independently confirmed here: the Actions tunnel passed authenticated/noindex checks, while this environment's outbound request to Cloudflare returns HTTP 403. Confirm the preview endpoint externally before presenting it for review; if phone access fails, use another protected staging channel.
-- Content Control compatibility is verified with an isolated temporary HTML edit/build fixture. Authenticated dashboard-to-publish end-to-end testing is not available without accessing the live dashboard, which remains untouched.
-- Deployment rollback is documented but untested. The exact deployed Pages artifact/configuration is not yet captured; current production main at `1adff0e233cde9a27018bd8a84d9f959af378539` is a recoverable source snapshot, not proof of the deployed artifact.
-- Do not request production approval until these checks, full deployment readiness documentation and a reachable protected staging preview are complete.
+- The manual GitHub Pages deployment workflow is guarded by an explicit boolean confirmation that defaults to false and checks a release commit SHA. It preserves `CNAME`, robots policy and analytics for a production build. It has not been run.
+- The rollback helper restores the tracked production snapshot at `1adff0e233cde9a27018bd8a84d9f959af378539` into an isolated Pages tree. The earlier isolated restore check passed SEO validation and HTTP checks for the homepage, review routes, CSS and CNAME.
+- The deployment workflow must not be run until Matt explicitly approves the exact release candidate. DNS, IONOS and production Pages settings remain untouched.
 
-## SEO baselines and deployment boundary
+## Protected preview access
 
-- Keep `docs/seo-improvement-baseline-2026-11-29.md`, `docs/affiliate-seo-baseline-2026-11-29.md` and their scheduled 14/28-day comparison work unchanged. Migration checks should be evaluated separately from those post-publication baselines.
-- The unmodified production build is uploaded as `astro-production-build`; the temporary preview is built from a separate sanitized copy. No DNS, Pages setting, production workflow, branch, IONOS file, database or Content Control system is altered.
-- The current tunnel expires when its Actions job ends. A production snapshot, tested deployment procedure and rollback procedure must be documented and verified before production approval is requested.
+The prior preview's encrypted credential could not be decrypted with workspace credentials. This continuation replaces only the preview encryption public key on the migration branch; its private half is retained outside the repository and is not written to artifacts or workflow logs. The fresh Actions run is configured to publish only the encrypted credential artifact and a separate preview URL artifact. The decrypted temporary password can then be shared privately with Matt; no plaintext credential is required in a repository file, artifact, workflow log or Actions summary.
 
-
-## Run 46420585482 follow-up (30 November 2026)
-
-The verification job completed successfully on commit `bfe519261736a66ad51d32a286d294dab6f5114e`: https://github.com/belgn1978/our-astro-journey/actions/runs/46420585482
-
-- The prior run's staging server directory bug is fixed. The phone-preview job compared the authenticated tunnel root response byte-for-byte with the sanitized `index.html`; authentication, noindex and byte-range tests passed.
-- The current Lighthouse run used three repeated samples per page/device and a range-aware static server. Local source and Astro had near-identical transfer sizes, confirming the framework conversion does not introduce a meaningful payload increase. The measured mobile scores were home 68/69, DVO 72/71, ISS 90/90, affiliates 90/90 and review 87/89 (source/Astro); paired local LCP values were 9.91/9.91 s, 6.83/7.65 s, 2.88/2.88 s, 2.88/2.88 s and 3.16/3.01 s. All measured accessibility scores were 100. Production mobile scores were higher, but local server/CDN/protocol differences make that an invalid attribution to Astro. No broad performance gain is claimed.
-- Both source and Astro still share a 585 KB home hero, 304 KB logo, 108 KB stylesheet and external icon fonts. Lighthouse produced no image-format, responsive-image, caching or render-blocking recommendation for the selected pages. No astrophotography image was degraded for a score.
-- The production MP4 correctly returns HTTP 206 for a 1 KB range request; source, Astro and production passed this check. The prior local 14 MB over-read was a test-server issue and is closed.
-- The authenticated tunnel passed the Actions-side check but the review environment's request to its Cloudflare host returns HTTP 403. Preview availability from the user's Android network is not yet confirmed, so it remains an approval gate.
-- The Content Control compatibility check is an isolated fixture that exercises the existing HTML-to-collection extraction and build. It does not log into the live dashboard or write to production systems.
+The previous HTTP 403 came from this review environment's request to the Cloudflare tunnel. Actions-side checks had reached the protected server and observed 401 without authentication and 200 with authentication. That evidence points to an egress/browser restriction affecting this workspace, not an open-access or access-denial policy for normal visitors. The new run will repeat standard unauthenticated/authenticated checks from the tunnel runner; Android access remains to be confirmed by the user after the fresh URL is issued.

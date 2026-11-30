@@ -1,10 +1,37 @@
 ---
 interface Props {
   title: string;
-  meta: Record<string, string | boolean>[];
+  meta?: Record<string, unknown>[];
+  canonical?: string;
+  description?: string;
+  kind?: string;
+  image?: string;
+  imageAlt?: string;
+  native?: boolean;
 }
 
-const { title, meta } = Astro.props;
+const { title, meta = [], canonical, description = '', kind = 'page', image, imageAlt, native = false } = Astro.props;
+const normalizedMeta = meta.map((item) => Object.fromEntries(Object.entries(item).map(([key, value]) => [key, value instanceof Date ? value.toISOString().replace('.000Z', '+00:00') : value])));
+const hasCanonical = normalizedMeta.some((item) => 'rel' in item && item.rel === 'canonical');
+const hasDescription = normalizedMeta.some((item) => 'name' in item && item.name === 'description');
+const hasMeta = (key: string, value: string) => normalizedMeta.some((item) => item[key] === value);
+const defaults = [
+  native && !hasMeta('name', 'robots') && { name: 'robots', content: 'index, follow, max-image-preview:large' },
+  native && !hasMeta('property', 'og:type') && { property: 'og:type', content: kind === 'article' ? 'article' : 'website' },
+  native && !hasMeta('property', 'og:site_name') && { property: 'og:site_name', content: 'Our Astro Journey' },
+  native && !hasMeta('property', 'og:title') && { property: 'og:title', content: title },
+  native && !hasMeta('property', 'og:description') && description && { property: 'og:description', content: description },
+  native && !hasMeta('property', 'og:url') && canonical && { property: 'og:url', content: canonical },
+  native && !hasMeta('property', 'og:image') && image && { property: 'og:image', content: new URL(image, Astro.site).href },
+  native && !hasMeta('property', 'og:image:alt') && imageAlt && { property: 'og:image:alt', content: imageAlt },
+  native && !hasMeta('name', 'twitter:card') && { name: 'twitter:card', content: 'summary_large_image' },
+  native && !hasMeta('name', 'twitter:title') && { name: 'twitter:title', content: title },
+  native && !hasMeta('name', 'twitter:description') && description && { name: 'twitter:description', content: description },
+  native && !hasMeta('name', 'twitter:image') && image && { name: 'twitter:image', content: new URL(image, Astro.site).href },
+].filter(Boolean);
 ---
 <title>{title}</title>
-{meta.map((attributes) => <meta {...attributes} />)}
+{normalizedMeta.map((attributes) => <meta {...attributes as any} />)}
+{defaults.map((attributes) => <meta {...attributes as any} />)}
+{canonical && !hasCanonical && <link rel="canonical" href={canonical} />}
+{description && !hasDescription && <meta name="description" content={description} />}

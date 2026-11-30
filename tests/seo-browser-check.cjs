@@ -112,6 +112,10 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
       await page.goto(`${base}/dark-skies.html`, { waitUntil: 'domcontentloaded' });
       if (!(await page.locator('#darksky-location-input').count()) || !(await page.locator('#darksky-search-btn').count())) failures.push('Dark Skies Finder location controls missing');
       const consent = await context.newPage();
+      const rejectedAnalyticsRequests = [];
+      consent.on('request', request => {
+        if (/googletagmanager\.com|google-analytics\.com/.test(request.url())) rejectedAnalyticsRequests.push(request.url());
+      });
       await consent.addInitScript(() => {
         Object.defineProperty(navigator, 'webdriver', { get: () => false });
         localStorage.removeItem('oaj_analytics_owner');
@@ -122,9 +126,16 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
       await consent.locator('#oaj-cookie-banner').waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
       if (!(await consent.locator('#oaj-cookie-banner').isVisible().catch(() => false))) failures.push('cookie consent banner did not appear for a new visitor');
       else {
+        const beforeChoice = await consent.evaluate(() => ({
+          disabled: window.__OAJ_ANALYTICS_DISABLED__,
+          configureCalls: Array.from(window.dataLayer || []).filter(call => call[0] === 'config').length,
+          analyticsScripts: Array.from(document.scripts).filter(script => /googletagmanager\.com/.test(script.src)).length,
+        }));
+        if (beforeChoice.disabled !== true || beforeChoice.configureCalls !== 0 || beforeChoice.analyticsScripts !== 0) failures.push('analytics initialized before the visitor made a consent choice');
         await consent.locator('.cookie-reject').click();
         if (await consent.locator('#oaj-cookie-banner').count()) failures.push('cookie consent banner did not close after rejecting analytics');
         if (await consent.evaluate(() => localStorage.getItem('oaj_cookie_consent_v1')) !== 'denied') failures.push('cookie rejection was not saved');
+        if (rejectedAnalyticsRequests.length) failures.push(`analytics network requests ran without consent: ${rejectedAnalyticsRequests.join(', ')}`);
       }
       await consent.close();
 
@@ -132,6 +143,10 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
       // GA configuration and one affiliate click are recorded exactly once.
       const acceptedContext = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
       const accepted = await acceptedContext.newPage();
+      const acceptedAnalyticsRequests = [];
+      accepted.on('request', request => {
+        if (/googletagmanager\.com|google-analytics\.com/.test(request.url())) acceptedAnalyticsRequests.push(request.url());
+      });
       await accepted.addInitScript(() => {
         Object.defineProperty(navigator, 'webdriver', { get: () => false });
         document.addEventListener('click', event => {
@@ -144,10 +159,13 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
       await accepted.route('https://www.googletagmanager.com/gtag/js**', route =>
         route.fulfill({ status: 200, contentType: 'application/javascript', body: '' }));
       await accepted.goto(`${base}/reviews/entries/`, { waitUntil: 'domcontentloaded' });
+      const acceptedBeforeChoice = await accepted.evaluate(() => ({ disabled: window.__OAJ_ANALYTICS_DISABLED__, configureCalls: Array.from(window.dataLayer || []).filter(call => call[0] === 'config').length }));
+      if (acceptedBeforeChoice.disabled !== true || acceptedBeforeChoice.configureCalls !== 0 || acceptedAnalyticsRequests.length) failures.push('analytics ran before acceptance on the consented test page');
       await accepted.locator('.cookie-accept').click();
       const configureCount = await accepted.evaluate(() => Array.from(window.dataLayer || [])
         .filter(call => call[0] === 'config' && call[1] === 'G-J4NC85BT9H').length);
       if (configureCount !== 1) failures.push(`GA4 configuration ran ${configureCount} times after consent; expected once`);
+      if (acceptedAnalyticsRequests.length !== 1) failures.push(`expected one GA tag request after acceptance, received ${acceptedAnalyticsRequests.length}`);
       await accepted.locator('a[data-affiliate="dwarflab"]').first().click();
       const affiliateEventCount = await accepted.evaluate(() => Array.from(window.dataLayer || [])
         .filter(call => call[0] === 'event' && call[1] === 'affiliate_click').length);

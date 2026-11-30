@@ -1,0 +1,10 @@
+---
+import { getEntry, render } from 'astro:content';
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import SectionPageLayout from '../layouts/SectionPageLayout.astro';
+const page = await getEntry('pages', "hubble-jwst-data-finder");
+if (!page) throw new Error('Missing content entry: hubble-jwst-data-finder');
+const { Content } = await render(page);
+const Layout = page.data.kind === 'article' ? EditorialLayout : SectionPageLayout;
+---
+<Layout page={page} Content={Content} />

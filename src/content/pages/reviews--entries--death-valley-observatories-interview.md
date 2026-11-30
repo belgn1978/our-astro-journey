@@ -5,6 +5,7 @@ title: Inside Death Valley Observatories | Remote Astronomy in Nevada
 description: "Inside Death Valley Observatories in Nevada: how remote telescope hosting and rentals work, its dark skies, equipment, team and scientific observing projects."
 canonical: https://ourastrojourney.co.uk/reviews/entries/death-valley-observatories-interview.html
 kind: article
+editorialType: interview
 lang: en-GB
 bodyClass: ""
 bodyAttributes: {}

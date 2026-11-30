@@ -2,7 +2,7 @@ name: Astro migration build and preview
 
 on:
   push:
-    branches: [astro-migration]
+    branches: [astro-migration, astro-final-phase]
   pull_request:
     branches: [main]
 
@@ -67,12 +67,32 @@ jobs:
         run: npm ci
       - name: Build the complete Astro site
         run: npm run build
-      - name: Exercise isolated Content Control style HTML publishing sync
-        run: bash tests/content-control-sync-fixture.sh
       - name: Verify content collection entries are current
         run: npm run content:check
       - name: Verify source and Astro content collection parity
         run: python3 tests/astro-content-parity.py dist
+      - name: Prepare and validate an isolated production recovery snapshot
+        run: |
+          mkdir -p /tmp/oaj-production-source
+          git archive 1adff0e233cde9a27018bd8a84d9f959af378539 | tar -x -C /tmp/oaj-production-source
+          node scripts/prepare-pages-site.mjs /tmp/oaj-production-source production-snapshot
+          python3 tests/seo-validation.py production-snapshot
+          python3 scripts/staging-server.py --directory production-snapshot --host 127.0.0.1 --port 4176 > /tmp/oaj-production-snapshot.log 2>&1 &
+          echo $! > /tmp/oaj-production-snapshot.pid
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4176/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:4176/)" = 200
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:4176/reviews/entries/)" = 200
+          test "$(cat production-snapshot/CNAME)" = 'ourastrojourney.co.uk'
+      - name: Store the recoverable current-production source snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: astro-production-source-snapshot
+          path: production-snapshot/
+          if-no-files-found: error
+          retention-days: 90
       - name: Validate source and built site SEO, routes and local links
         run: |
           python3 -m pip install Pillow
@@ -83,6 +103,8 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright@1.65.1 lighthouse@13.6.0 @axe-core/playwright@4.10.2
           npx playwright install --with-deps chromium webkit
+      - name: Compare optimized image quality with the pre-optimization source
+        run: npm run images:quality
       - name: Verify protected staging media byte ranges
         run: python3 tests/staging-server-range.py
       - name: Run page, mobile, accessibility and tool smoke checks
@@ -91,8 +113,12 @@ jobs:
           echo $! > /tmp/oaj-source.pid
           python3 scripts/staging-server.py --directory dist --host 127.0.0.1 --port 4174 > /tmp/oaj-astro.log 2>&1 &
           echo $! > /tmp/oaj-astro.pid
+          mkdir -p /tmp/oaj-pre-optimization
+          git archive d9e59b3b1a2df2a350dec8d00ecdd452d78a3924 | tar -x -C /tmp/oaj-pre-optimization
+          python3 scripts/staging-server.py --directory /tmp/oaj-pre-optimization --host 127.0.0.1 --port 4175 > /tmp/oaj-baseline.log 2>&1 &
+          echo $! > /tmp/oaj-baseline.pid
           for attempt in $(seq 1 30); do
-            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null && curl --fail --silent http://127.0.0.1:4174/ > /dev/null; then break; fi
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null && curl --fail --silent http://127.0.0.1:4174/ > /dev/null && curl --fail --silent http://127.0.0.1:4175/ > /dev/null; then break; fi
             sleep 1
           done
           OAJ_TEST_BASE=http://127.0.0.1:4174 node tests/seo-browser-check.cjs
@@ -150,6 +176,7 @@ jobs:
             dist/
             reports/lighthouse/
             reports/visual-comparison/
+            reports/image-quality/
           if-no-files-found: error
           retention-days: 14
 

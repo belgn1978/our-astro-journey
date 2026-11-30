@@ -14,6 +14,7 @@ const pages = [
   { id: 'home', path: 'index.html', device: 'desktop' },
 ];
 const variants = [
+  { id: 'baseline', base: 'http://127.0.0.1:4175' },
   { id: 'source', base: 'http://127.0.0.1:4173' },
   { id: 'astro', base: 'http://127.0.0.1:4174' },
   { id: 'production', base: 'https://ourastrojourney.co.uk' },
@@ -39,6 +40,7 @@ async function probeVideoRange(base, required) {
   }
 }
 const mediaRangeChecks = {
+  baseline: await probeVideoRange('http://127.0.0.1:4175', true),
   source: await probeVideoRange('http://127.0.0.1:4173', true),
   astro: await probeVideoRange('http://127.0.0.1:4174', true),
   production: await probeVideoRange('https://ourastrojourney.co.uk', false),
@@ -75,9 +77,27 @@ for (const page of pages) {
     const samples = [];
     const requests = new Map();
     const signalRows = new Map();
+    const lcpElements = [];
+    const lcpPhaseRows = new Map();
+    const lcpBreakdowns = [];
     for (let sample = 1; sample <= 3; sample++) {
       const reportFile = reportDirectory + '/' + variant.id + '-' + page.id + '-' + page.device + '-' + sample + '.json';
       const json = JSON.parse(await readFile(reportFile, 'utf8'));
+      const lcpAudit = json.audits['largest-contentful-paint-element'];
+      const lcpNode = lcpAudit?.details?.items?.[0]?.node;
+      lcpElements.push(lcpNode?.snippet || lcpNode?.nodeLabel || 'not reported');
+      const lcpBreakdown = json.audits['lcp-breakdown-insight']?.details?.items?.[0];
+      lcpBreakdowns.push({ nodeLabel: lcpNode?.nodeLabel, selector: lcpNode?.selector, path: lcpNode?.path, breakdown: lcpBreakdown });
+      const phaseItems = json.audits['lcp-breakdown-insight']?.details?.items || [];
+      for (const item of phaseItems) {
+        const phase = item.phase || item.subitem || item.name || item.statistic;
+        const duration = item.duration ?? item.numericValue ?? item.value;
+        if (phase && Number.isFinite(Number(duration))) {
+          const prior = lcpPhaseRows.get(phase) || [];
+          prior.push(Number(duration));
+          lcpPhaseRows.set(phase, prior);
+        }
+      }
       samples.push({
         performance: (json.categories.performance.score ?? 0) * 100,
         accessibility: (json.categories.accessibility.score ?? 0) * 100,
@@ -115,6 +135,11 @@ for (const page of pages) {
       }
     }
     results[variant.id] = Object.fromEntries(Object.keys(samples[0]).map(key => [key, median(samples.map(sample => sample[key]))]));
+    delete results[variant.id].lcpElement;
+    delete results[variant.id].lcpPhases;
+    results[variant.id].lcpElement = lcpElements.sort((a, b) => lcpElements.filter(x => x === a).length - lcpElements.filter(x => x === b).length).at(-1);
+    results[variant.id].lcpPhases = Object.fromEntries([...lcpPhaseRows].map(([phase, values]) => [phase, median(values)]));
+    results[variant.id].lcpDetail = lcpBreakdowns.sort((a, b) => lcpBreakdowns.filter(x => JSON.stringify(x) === JSON.stringify(a)).length - lcpBreakdowns.filter(x => JSON.stringify(x) === JSON.stringify(b)).length).at(-1);
     results[variant.id].largeResources = [...requests.entries()]
       .map(([url, info]) => ({ url, type: info.type, medianTransferBytes: median(info.sizes), samples: info.sizes.length, statuses: [...new Set(info.statuses)] }))
       .sort((a, b) => b.medianTransferBytes - a.medianTransferBytes)
@@ -137,33 +162,40 @@ const lines = [
   '|---|---|---:|---:|---:|---:|---:|---:|',
 ];
 for (const row of rows) {
-  for (const id of ['source', 'astro', 'production']) {
+  for (const id of ['baseline', 'source', 'astro', 'production']) {
     const r = row[id];
     lines.push('| ' + row.page + ' | ' + id + ' | ' + fmt(r.performance) + ' | ' + fmt(r.accessibility) + ' | ' + fmt(r.lcp, ' s') + ' | ' + fmt(r.cls) + ' | ' + fmt(r.tbt, ' ms') + ' | ' + fmt(r.bytes, ' B') + ' |');
   }
 }
 lines.push('', '## Largest measured resources', '', 'Each resource row is the median transfer size across its three runs. URLs are reduced to host and path, without query strings.', '');
 for (const row of rows) {
-  for (const id of ['source', 'astro', 'production']) {
+  for (const id of ['baseline', 'source', 'astro', 'production']) {
     for (const asset of row[id].largeResources) {
       lines.push('- ' + row.page + ', ' + id + ': ' + asset.url + ' — ' + fmt(asset.medianTransferBytes, ' B') + ' (' + asset.type + ', ' + asset.samples + '/3 samples' + (asset.statuses.length ? ', HTTP ' + asset.statuses.join('/') : '') + ')');
     }
   }
 }
+lines.push('', '## Largest Contentful Paint diagnostics', '', 'The element label is the most frequently reported LCP candidate across three runs. Phase values are medians when Lighthouse reports the LCP breakdown insight; Lighthouse versions may omit that optional insight.', '');
+for (const row of rows) {
+  for (const id of ['baseline', 'source', 'astro', 'production']) {
+    const result = row[id];
+    lines.push('- ' + row.page + ', ' + id + ': candidate `' + String(result.lcpElement).replace(/`/g, "'") + '`; breakdown detail `' + JSON.stringify(result.lcpDetail).replace(/`/g, "'").slice(0, 600) + '`; phases ' + (Object.keys(result.lcpPhases).length ? Object.entries(result.lcpPhases).map(([phase, value]) => phase + '=' + fmt(value, ' ms')).join(', ') : 'details are recorded in the Lighthouse JSON'));
+  }
+}
 lines.push('', '## Video byte-range probe', '', 'The staging test server and the live site are asked for only the first 1 KiB of the review video. A 206 response confirms that this audit does not need to transfer the full video to read its metadata.', '');
-for (const id of ['source', 'astro', 'production']) {
+for (const id of ['baseline', 'source', 'astro', 'production']) {
   const check = mediaRangeChecks[id];
   lines.push('- ' + id + ': ' + (check.error || ('HTTP ' + check.status + (check.contentRange ? ', ' + check.contentRange : '') + (check.contentLength ? ', Content-Length ' + check.contentLength : '') + (check.receivedBytes !== undefined ? ', read ' + check.receivedBytes + ' bytes' : ''))));
 }
 lines.push('', '## Lighthouse optimization findings', '');
 for (const row of rows) {
-  for (const id of ['source', 'astro', 'production']) {
+  for (const id of ['baseline', 'source', 'astro', 'production']) {
     for (const signal of row[id].auditSignals) {
       lines.push('- ' + row.page + ', ' + id + ', ' + signal.id + ': estimated savings ' + fmt(signal.medianSavingsBytes, ' B') + '; ' + (signal.affected.join('; ') || 'no request-level details'));
     }
   }
 }
-lines.push('', 'No performance improvement is inferred from a score alone. The paired source/Astro medians are the primary indicator of migration impact; run-to-run noise and page-specific LCP content should be considered before acting on small deltas.');
+lines.push('', 'Baseline is the pre-image-optimization branch snapshot served by the same local static server; baseline-to-source isolates asset optimization under controlled local conditions. Source and Astro isolate framework output differences. Production also includes GitHub Pages delivery and caching. No performance improvement is inferred from a score alone; run-to-run noise and page-specific LCP content remain relevant.');
 await writeFile(reportDirectory + '/controlled-comparison.md', lines.join('\n') + '\n');
 await writeFile(reportDirectory + '/controlled-comparison.json', JSON.stringify(rows, null, 2) + '\n');
 console.log(lines.join('\n'));

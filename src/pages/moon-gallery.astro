@@ -1,0 +1,10 @@
+---
+import { getEntry, render } from 'astro:content';
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import SectionPageLayout from '../layouts/SectionPageLayout.astro';
+const page = await getEntry('pages', "moon-gallery");
+if (!page) throw new Error('Missing content entry: moon-gallery');
+const { Content } = await render(page);
+const Layout = page.data.kind === 'article' ? EditorialLayout : SectionPageLayout;
+---
+<Layout page={page} Content={Content} />

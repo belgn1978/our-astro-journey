@@ -1,0 +1,30 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  page: any;
+  Content: any;
+}
+const { page, Content } = Astro.props;
+const type = page.data.editorialType ?? 'article';
+const nativeEditorial = Boolean(page.data.headline);
+---
+<BaseLayout page={page}>
+  {nativeEditorial ? (
+    <main id="page-main" role="main">
+      {type === 'review' ? (
+        <section class="page-hero rev-hero"><div class="content-wrapper"><h1 class="rev-heading section-heading">{page.data.headline}</h1>{page.data.standfirst && <p class="section-intro">{page.data.standfirst}</p>}</div></section>
+      ) : (
+        <header class="editorial-header">
+          <p class="editorial-eyebrow">{type === 'interview' ? 'Observatory interview' : 'Article'}</p>
+          <h1>{page.data.headline}</h1>
+          {page.data.standfirst && <p class="editorial-standfirst">{page.data.standfirst}</p>}
+          {page.data.byline && <p class="editorial-byline">{page.data.byline}</p>}
+          {page.data.datePublished && <time datetime={page.data.datePublished.toISOString()}>{page.data.datePublished.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>}
+          {page.data.heroImage && <img class="editorial-hero" src={page.data.heroImage} alt={page.data.heroAlt ?? ''} fetchpriority="high" decoding="async" />}
+        </header>
+      )}
+      <Content />
+    </main>
+  ) : <Content />}
+</BaseLayout>

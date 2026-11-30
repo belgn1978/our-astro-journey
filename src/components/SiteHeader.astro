@@ -27,7 +27,7 @@ interface LeadingModel {
   skipLink: { attributes: Record<string, string | boolean>; text: string } | null;
 }
 
-const { header, leading } = Astro.props as { header: HeaderModel | null; leading: LeadingModel };
+const { header, leading, useDefaultChrome = true } = Astro.props as { header: HeaderModel | null; leading: LeadingModel; useDefaultChrome?: boolean };
 ---
 {leading?.notice && <div {...leading.notice.attributes}>{leading.notice.text}</div>}
 {leading?.spacerAttributes && <div {...leading.spacerAttributes}></div>}
@@ -64,5 +64,22 @@ const { header, leading } = Astro.props as { header: HeaderModel | null; leading
       </nav>
     </header>
     {header.backdropAttributes && <div {...header.backdropAttributes}></div>}
+  </>
+)}
+{!header && useDefaultChrome && (
+  <>
+    <a class="skip-link" href="#page-main">Skip to main content</a>
+    <header id="header-main">
+      <div class="logo-container"><a href="/" class="nav-link logo-link" id="logo"><img src="/assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="312" height="170" /></a></div>
+      <button type="button" id="mobile-menu-button" class="mobile-menu-toggle" aria-label="Open navigation menu" aria-controls="mobile-navigation-main" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i></button>
+      <nav id="navigation-main" aria-label="Primary navigation">
+        <a href="/tools.html" class="nav-link">Tools</a><a href="/gallery.html" class="nav-link">Gallery</a><a href="/reviews.html" class="nav-link">Reviews</a><a href="/articles.html" class="nav-link">Articles</a><a href="/about.html" class="nav-link">About</a>
+      </nav>
+      <nav id="mobile-navigation-main" class="mobile-navigation" aria-label="Mobile primary navigation" aria-hidden="true">
+        <button type="button" id="mobile-menu-close" class="mobile-menu-close" aria-label="Close navigation menu"><i class="fas fa-times" aria-hidden="true"></i></button>
+        <a href="/tools.html" class="nav-link">Tools</a><a href="/gallery.html" class="nav-link">Gallery</a><a href="/reviews.html" class="nav-link">Reviews</a><a href="/articles.html" class="nav-link">Articles</a><a href="/about.html" class="nav-link">About</a>
+      </nav>
+    </header>
+    <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" aria-hidden="true"></div>
   </>
 )}
