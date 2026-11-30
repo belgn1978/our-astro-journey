@@ -89,40 +89,42 @@ jobs:
         id: tunnel
         run: |
           set -euo pipefail
-          ssh-keyscan -T 10 -t ed25519 localhost.run > /tmp/localhost-run-known-hosts 2>/dev/null
-          fingerprint="$(ssh-keygen -lf /tmp/localhost-run-known-hosts -E sha256 | awk 'NR == 1 {print $2}')"
-          test "$fingerprint" = 'SHA256:pG6qrBxubYfWa1Zadu/V0NUgjEDiBds/7e2xzte/QNM'
-          ssh -T -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/tmp/localhost-run-known-hosts \
-            -o ServerAliveInterval=60 -o ServerAliveCountMax=3 \
-            -R 80:127.0.0.1:4173 nokey@localhost.run > /tmp/localhost-run.log 2>&1 &
-          echo $! > /tmp/localhost-run.pid
+          curl --fail --location --retry 3 https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 --output /tmp/cloudflared
+          chmod +x /tmp/cloudflared
+          /tmp/cloudflared tunnel --url http://127.0.0.1:4173 --no-autoupdate --loglevel info > /tmp/cloudflared.log 2>&1 &
+          echo $! > /tmp/cloudflared.pid
           url=''
-          for attempt in $(seq 1 45); do
-            url="$(grep -Eo 'https://[a-zA-Z0-9.-]+\.(localhost\.run|app\.lhr\.life)' /tmp/localhost-run.log | head -1 || true)"
+          for attempt in $(seq 1 60); do
+            url="$(grep -Eo 'https://[a-zA-Z0-9.-]+\.trycloudflare\.com' /tmp/cloudflared.log | head -1 || true)"
             if [ -n "$url" ]; then break; fi
-            if ! kill -0 "$(cat /tmp/localhost-run.pid)" 2>/dev/null; then break; fi
             sleep 2
           done
           if [ -z "$url" ]; then
-            echo 'localhost.run did not provide a preview URL.'
-            tail -n 25 /tmp/localhost-run.log
+            echo 'Cloudflare did not provide a Quick Tunnel URL.'
+            tail -n 30 /tmp/cloudflared.log
             exit 1
           fi
-          code="$(curl --connect-timeout 10 --max-time 20 --silent --output /dev/null --write-out '%{http_code}' "$url/" || true)"
-          if [ "$code" != 401 ]; then
-            echo "Anonymous preview response was HTTP $code; expected 401."
+          printf '%s\n' "$url" > preview-url.txt
+          sleep 10
+          anonymous_code="$(curl --connect-timeout 10 --max-time 20 --silent --output /tmp/anonymous-preview.body --dump-header /tmp/anonymous-preview.headers --write-out '%{http_code}' "$url/" || true)"
+          echo "Anonymous tunnel response: HTTP $anonymous_code."
+          grep -Ei '^(HTTP/|server:|cf-ray:|cf-mitigated:|www-authenticate:)' /tmp/anonymous-preview.headers || true
+          if [ "$anonymous_code" != 401 ]; then
+            head -c 240 /tmp/anonymous-preview.body | tr '\n' ' '
+            echo
+            tail -n 20 /tmp/cloudflared.log
             exit 1
           fi
           credential="$(cat /tmp/oaj-preview-auth)"
-          auth_code="$(curl --connect-timeout 10 --max-time 30 --silent --output /tmp/authenticated-preview.html --dump-header /tmp/authenticated-preview-headers --write-out '%{http_code}' --user "$credential" "$url/" || true)"
-          echo "Authenticated preview response: HTTP $auth_code."
-          if [ "$auth_code" != 200 ]; then tail -n 25 /tmp/localhost-run.log; exit 1; fi
-          grep -qi 'X-Robots-Tag: noindex' /tmp/authenticated-preview-headers
+          auth_code="$(curl --connect-timeout 10 --max-time 30 --silent --output /tmp/authenticated-preview.html --dump-header /tmp/authenticated-preview.headers --write-out '%{http_code}' --user "$credential" "$url/" || true)"
+          echo "Authenticated tunnel response: HTTP $auth_code."
+          grep -Ei '^(HTTP/|X-Robots-Tag:|Cache-Control:)' /tmp/authenticated-preview.headers || true
+          if [ "$auth_code" != 200 ]; then head -c 240 /tmp/authenticated-preview.html | tr '\n' ' '; echo; tail -n 20 /tmp/cloudflared.log; exit 1; fi
+          grep -qi 'X-Robots-Tag: noindex' /tmp/authenticated-preview.headers
           cmp /tmp/authenticated-preview.html preview-artifact/dist/index.html
           curl --connect-timeout 10 --max-time 30 --fail --silent --show-error --user "$credential" "$url/robots.txt" | grep -q 'Disallow: /'
           unset credential
           echo "url=$url" >> "$GITHUB_OUTPUT"
-          printf '%s\n' "$url" > preview-url.txt
           {
             echo '## Temporary Astro phone preview'
             echo
