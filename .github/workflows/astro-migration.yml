@@ -28,8 +28,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           gh api "/repos/${GITHUB_REPOSITORY}/actions/runs?branch=astro-migration&per_page=100" \
-            --jq ".workflow_runs[] | select(.workflow_id == ${GITHUB_WORKFLOW_ID}) | select(.status == \"in_progress\") | select(.id != ${GITHUB_RUN_ID}) | .id" \
+            --jq ".workflow_runs[] | select(.workflow_id == 435328079) | select(.status == \"in_progress\") | select(.id != ${GITHUB_RUN_ID}) | .id" \
             | while read -r run_id; do
                 echo "Cancelling obsolete Astro migration run ${run_id}"
                 gh api --method POST "/repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}/cancel"
