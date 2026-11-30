@@ -13,7 +13,7 @@ Updated: 30 November 2026
 
 ## Latest remote browser run
 
-- Run 46390369309 passed the 39-route Chromium and WebKit sweeps, including mobile, tablet and desktop checks. Its interactive-tool check exposed a real CSS issue: the weather page's hidden Clear Outside fallback link remained visible because the global button style overrode the browser's default `[hidden]` rule. The assertion failure also left Playwright open, so the CI job stayed active until its timeout. A targeted hidden-state CSS rule and guaranteed browser cleanup have been added on this branch; their CI verification is pending.
+- Run 46390369309 passed its Astro build, 36-page parity/SEO checks and content-sync fixture. Its browser step was cancelled at the job limit after a weather fallback visibility assertion failed; the test had also left Chromium open on failure. Run 46403414576 passed the 39-route Chromium and WebKit sweeps at mobile, tablet and desktop widths, then passed the weather fallback check after the CSS correction. Its tool test stopped at a strict-mode locator that matched two Dark Skies result cards after filtering. The latest correction waits for the one-result summary and asserts one visible card. Accessibility, Lighthouse and the protected phone preview have not run successfully yet.
 
 ## Verified in the current remote execution workspace
 

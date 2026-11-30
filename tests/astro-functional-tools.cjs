@@ -72,7 +72,8 @@ let browser;
   assert.equal(await page.locator('#darksky-list iframe[title^="Map showing sampled location"]').count(), 1);
   await page.locator('#darksky-bortle').selectOption('4');
   await page.locator('#darksky-search-btn').click();
-  await page.locator('#darksky-list .darksky-site').waitFor();
+  await page.waitForFunction(() => document.getElementById('darksky-summary')?.textContent.includes('1 of 2 sampled points'));
+  assert.equal(await page.locator('#darksky-list .darksky-site:visible').count(), 1);
   assert.match(await page.locator('#darksky-summary').innerText(), /1 of 2 sampled points/);
 
   // Target catalogue: local catalogue data, search/filter and per-target field-of-view controls.
