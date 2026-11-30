@@ -6,7 +6,7 @@ Status: preparation only; no production changes are authorized or made.
 
 - Production is the existing GitHub Pages site at `https://ourastrojourney.co.uk/`.
 - `main` remains the production source branch. The migration branch must contain its latest commit before a release candidate is built.
-- The existing Pages deployment workflow and Pages settings have not been altered. The repository connector does not expose a verified Pages configuration or deployment snapshot, so those settings must be inspected through GitHub's Pages interface before any future production cutover.
+- The existing Pages deployment workflow and Pages settings have not been altered. A read-only Pages API probe is being added to the migration workflow to collect the current source, CNAME and HTTPS settings. This permission is limited to the workflow token; it does not change the Pages configuration.
 - IONOS, DNS, PHP endpoints, MariaDB, Content Control, repository secrets and deployment credentials are out of scope and untouched.
 
 ## Release candidate checks
@@ -27,4 +27,4 @@ After the user approves the reviewed staging version, choose a deployment method
 2. Verify the homepage, representative `.html` article, review directory aliases, tools, sitemap, robots, CNAME/custom domain, GA4 consent behavior, Search Console verification and affiliate tracking.
 3. Confirm the original production site is serving the restored content and record the deployment run/commit.
 
-The rollback is not yet tested because production configuration and a deployment snapshot have not been inspected or changed. Production deployment readiness therefore remains pending those release-time checks.
+The rollback remains a documented, untested procedure. The baseline source commit is `1adff0e233cde9a27018bd8a84d9f959af378539`; this is recoverable source history, not a verified copy of the deployed Pages artifact. Production readiness remains pending the read-only Pages configuration result, a reachable protected preview, and a recoverable copy of the currently deployed artifact/configuration.

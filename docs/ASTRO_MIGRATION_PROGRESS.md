@@ -1,6 +1,6 @@
 # Astro migration progress
 
-Updated: 30 November 2026 (12:40 UTC)
+Updated: 30 November 2026 (after Actions run 46420585482)
 
 ## Safety boundary
 
@@ -46,15 +46,27 @@ The paired source/Astro runs used identical local responses with no compression 
 
 ## Open verification gates
 
-- Run CI to confirm the corrected handler serves the requested directory, passes the Basic Auth/noindex/206/416 fixture, and serves the sanitized root through the phone tunnel.
-- Re-run controlled Lighthouse using the corrected range-aware host and inspect whether production honors Range requests. The previous run's performance comparison is not accepted as final because the local server delivered the wrong content root for the phone preview and did not support media ranges.
-- Complete broader downloadable-resource/external-link review and verify the isolated publisher contract against available Content Control publishing documentation. The live dashboard remains out of scope.
-- Record final testing, cost and rollback evidence. Production backup/deployment/rollback steps remain unverified; deployment is prohibited until staging review and explicit approval.
-- Complete broader download/external-link review and verify the isolated publisher contract against available Content Control publishing documentation. The live dashboard remains out of scope.
-- Record final testing, cost and rollback evidence. Production backup/deployment/rollback steps remain unverified; deployment is prohibited until staging review and explicit approval.
+- Add a rendered screenshot comparison between repository source, Astro output and current production on representative routes and mobile/desktop sizes; inspect flagged captures before interpreting visual changes.
+- Obtain the current GitHub Pages configuration through a read-only workflow token query. No Pages settings or production workflow will be changed.
+- Android access to the protected Cloudflare preview has not been independently confirmed here: the Actions tunnel passed authenticated/noindex checks, while this environment's outbound request to Cloudflare returns HTTP 403. Confirm the preview endpoint externally before presenting it for review; if phone access fails, use another protected staging channel.
+- Content Control compatibility is verified with an isolated temporary HTML edit/build fixture. Authenticated dashboard-to-publish end-to-end testing is not available without accessing the live dashboard, which remains untouched.
+- Deployment rollback is documented but untested. The exact deployed Pages artifact/configuration is not yet captured; current production main at `1adff0e233cde9a27018bd8a84d9f959af378539` is a recoverable source snapshot, not proof of the deployed artifact.
+- Do not request production approval until these checks, full deployment readiness documentation and a reachable protected staging preview are complete.
 
 ## SEO baselines and deployment boundary
 
 - Keep `docs/seo-improvement-baseline-2026-11-29.md`, `docs/affiliate-seo-baseline-2026-11-29.md` and their scheduled 14/28-day comparison work unchanged. Migration checks should be evaluated separately from those post-publication baselines.
 - The unmodified production build is uploaded as `astro-production-build`; the temporary preview is built from a separate sanitized copy. No DNS, Pages setting, production workflow, branch, IONOS file, database or Content Control system is altered.
 - The current tunnel expires when its Actions job ends. A production snapshot, tested deployment procedure and rollback procedure must be documented and verified before production approval is requested.
+
+
+## Run 46420585482 follow-up (30 November 2026)
+
+The verification job completed successfully on commit `bfe519261736a66ad51d32a286d294dab6f5114e`: https://github.com/belgn1978/our-astro-journey/actions/runs/46420585482
+
+- The prior run's staging server directory bug is fixed. The phone-preview job compared the authenticated tunnel root response byte-for-byte with the sanitized `index.html`; authentication, noindex and byte-range tests passed.
+- The current Lighthouse run used three repeated samples per page/device and a range-aware static server. Local source and Astro had near-identical transfer sizes, confirming the framework conversion does not introduce a meaningful payload increase. The measured mobile scores were home 68/69, DVO 72/71, ISS 90/90, affiliates 90/90 and review 87/89 (source/Astro); paired local LCP values were 9.91/9.91 s, 6.83/7.65 s, 2.88/2.88 s, 2.88/2.88 s and 3.16/3.01 s. All measured accessibility scores were 100. Production mobile scores were higher, but local server/CDN/protocol differences make that an invalid attribution to Astro. No broad performance gain is claimed.
+- Both source and Astro still share a 585 KB home hero, 304 KB logo, 108 KB stylesheet and external icon fonts. Lighthouse produced no image-format, responsive-image, caching or render-blocking recommendation for the selected pages. No astrophotography image was degraded for a score.
+- The production MP4 correctly returns HTTP 206 for a 1 KB range request; source, Astro and production passed this check. The prior local 14 MB over-read was a test-server issue and is closed.
+- The authenticated tunnel passed the Actions-side check but the review environment's request to its Cloudflare host returns HTTP 403. Preview availability from the user's Android network is not yet confirmed, so it remains an approval gate.
+- The Content Control compatibility check is an isolated fixture that exercises the existing HTML-to-collection extraction and build. It does not log into the live dashboard or write to production systems.

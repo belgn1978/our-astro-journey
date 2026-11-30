@@ -9,6 +9,7 @@ on:
 permissions:
   contents: read
   actions: write
+  pages: read
 
 concurrency:
   group: astro-migration-${{ github.ref }}
@@ -41,6 +42,18 @@ jobs:
         run: |
           git fetch origin main
           git merge-base --is-ancestor origin/main HEAD || { echo 'astro-migration is behind main; refresh the branch before continuing.'; exit 1; }
+      - name: Read the existing GitHub Pages configuration without changing it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "/repos/${GITHUB_REPOSITORY}/pages" > /tmp/oaj-pages-config.json 2> /tmp/oaj-pages-error.txt; then
+            echo '## Read-only GitHub Pages configuration' >> "$GITHUB_STEP_SUMMARY"
+            jq '{html_url, source, build_type, cname, https_enforced}' /tmp/oaj-pages-config.json >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo '## GitHub Pages configuration read' >> "$GITHUB_STEP_SUMMARY"
+            echo 'The read-only API request was not authorized or available to this workflow token.' >> "$GITHUB_STEP_SUMMARY"
+            cat /tmp/oaj-pages-error.txt
+          fi
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -89,6 +102,8 @@ jobs:
           node tests/astro-component-contract.cjs
           CHROME_BIN="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")" \
             OAJ_SOURCE_BASE=http://127.0.0.1:4173 OAJ_ASTRO_BASE=http://127.0.0.1:4174 node tests/astro-accessibility-check.cjs
+          CHROME_BIN="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")" node tests/astro-visual-comparison.cjs
+          python3 tests/summarize-visual-comparison.py
       - name: Run repeated controlled Lighthouse comparisons
         run: |
           CHROME_BIN="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")" node scripts/controlled-lighthouse.mjs
@@ -134,6 +149,7 @@ jobs:
           path: |
             dist/
             reports/lighthouse/
+            reports/visual-comparison/
           if-no-files-found: error
           retention-days: 14
 
