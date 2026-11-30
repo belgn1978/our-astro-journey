@@ -19,23 +19,180 @@ meta:
     content: A practical, location-aware observing and astrophotography guide.
   - name: theme-color
     content: "#050812"
-headerHtml: |-
-  <header id="header-main"><div class="logo-container"><a href="./" class="nav-link logo-link" id="logo"><img src="./assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="1408" height="768"></a></div><button type="button" id="mobile-menu-button" class="mobile-menu-toggle" aria-label="Open navigation menu" aria-controls="mobile-navigation-main" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i></button><nav id="navigation-main" aria-label="Primary navigation"><a href="./tools.html" class="nav-link" aria-current="page">Tools</a><a href="./gallery.html" class="nav-link">Gallery</a><a href="./reviews.html" class="nav-link">Reviews</a><a href="./useful-resources.html" class="nav-link">Resources</a><a href="./news.html" class="nav-link">News</a>
-          <a href="./articles.html" class="nav-link">Articles</a>
-          <a href="./affiliate-links.html" class="nav-link">Discounts &amp; Deals</a><a href="./about.html" class="nav-link">About</a><a href="./contact.html" class="nav-link">Contact</a></nav><nav id="mobile-navigation-main" class="mobile-navigation" aria-label="Mobile primary navigation" aria-hidden="true" inert><button type="button" id="mobile-menu-close" class="mobile-menu-close" aria-label="Close navigation menu"><i class="fas fa-times" aria-hidden="true"></i></button><a href="./tools.html" class="nav-link mobile-nav-link" aria-current="page">Tools</a><a href="./gallery.html" class="nav-link mobile-nav-link">Gallery</a><a href="./reviews.html" class="nav-link mobile-nav-link">Reviews</a><a href="./useful-resources.html" class="nav-link mobile-nav-link">Resources</a><a href="./news.html" class="nav-link mobile-nav-link">News</a>
-          <a href="./articles.html" class="nav-link">Articles</a>
-          <a href="./affiliate-links.html" class="nav-link">Discounts &amp; Deals</a><a href="./about.html" class="nav-link mobile-nav-link">About</a><a href="./contact.html" class="nav-link mobile-nav-link">Contact</a></nav></header><div id="mobile-nav-backdrop" class="mobile-nav-backdrop" aria-hidden="true"></div>
-beforeHeaderHtml: "
-
-  \    <a class=\"skip-link\" href=\"#page-main\">Skip to main content</a>
-
-  \    "
-footerHtml: <footer><div class="footer-content"><div class="social-container"><p class="footer-heading">Connect With Us</p></div><div class="copyright-container"><p>&copy; 2026 Matt Brambley | OurAstroJourney</p></div></div></footer>
+headerData:
+  attributes:
+    id: header-main
+  logoContainerAttributes:
+    class: logo-container
+  logoLinkAttributes:
+    href: ./
+    class: nav-link logo-link
+    id: logo
+  logoImageAttributes:
+    src: ./assets/images/branding/logo.png
+    alt: Our Astro Journey home
+    class: logo-img
+    width: "312"
+    height: "170"
+  toggleButtonAttributes:
+    type: button
+    id: mobile-menu-button
+    class: mobile-menu-toggle
+    aria-label: Open navigation menu
+    aria-controls: mobile-navigation-main
+    aria-expanded: "false"
+  toggleIconAttributes:
+    class: fas fa-bars
+    aria-hidden: "true"
+  desktopNavAttributes:
+    id: navigation-main
+    aria-label: Primary navigation
+  desktopLinks:
+    - attributes:
+        href: ./tools.html
+        class: nav-link
+        aria-current: page
+      text: Tools
+      iconAttributes: null
+    - attributes:
+        href: ./gallery.html
+        class: nav-link
+      text: Gallery
+      iconAttributes: null
+    - attributes:
+        href: ./reviews.html
+        class: nav-link
+      text: Reviews
+      iconAttributes: null
+    - attributes:
+        href: ./useful-resources.html
+        class: nav-link
+      text: Resources
+      iconAttributes: null
+    - attributes:
+        href: ./news.html
+        class: nav-link
+      text: News
+      iconAttributes: null
+    - attributes:
+        href: ./articles.html
+        class: nav-link
+      text: Articles
+      iconAttributes: null
+    - attributes:
+        href: ./affiliate-links.html
+        class: nav-link
+      text: Discounts & Deals
+      iconAttributes: null
+    - attributes:
+        href: ./about.html
+        class: nav-link
+      text: About
+      iconAttributes: null
+    - attributes:
+        href: ./contact.html
+        class: nav-link
+      text: Contact
+      iconAttributes: null
+  mobileNavAttributes:
+    id: mobile-navigation-main
+    class: mobile-navigation
+    aria-label: Mobile primary navigation
+    aria-hidden: "true"
+    inert: true
+  mobileCloseButtonAttributes:
+    type: button
+    id: mobile-menu-close
+    class: mobile-menu-close
+    aria-label: Close navigation menu
+  mobileCloseIconAttributes:
+    class: fas fa-times
+    aria-hidden: "true"
+  mobileLinks:
+    - attributes:
+        href: ./tools.html
+        class: nav-link mobile-nav-link
+        aria-current: page
+      text: Tools
+      iconAttributes: null
+    - attributes:
+        href: ./gallery.html
+        class: nav-link mobile-nav-link
+      text: Gallery
+      iconAttributes: null
+    - attributes:
+        href: ./reviews.html
+        class: nav-link mobile-nav-link
+      text: Reviews
+      iconAttributes: null
+    - attributes:
+        href: ./useful-resources.html
+        class: nav-link mobile-nav-link
+      text: Resources
+      iconAttributes: null
+    - attributes:
+        href: ./news.html
+        class: nav-link mobile-nav-link
+      text: News
+      iconAttributes: null
+    - attributes:
+        href: ./articles.html
+        class: nav-link
+      text: Articles
+      iconAttributes: null
+    - attributes:
+        href: ./affiliate-links.html
+        class: nav-link
+      text: Discounts & Deals
+      iconAttributes: null
+    - attributes:
+        href: ./about.html
+        class: nav-link mobile-nav-link
+      text: About
+      iconAttributes: null
+    - attributes:
+        href: ./contact.html
+        class: nav-link mobile-nav-link
+      text: Contact
+      iconAttributes: null
+  backdropAttributes:
+    id: mobile-nav-backdrop
+    class: mobile-nav-backdrop
+    aria-hidden: "true"
+beforeHeaderData:
+  notice: null
+  spacerAttributes: null
+  skipLink:
+    attributes:
+      class: skip-link
+      href: "#page-main"
+    text: Skip to main content
+footerData:
+  type: standard
+  attributes: {}
+  footerContentAttributes:
+    class: footer-content
+  socialContainerAttributes:
+    class: social-container
+  headingAttributes:
+    class: footer-heading
+  headingText: Connect With Us
+  socialLinksContainerAttributes: null
+  socialLinks: []
+  legalNavAttributes: null
+  legalLinks: []
+  cookieButtonAttributes: null
+  cookieButtonText: ""
+  copyrightContainerAttributes:
+    class: copyright-container
+  copyrightParagraphAttributes: {}
+  copyrightText: © 2026 Matt Brambley | OurAstroJourney
+  inlineParts: []
 bodyEndHtml: |2-
   
       <script src="./assets/js/main.js?v=20260918-catalogue1"></script><script src="./assets/js/target-data.js?v=20260918-1"></script><script src="./assets/js/target-data-messier.js?v=20260918-1"></script><script src="./assets/js/target-data-messier-extra.js?v=20260918-1"></script><script src="./assets/js/target-data-notable.js?v=20260918-1"></script><script src="./assets/js/target-catalogue.js?v=20260921-fov1"></script>
     <div style="text-align:center;padding:1rem"><button type="button" class="footer-cookie-settings" data-cookie-settings>Cookie settings</button></div><script>document.addEventListener("click",function(e){var b=e.target.closest("[data-cookie-settings]");if(b&&window.OAJCookiePreferences){window.OAJCookiePreferences.show();}});</script>
-headExtrasHtml: "\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\" /><link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" /><link rel=\"stylesheet\" href=\"./assets/css/reset.css\" /><link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260918-catalogue3\" /><link rel=\"stylesheet\" href=\"./assets/css/target-fov.css?v=20260921-1\" />\n  <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\" defer></script>"
+headExtrasHtml: "\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\" />\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin>\n<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" /><link rel=\"stylesheet\" href=\"./assets/css/reset.css\" /><link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260918-catalogue3\" />\n  <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap\"><link rel=\"stylesheet\" href=\"./assets/css/target-fov.css?v=20260921-1\" />\n  <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\" defer></script>"
 ---
 <main id="page-main"><div id="target-detail" aria-live="polite"></div></main><div id="location-dialog-host"></div>
     

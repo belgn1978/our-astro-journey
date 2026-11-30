@@ -45,67 +45,215 @@ meta:
     content: "630"
   - name: theme-color
     content: "#050812"
-headerHtml: |-
-  <header id="header-main">
-        <div class="logo-container"><a href="./" class="nav-link logo-link" id="logo"><img src="./assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="1408" height="768"></a></div>
-        <button type="button" id="mobile-menu-button" class="mobile-menu-toggle" aria-label="Open navigation menu" aria-controls="mobile-navigation-main" aria-expanded="false">
-          <i class="fas fa-bars" aria-hidden="true"></i>
-        </button>
-        <nav id="navigation-main" aria-label="Primary navigation">
-          <a href="./tools.html" class="nav-link" aria-current="true">Tools</a>
-          <a href="./gallery.html" class="nav-link">Gallery</a>
-          <a href="./reviews.html" class="nav-link">Reviews</a>
-          <a href="./useful-resources.html" class="nav-link">Resources</a>
-          <a href="./news.html" class="nav-link">News</a>
-          <a href="./articles.html" class="nav-link">Articles</a>
-          <a href="./affiliate-links.html" class="nav-link">Discounts &amp; Deals</a>
-          <a href="./about.html" class="nav-link">About</a>
-          <a href="./contact.html" class="nav-link">Contact</a>
-        </nav>
-        <nav id="mobile-navigation-main" class="mobile-navigation" aria-label="Mobile primary navigation" aria-hidden="true">
-          <button type="button" id="mobile-menu-close" class="mobile-menu-close" aria-label="Close navigation menu">
-            <i class="fas fa-times" aria-hidden="true"></i>
-          </button>
-          <a href="./tools.html" class="nav-link mobile-nav-link" aria-current="true">Tools</a>
-          <a href="./gallery.html" class="nav-link mobile-nav-link">Gallery</a>
-          <a href="./reviews.html" class="nav-link mobile-nav-link">Reviews</a>
-          <a href="./useful-resources.html" class="nav-link mobile-nav-link">Resources</a>
-          <a href="./news.html" class="nav-link mobile-nav-link">News</a>
-          <a href="./articles.html" class="nav-link">Articles</a>
-          <a href="./affiliate-links.html" class="nav-link">Discounts &amp; Deals</a>
-          <a href="./about.html" class="nav-link mobile-nav-link">About</a>
-          <a href="./contact.html" class="nav-link mobile-nav-link">Contact</a>
-        </nav>
-      </header><div id="mobile-nav-backdrop" class="mobile-nav-backdrop" aria-hidden="true"></div>
-beforeHeaderHtml: "
-
-  \    <a class=\"skip-link\" href=\"#page-main\">Skip to main content</a>
-
-  \    "
-footerHtml: |-
-  <footer>
-        <div class="footer-content">
-          <div class="social-container">
-            <p class="footer-heading">Connect With Us</p>
-            <div class="social-links">
-              <a href="https://www.instagram.com/our.astro.journey" target="_blank" rel="noopener noreferrer" aria-label="Our Astro Journey on Instagram"><i class="fa-brands fa-instagram"></i></a>
-              <a href="https://www.threads.net/our.astro.journey" target="_blank" rel="noopener noreferrer" aria-label="Our Astro Journey on Threads"><i class="fa-brands fa-threads"></i></a>
-              <a href="https://www.tiktok.com/@ourastrojourney" target="_blank" rel="noopener noreferrer" aria-label="Our Astro Journey on TikTok"><i class="fa-brands fa-tiktok"></i></a>
-              <a href="https://www.youtube.com/@OurAstroJourneyYT" target="_blank" rel="noopener noreferrer" aria-label="Our Astro Journey on YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
-            </div>
-          </div>
-          <div class="copyright-container">
-            <p>&copy; 2026 Matt Brambley | OurAstroJourney</p>
-          </div>
-        </div>
-      </footer>
+headerData:
+  attributes:
+    id: header-main
+  logoContainerAttributes:
+    class: logo-container
+  logoLinkAttributes:
+    href: ./
+    class: nav-link logo-link
+    id: logo
+  logoImageAttributes:
+    src: ./assets/images/branding/logo.png
+    alt: Our Astro Journey home
+    class: logo-img
+    width: "312"
+    height: "170"
+  toggleButtonAttributes:
+    type: button
+    id: mobile-menu-button
+    class: mobile-menu-toggle
+    aria-label: Open navigation menu
+    aria-controls: mobile-navigation-main
+    aria-expanded: "false"
+  toggleIconAttributes:
+    class: fas fa-bars
+    aria-hidden: "true"
+  desktopNavAttributes:
+    id: navigation-main
+    aria-label: Primary navigation
+  desktopLinks:
+    - attributes:
+        href: ./tools.html
+        class: nav-link
+        aria-current: "true"
+      text: Tools
+      iconAttributes: null
+    - attributes:
+        href: ./gallery.html
+        class: nav-link
+      text: Gallery
+      iconAttributes: null
+    - attributes:
+        href: ./reviews.html
+        class: nav-link
+      text: Reviews
+      iconAttributes: null
+    - attributes:
+        href: ./useful-resources.html
+        class: nav-link
+      text: Resources
+      iconAttributes: null
+    - attributes:
+        href: ./news.html
+        class: nav-link
+      text: News
+      iconAttributes: null
+    - attributes:
+        href: ./articles.html
+        class: nav-link
+      text: Articles
+      iconAttributes: null
+    - attributes:
+        href: ./affiliate-links.html
+        class: nav-link
+      text: Discounts & Deals
+      iconAttributes: null
+    - attributes:
+        href: ./about.html
+        class: nav-link
+      text: About
+      iconAttributes: null
+    - attributes:
+        href: ./contact.html
+        class: nav-link
+      text: Contact
+      iconAttributes: null
+  mobileNavAttributes:
+    id: mobile-navigation-main
+    class: mobile-navigation
+    aria-label: Mobile primary navigation
+    aria-hidden: "true"
+  mobileCloseButtonAttributes:
+    type: button
+    id: mobile-menu-close
+    class: mobile-menu-close
+    aria-label: Close navigation menu
+  mobileCloseIconAttributes:
+    class: fas fa-times
+    aria-hidden: "true"
+  mobileLinks:
+    - attributes:
+        href: ./tools.html
+        class: nav-link mobile-nav-link
+        aria-current: "true"
+      text: Tools
+      iconAttributes: null
+    - attributes:
+        href: ./gallery.html
+        class: nav-link mobile-nav-link
+      text: Gallery
+      iconAttributes: null
+    - attributes:
+        href: ./reviews.html
+        class: nav-link mobile-nav-link
+      text: Reviews
+      iconAttributes: null
+    - attributes:
+        href: ./useful-resources.html
+        class: nav-link mobile-nav-link
+      text: Resources
+      iconAttributes: null
+    - attributes:
+        href: ./news.html
+        class: nav-link mobile-nav-link
+      text: News
+      iconAttributes: null
+    - attributes:
+        href: ./articles.html
+        class: nav-link
+      text: Articles
+      iconAttributes: null
+    - attributes:
+        href: ./affiliate-links.html
+        class: nav-link
+      text: Discounts & Deals
+      iconAttributes: null
+    - attributes:
+        href: ./about.html
+        class: nav-link mobile-nav-link
+      text: About
+      iconAttributes: null
+    - attributes:
+        href: ./contact.html
+        class: nav-link mobile-nav-link
+      text: Contact
+      iconAttributes: null
+  backdropAttributes:
+    id: mobile-nav-backdrop
+    class: mobile-nav-backdrop
+    aria-hidden: "true"
+beforeHeaderData:
+  notice: null
+  spacerAttributes: null
+  skipLink:
+    attributes:
+      class: skip-link
+      href: "#page-main"
+    text: Skip to main content
+footerData:
+  type: standard
+  attributes: {}
+  footerContentAttributes:
+    class: footer-content
+  socialContainerAttributes:
+    class: social-container
+  headingAttributes:
+    class: footer-heading
+  headingText: Connect With Us
+  socialLinksContainerAttributes:
+    class: social-links
+  socialLinks:
+    - attributes:
+        href: https://www.instagram.com/our.astro.journey
+        target: _blank
+        rel: noopener noreferrer
+        aria-label: Our Astro Journey on Instagram
+      text: ""
+      iconAttributes:
+        class: fa-brands fa-instagram
+    - attributes:
+        href: https://www.threads.net/our.astro.journey
+        target: _blank
+        rel: noopener noreferrer
+        aria-label: Our Astro Journey on Threads
+      text: ""
+      iconAttributes:
+        class: fa-brands fa-threads
+    - attributes:
+        href: https://www.tiktok.com/@ourastrojourney
+        target: _blank
+        rel: noopener noreferrer
+        aria-label: Our Astro Journey on TikTok
+      text: ""
+      iconAttributes:
+        class: fa-brands fa-tiktok
+    - attributes:
+        href: https://www.youtube.com/@OurAstroJourneyYT
+        target: _blank
+        rel: noopener noreferrer
+        aria-label: Our Astro Journey on YouTube
+      text: ""
+      iconAttributes:
+        class: fa-brands fa-youtube
+        aria-hidden: "true"
+  legalNavAttributes: null
+  legalLinks: []
+  cookieButtonAttributes: null
+  cookieButtonText: ""
+  copyrightContainerAttributes:
+    class: copyright-container
+  copyrightParagraphAttributes: {}
+  copyrightText: © 2026 Matt Brambley | OurAstroJourney
+  inlineParts: []
 bodyEndHtml: "
 
 
   \    <script src=\"./assets/js/main.js?v=20260917-nav3\"></script>
 
   \  "
-headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/iss-transit-planner.html\" />\n    <link rel=\"alternate\" hreflang=\"en-GB\" href=\"https://ourastrojourney.co.uk/iss-transit-planner.html\" />\n\n\n\n\n\n\n\n\n\n\n\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"./assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\" />\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260917-nav4\" />\n    <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\"></script>\n    <script type=\"application/ld+json\">\n    {\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"WebPage\",\n          \"name\": \"ISS Transit Planner\",\n          \"url\": \"https://ourastrojourney.co.uk/iss-transit-planner.html\",\n          \"description\": \"A beginner-friendly planner that helps users prepare for International Space Station solar and lunar transit opportunities with location coordinates, live tracking, timing, and photography guidance.\",\n          \"inLanguage\": \"en-GB\"\n        },\n        {\n          \"@type\": \"BreadcrumbList\",\n          \"itemListElement\": [\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 1,\n              \"name\": \"Home\",\n              \"item\": \"https://ourastrojourney.co.uk/\"\n            },\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 2,\n              \"name\": \"ISS Transit Planner\",\n              \"item\": \"https://ourastrojourney.co.uk/iss-transit-planner.html\"\n            }\n          ]\n        },\n        {\n          \"@type\": \"HowTo\",\n          \"name\": \"How to plan and photograph an ISS transit across the Sun or Moon\",\n          \"description\": \"A beginner-friendly process for finding an ISS transit prediction, positioning on the centreline, and capturing the crossing safely.\",\n          \"inLanguage\": \"en-GB\",\n          \"tool\": [\n            {\n              \"@type\": \"HowToTool\",\n              \"name\": \"Transit-Finder prediction tool\"\n            },\n            {\n              \"@type\": \"HowToTool\",\n              \"name\": \"GPS-accurate time source\"\n            },\n            {\n              \"@type\": \"HowToTool\",\n              \"name\": \"Sturdy tripod\"\n            }\n          ],\n          \"step\": [\n            {\n              \"@type\": \"HowToStep\",\n              \"position\": 1,\n              \"name\": \"Find a prediction\",\n              \"text\": \"Enter your planning coordinates into Transit-Finder and look for solar or lunar transits within driving distance. Lunar transits can be a good first attempt because no solar filter is needed when observing the Moon safely away from the Sun; they can occur in daylight or darkness.\"\n            },\n            {\n              \"@type\": \"HowToStep\",\n              \"position\": 2,\n              \"name\": \"Re-check the prediction\",\n              \"text\": \"Confirm the time and centreline again 24 to 48 hours before the event, because orbit data drifts and the predicted path can shift by hundreds of metres.\"\n            },\n            {\n              \"@type\": \"HowToStep\",\n              \"position\": 3,\n              \"name\": \"Scout the centreline\",\n              \"text\": \"Pick a spot as close to the transit centreline as possible and arrive 30 to 60 minutes early to set up calmly.\"\n            },\n            {\n              \"@type\": \"HowToStep\",\n              \"position\": 4,\n              \"name\": \"Sync your time\",\n              \"text\": \"Use a GPS-accurate clock and start recording 10 to 15 seconds before the predicted time, since a half-second timing error can miss the shot.\"\n            },\n            {\n              \"@type\": \"HowToStep\",\n              \"position\": 5,\n              \"name\": \"Frame and focus early\",\n              \"text\": \"Centre the Sun or Moon, focus carefully on its edge or surface detail, then lock everything down. The ISS will be at the same focus distance.\"\n            },\n            {\n              \"@type\": \"HowToStep\",\n              \"position\": 6,\n              \"name\": \"Record video or a fast burst\",\n              \"text\": \"Use high frame rate video of 60 fps or more, or a fast continuous burst, to capture several usable frames during the half-second crossing.\"\n            },\n            {\n              \"@type\": \"HowToStep\",\n              \"position\": 7,\n              \"name\": \"Review and stack\",\n              \"text\": \"Pull the frames that contain the station and stack or blend them into a composite showing the full crossing.\"\n            }\n          ]\n        }\n      ]\n    }\n    </script>"
+headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/iss-transit-planner.html\" />\n    <link rel=\"alternate\" hreflang=\"en-GB\" href=\"https://ourastrojourney.co.uk/iss-transit-planner.html\" />\n\n\n\n\n\n\n\n\n\n\n\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"./assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\" />\n\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin>\n<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260917-nav4\" />\n  <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap\">\n    <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\" defer></script>\n    <script type=\"application/ld+json\">\n    {\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"WebPage\",\n          \"name\": \"ISS Transit Planner\",\n          \"url\": \"https://ourastrojourney.co.uk/iss-transit-planner.html\",\n          \"description\": \"A beginner-friendly planner that helps users prepare for International Space Station solar and lunar transit opportunities with location coordinates, live tracking, timing, and photography guidance.\",\n          \"inLanguage\": \"en-GB\"\n        },\n        {\n          \"@type\": \"BreadcrumbList\",\n          \"itemListElement\": [\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 1,\n              \"name\": \"Home\",\n              \"item\": \"https://ourastrojourney.co.uk/\"\n            },\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 2,\n              \"name\": \"ISS Transit Planner\",\n              \"item\": \"https://ourastrojourney.co.uk/iss-transit-planner.html\"\n            }\n          ]\n        },\n        {\n          \"@type\": \"HowTo\",\n          \"name\": \"How to plan and photograph an ISS transit across the Sun or Moon\",\n          \"description\": \"A beginner-friendly process for finding an ISS transit prediction, positioning on the centreline, and capturing the crossing safely.\",\n          \"inLanguage\": \"en-GB\",\n          \"tool\": [\n            {\n              \"@type\": \"HowToTool\",\n              \"name\": \"Transit-Finder prediction tool\"\n            },\n            {\n              \"@type\": \"HowToTool\",\n              \"name\": \"GPS-accurate time source\"\n            },\n            {\n              \"@type\": \"HowToTool\",\n              \"name\": \"Sturdy tripod\"\n            }\n          ],\n          \"step\": [\n            {\n              \"@type\": \"HowToStep\",\n              \"position\": 1,\n              \"name\": \"Find a prediction\",\n              \"text\": \"Enter your planning coordinates into Transit-Finder and look for solar or lunar transits within driving distance. Lunar transits can be a good first attempt because no solar filter is needed when observing the Moon safely away from the Sun; they can occur in daylight or darkness.\"\n            },\n            {\n              \"@type\": \"HowToStep\",\n              \"position\": 2,\n              \"name\": \"Re-check the prediction\",\n              \"text\": \"Confirm the time and centreline again 24 to 48 hours before the event, because orbit data drifts and the predicted path can shift by hundreds of metres.\"\n            },\n            {\n              \"@type\": \"HowToStep\",\n              \"position\": 3,\n              \"name\": \"Scout the centreline\",\n              \"text\": \"Pick a spot as close to the transit centreline as possible and arrive 30 to 60 minutes early to set up calmly.\"\n            },\n            {\n              \"@type\": \"HowToStep\",\n              \"position\": 4,\n              \"name\": \"Sync your time\",\n              \"text\": \"Use a GPS-accurate clock and start recording 10 to 15 seconds before the predicted time, since a half-second timing error can miss the shot.\"\n            },\n            {\n              \"@type\": \"HowToStep\",\n              \"position\": 5,\n              \"name\": \"Frame and focus early\",\n              \"text\": \"Centre the Sun or Moon, focus carefully on its edge or surface detail, then lock everything down. The ISS will be at the same focus distance.\"\n            },\n            {\n              \"@type\": \"HowToStep\",\n              \"position\": 6,\n              \"name\": \"Record video or a fast burst\",\n              \"text\": \"Use high frame rate video of 60 fps or more, or a fast continuous burst, to capture several usable frames during the half-second crossing.\"\n            },\n            {\n              \"@type\": \"HowToStep\",\n              \"position\": 7,\n              \"name\": \"Review and stack\",\n              \"text\": \"Pull the frames that contain the station and stack or blend them into a composite showing the full crossing.\"\n            }\n          ]\n        }\n      ]\n    }\n    </script>"
 ---
 <main id="page-main" role="main">
       <section class="page-hero">

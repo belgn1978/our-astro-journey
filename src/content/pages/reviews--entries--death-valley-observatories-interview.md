@@ -42,44 +42,179 @@ meta:
     content: https://ourastrojourney.co.uk/assets/images/interviews/death-valley-observatories/dvo-observatory-desert-hero.jpg
   - name: referrer
     content: strict-origin-when-cross-origin
-headerHtml: |-
-  <header id="header-main">
-        <div class="logo-container"><a href="/" class="nav-link logo-link" id="logo"><img src="/assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="1408" height="768"></a></div>
-        <button type="button" id="mobile-menu-button" class="mobile-menu-toggle" aria-label="Open navigation menu" aria-controls="mobile-navigation-main" aria-expanded="false">
-          <i class="fas fa-bars" aria-hidden="true"></i>
-        </button>
-        <nav id="navigation-main" aria-label="Primary navigation">
-          <a href="/tools.html" class="nav-link">Tools</a>
-          <a href="/gallery.html" class="nav-link">Gallery</a>
-          <a href="/reviews.html" class="nav-link">Reviews</a>
-          <a href="/useful-resources.html" class="nav-link">Resources</a>
-          <a href="/news.html" class="nav-link">News</a>
-          <a href="/articles.html" class="nav-link">Articles</a>
-          <a href="/affiliate-links.html" class="nav-link">Discounts &amp; Deals</a>
-          <a href="/about.html" class="nav-link">About</a>
-          <a href="/contact.html" class="nav-link">Contact</a>
-          <a href="/index.html#support-oaj" class="nav-link oaj-support-nav"><i class="fa-regular fa-heart" aria-hidden="true"></i> Support us</a>
-        </nav>
-        <nav id="mobile-navigation-main" class="mobile-navigation" aria-label="Mobile primary navigation" aria-hidden="true">
-          <button type="button" id="mobile-menu-close" class="mobile-menu-close" aria-label="Close navigation menu">
-            <i class="fas fa-times" aria-hidden="true"></i>
-          </button>
-          <a href="/tools.html" class="nav-link mobile-nav-link">Tools</a>
-          <a href="/gallery.html" class="nav-link mobile-nav-link">Gallery</a>
-          <a href="/reviews.html" class="nav-link mobile-nav-link">Reviews</a>
-          <a href="/useful-resources.html" class="nav-link mobile-nav-link">Resources</a>
-          <a href="/news.html" class="nav-link mobile-nav-link">News</a>
-          <a href="/articles.html" class="nav-link">Articles</a>
-          <a href="/affiliate-links.html" class="nav-link">Discounts &amp; Deals</a>
-          <a href="/about.html" class="nav-link mobile-nav-link">About</a>
-          <a href="/contact.html" class="nav-link mobile-nav-link">Contact</a>
-          <a href="/index.html#support-oaj" class="nav-link mobile-nav-link oaj-support-nav"><i class="fa-regular fa-heart" aria-hidden="true"></i> Support us</a>
-        </nav>
-      </header>
-beforeHeaderHtml: ""
-footerHtml: <footer class="foot">© Our Astro Journey · Observatory feature <span aria-hidden="true">·</span> <button type="button" class="footer-cookie-settings" data-cookie-settings>Cookie settings</button></footer>
+headerData:
+  attributes:
+    id: header-main
+  logoContainerAttributes:
+    class: logo-container
+  logoLinkAttributes:
+    href: /
+    class: nav-link logo-link
+    id: logo
+  logoImageAttributes:
+    src: /assets/images/branding/logo.png
+    alt: Our Astro Journey home
+    class: logo-img
+    width: "312"
+    height: "170"
+  toggleButtonAttributes:
+    type: button
+    id: mobile-menu-button
+    class: mobile-menu-toggle
+    aria-label: Open navigation menu
+    aria-controls: mobile-navigation-main
+    aria-expanded: "false"
+  toggleIconAttributes:
+    class: fas fa-bars
+    aria-hidden: "true"
+  desktopNavAttributes:
+    id: navigation-main
+    aria-label: Primary navigation
+  desktopLinks:
+    - attributes:
+        href: /tools.html
+        class: nav-link
+      text: Tools
+      iconAttributes: null
+    - attributes:
+        href: /gallery.html
+        class: nav-link
+      text: Gallery
+      iconAttributes: null
+    - attributes:
+        href: /reviews.html
+        class: nav-link
+      text: Reviews
+      iconAttributes: null
+    - attributes:
+        href: /useful-resources.html
+        class: nav-link
+      text: Resources
+      iconAttributes: null
+    - attributes:
+        href: /news.html
+        class: nav-link
+      text: News
+      iconAttributes: null
+    - attributes:
+        href: /articles.html
+        class: nav-link
+      text: Articles
+      iconAttributes: null
+    - attributes:
+        href: /affiliate-links.html
+        class: nav-link
+      text: Discounts & Deals
+      iconAttributes: null
+    - attributes:
+        href: /about.html
+        class: nav-link
+      text: About
+      iconAttributes: null
+    - attributes:
+        href: /contact.html
+        class: nav-link
+      text: Contact
+      iconAttributes: null
+    - attributes:
+        href: /index.html#support-oaj
+        class: nav-link oaj-support-nav
+      text: Support us
+      iconAttributes:
+        class: fa-regular fa-heart
+        aria-hidden: "true"
+  mobileNavAttributes:
+    id: mobile-navigation-main
+    class: mobile-navigation
+    aria-label: Mobile primary navigation
+    aria-hidden: "true"
+  mobileCloseButtonAttributes:
+    type: button
+    id: mobile-menu-close
+    class: mobile-menu-close
+    aria-label: Close navigation menu
+  mobileCloseIconAttributes:
+    class: fas fa-times
+    aria-hidden: "true"
+  mobileLinks:
+    - attributes:
+        href: /tools.html
+        class: nav-link mobile-nav-link
+      text: Tools
+      iconAttributes: null
+    - attributes:
+        href: /gallery.html
+        class: nav-link mobile-nav-link
+      text: Gallery
+      iconAttributes: null
+    - attributes:
+        href: /reviews.html
+        class: nav-link mobile-nav-link
+      text: Reviews
+      iconAttributes: null
+    - attributes:
+        href: /useful-resources.html
+        class: nav-link mobile-nav-link
+      text: Resources
+      iconAttributes: null
+    - attributes:
+        href: /news.html
+        class: nav-link mobile-nav-link
+      text: News
+      iconAttributes: null
+    - attributes:
+        href: /articles.html
+        class: nav-link
+      text: Articles
+      iconAttributes: null
+    - attributes:
+        href: /affiliate-links.html
+        class: nav-link
+      text: Discounts & Deals
+      iconAttributes: null
+    - attributes:
+        href: /about.html
+        class: nav-link mobile-nav-link
+      text: About
+      iconAttributes: null
+    - attributes:
+        href: /contact.html
+        class: nav-link mobile-nav-link
+      text: Contact
+      iconAttributes: null
+    - attributes:
+        href: /index.html#support-oaj
+        class: nav-link mobile-nav-link oaj-support-nav
+      text: Support us
+      iconAttributes:
+        class: fa-regular fa-heart
+        aria-hidden: "true"
+  backdropAttributes: null
+beforeHeaderData:
+  notice: null
+  spacerAttributes: null
+  skipLink: null
+footerData:
+  type: inline
+  attributes:
+    class: foot
+  inlineParts:
+    - type: text
+      text: "© Our Astro Journey · Observatory feature "
+    - type: span
+      attributes:
+        aria-hidden: "true"
+      text: ·
+    - type: text
+      text: " "
+    - type: button
+      attributes:
+        type: button
+        class: footer-cookie-settings
+        data-cookie-settings: true
+      text: Cookie settings
 bodyEndHtml: <script>document.querySelector("[data-cookie-settings]").addEventListener("click", function () { if (window.OAJCookiePreferences) window.OAJCookiePreferences.show(); });</script><script src="/assets/js/main.js?v=20261123-legalfix"></script><script>document.addEventListener('click',function(event){var link=event.target.closest('a[data-dvo-link]');if(!link||window.__OAJ_ANALYTICS_DISABLED__!==false||!window.OAJCookiePreferences||window.OAJCookiePreferences.get()!=='granted'||typeof window.gtag!=='function')return;window.gtag('event','dvo_outbound_click',{link_url:link.href,link_text:link.textContent,link_position:link.dataset.dvoLink});});</script>
-headExtrasHtml: "<link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/reviews/entries/death-valley-observatories-interview.html\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Inside Death Valley Observatories: Remote Astronomy in Nevada\",\"description\":\"A feature on Death Valley Observatories, its remote telescope hosting and rentals, dark skies and science projects.\",\"datePublished\":\"2026-11-21\",\"dateModified\":\"2026-11-29\",\"inLanguage\":\"en-GB\",\"mainEntityOfPage\":\"https://ourastrojourney.co.uk/reviews/entries/death-valley-observatories-interview.html\",\"author\":{\"@type\":\"Organization\",\"name\":\"Our Astro Journey\",\"url\":\"https://ourastrojourney.co.uk/\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"Our Astro Journey\",\"url\":\"https://ourastrojourney.co.uk/\"},\"image\":[\"https://ourastrojourney.co.uk/assets/images/interviews/death-valley-observatories/dvo-observatory-desert-hero.jpg\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Remote observatory\"},{\"@type\":\"Thing\",\"name\":\"Astrophotography\"},{\"@type\":\"Thing\",\"name\":\"Citizen science\"}]}</script><link rel=\"icon\" href=\"../../assets/images/branding/favicon-32x32.png\"><link rel=\"stylesheet\" href=\"../../assets/css/reset.css\"><link rel=\"stylesheet\" href=\"/assets/css/styles.css?v=20260919-legal1\"><link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\"><style>\n:root{color-scheme:dark}body{background:#070c17;color:#edf2fa;font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.8}a{color:#95d9ff}.draft-bar{background:#18324b;color:#e2f5ff;text-align:center;padding:.6rem 1rem;font-size:.82rem;letter-spacing:.08em;font-weight:700}.top{max-width:1120px;margin:auto;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}.top img{width:118px;height:auto}.top span{color:#aab8c9;font-size:.9rem}.hero{padding:6rem 1.5rem 5rem;text-align:center;background:radial-gradient(ellipse at 50% 20%,#203b5b 0%,#101c30 43%,#070c17 82%);border-bottom:1px solid #29405b}.eyebrow{color:#9acaff;text-transform:uppercase;letter-spacing:.22em;font-size:.75rem;font-weight:700}.hero h1{font-size:clamp(2.3rem,6vw,5.1rem);line-height:1.1;max-width:950px;margin:1.3rem auto;font-weight:800;letter-spacing:-.035em}.deck{font-size:clamp(1.05rem,2vw,1.4rem);color:#c1cbd8;max-width:780px;margin:1.2rem auto}.byline{font-size:.88rem;color:#a9b9cd;margin-top:2rem}.story{max-width:820px;padding:2rem 1.5rem 6rem;margin:auto}.intro{font-size:1.2rem;color:#e2eaf6;border-left:3px solid #7cbcff;padding-left:1.3rem;margin:2.5rem 0 5rem}.story-section{padding:3rem 0;border-top:1px solid #2a3b50}.chapter-number{font-size:.78rem;letter-spacing:.2em;color:#88bbf3;font-weight:700}.story-section h2{font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.25;margin:1rem 0 1.5rem;color:#fff}.story-section p{font-size:1.05rem;color:#cbd5e3;margin:1.3rem 0}.story-section blockquote{font-size:clamp(1.3rem,2.8vw,1.8rem);font-weight:650;line-height:1.5;color:#d9efff;margin:2.4rem 0;padding:1.2rem 0 1.2rem 1.5rem;border-left:3px solid #6ab4f5}.image-note,.review-note{background:#111f31;border:1px solid #36516b;border-radius:12px;padding:1.2rem;color:#d4e2f2;font-size:.94rem;margin:2rem 0}.review-note h2{margin:0 0 .6rem;font-size:1.15rem}.review-note p{margin:.6rem 0}.foot{padding:2rem;text-align:center;border-top:1px solid #28384b;color:#a3b2c5;font-size:.88rem}@media(max-width:650px){.hero{padding:4rem 1.1rem}.story{padding:1.5rem 1.1rem 4rem}.top img{width:95px}}\n.dvo-photo{margin:2rem 0 3rem}.dvo-photo img{display:block;width:100%;height:auto;border-radius:12px}.dvo-photo figcaption{font-size:.83rem;color:#9faec2;margin-top:.6rem;line-height:1.5}.hero-photo{max-width:1100px;margin:-2rem auto 3rem;padding:0 1.5rem}.hero-photo img{width:100%;height:auto;display:block;border-radius:14px}.hero-photo figcaption{font-size:.82rem;color:#a8b9cb;margin:.6rem 0}.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.photo-pair .dvo-photo{margin:1rem 0}.photo-pair img{height:340px;object-fit:cover}@media(max-width:650px){.photo-pair{grid-template-columns:1fr}.photo-pair img{height:auto}}.dvo-actions{display:flex;flex-wrap:wrap;gap:.8rem}.dvo-action{display:inline-block;padding:.75rem 1rem;border:1px solid #7cbcff;border-radius:8px;background:#18324b;color:#edf2fa;font-weight:650;text-decoration:none}.dvo-action:hover,.dvo-action:focus-visible{background:#294b6c;text-decoration:underline}</style><script src=\"/assets/js/analytics-control.js?v=20261123-fix2\" defer></script>"
+headExtrasHtml: "<link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/reviews/entries/death-valley-observatories-interview.html\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Inside Death Valley Observatories: Remote Astronomy in Nevada\",\"description\":\"A feature on Death Valley Observatories, its remote telescope hosting and rentals, dark skies and science projects.\",\"datePublished\":\"2026-11-21\",\"dateModified\":\"2026-11-29\",\"inLanguage\":\"en-GB\",\"mainEntityOfPage\":\"https://ourastrojourney.co.uk/reviews/entries/death-valley-observatories-interview.html\",\"author\":{\"@type\":\"Organization\",\"name\":\"Our Astro Journey\",\"url\":\"https://ourastrojourney.co.uk/\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"Our Astro Journey\",\"url\":\"https://ourastrojourney.co.uk/\"},\"image\":[\"https://ourastrojourney.co.uk/assets/images/interviews/death-valley-observatories/dvo-observatory-desert-hero.jpg\"],\"about\":[{\"@type\":\"Thing\",\"name\":\"Remote observatory\"},{\"@type\":\"Thing\",\"name\":\"Astrophotography\"},{\"@type\":\"Thing\",\"name\":\"Citizen science\"}]}</script><link rel=\"icon\" href=\"../../assets/images/branding/favicon-32x32.png\">\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin>\n<link rel=\"stylesheet\" href=\"../../assets/css/reset.css\"><link rel=\"stylesheet\" href=\"/assets/css/styles.css?v=20260919-legal1\">\n  <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap\"><link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\"><style>\n:root{color-scheme:dark}body{background:#070c17;color:#edf2fa;font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.8}a{color:#95d9ff}.draft-bar{background:#18324b;color:#e2f5ff;text-align:center;padding:.6rem 1rem;font-size:.82rem;letter-spacing:.08em;font-weight:700}.top{max-width:1120px;margin:auto;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}.top img{width:118px;height:auto}.top span{color:#aab8c9;font-size:.9rem}.hero{padding:6rem 1.5rem 5rem;text-align:center;background:radial-gradient(ellipse at 50% 20%,#203b5b 0%,#101c30 43%,#070c17 82%);border-bottom:1px solid #29405b}.eyebrow{color:#9acaff;text-transform:uppercase;letter-spacing:.22em;font-size:.75rem;font-weight:700}.hero h1{font-size:clamp(2.3rem,6vw,5.1rem);line-height:1.1;max-width:950px;margin:1.3rem auto;font-weight:800;letter-spacing:-.035em}.deck{font-size:clamp(1.05rem,2vw,1.4rem);color:#c1cbd8;max-width:780px;margin:1.2rem auto}.byline{font-size:.88rem;color:#a9b9cd;margin-top:2rem}.story{max-width:820px;padding:2rem 1.5rem 6rem;margin:auto}.intro{font-size:1.2rem;color:#e2eaf6;border-left:3px solid #7cbcff;padding-left:1.3rem;margin:2.5rem 0 5rem}.story-section{padding:3rem 0;border-top:1px solid #2a3b50}.chapter-number{font-size:.78rem;letter-spacing:.2em;color:#88bbf3;font-weight:700}.story-section h2{font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.25;margin:1rem 0 1.5rem;color:#fff}.story-section p{font-size:1.05rem;color:#cbd5e3;margin:1.3rem 0}.story-section blockquote{font-size:clamp(1.3rem,2.8vw,1.8rem);font-weight:650;line-height:1.5;color:#d9efff;margin:2.4rem 0;padding:1.2rem 0 1.2rem 1.5rem;border-left:3px solid #6ab4f5}.image-note,.review-note{background:#111f31;border:1px solid #36516b;border-radius:12px;padding:1.2rem;color:#d4e2f2;font-size:.94rem;margin:2rem 0}.review-note h2{margin:0 0 .6rem;font-size:1.15rem}.review-note p{margin:.6rem 0}.foot{padding:2rem;text-align:center;border-top:1px solid #28384b;color:#a3b2c5;font-size:.88rem}@media(max-width:650px){.hero{padding:4rem 1.1rem}.story{padding:1.5rem 1.1rem 4rem}.top img{width:95px}}\n.dvo-photo{margin:2rem 0 3rem}.dvo-photo img{display:block;width:100%;height:auto;border-radius:12px}.dvo-photo figcaption{font-size:.83rem;color:#9faec2;margin-top:.6rem;line-height:1.5}.hero-photo{max-width:1100px;margin:-2rem auto 3rem;padding:0 1.5rem}.hero-photo img{width:100%;height:auto;display:block;border-radius:14px}.hero-photo figcaption{font-size:.82rem;color:#a8b9cb;margin:.6rem 0}.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.photo-pair .dvo-photo{margin:1rem 0}.photo-pair img{height:340px;object-fit:cover}@media(max-width:650px){.photo-pair{grid-template-columns:1fr}.photo-pair img{height:auto}}.dvo-actions{display:flex;flex-wrap:wrap;gap:.8rem}.dvo-action{display:inline-block;padding:.75rem 1rem;border:1px solid #7cbcff;border-radius:8px;background:#18324b;color:#edf2fa;font-weight:650;text-decoration:none}.dvo-action:hover,.dvo-action:focus-visible{background:#294b6c;text-decoration:underline}</style><script src=\"/assets/js/analytics-control.js?v=20261123-fix2\" defer></script>"
 ---
 <main><div class="hero"><div class="eyebrow">Our Astro Journey · Observatory conversations</div><h1>Inside Death Valley Observatories</h1><p class="deck">How three astronomy enthusiasts built a remote observing facility in the Nevada desert, and why its future could reach beyond astrophotography.</p><p class="byline">A feature based on conversations with the Death Valley Observatories team · Our Astro Journey · November 2026</p></div><figure class="dvo-photo hero-photo"><img src="../../assets/images/interviews/death-valley-observatories/dvo-observatory-desert-hero.jpg" width="1536" height="864" alt="The observatory buildings beneath the mountains of western Nevada" fetchpriority="high" loading="eager" decoding="async"><figcaption>The observatory buildings beneath the mountains of western Nevada · Photo: Death Valley Observatories</figcaption></figure><article class="story"><p class="intro">What does it take to build an observatory in one of America's remote desert regions? We spoke to the team behind <a href="https://deathvalleyobservatories.com/" target="_blank" rel="noopener" data-dvo-link="intro">Death Valley Observatories (DVO)</a> about their search for dark skies, hosting other people's telescopes, the rise of remote rentals and the possibility of amateur astronomy contributing to real science.</p><figure class="dvo-photo "><img src="../../assets/images/interviews/death-valley-observatories/dvo-observatory-aerial-site.jpg" width="864" height="1536" alt="Aerial view of the remote observatory site" loading="lazy" decoding="async"><figcaption>Aerial view of the remote observatory site · Photo: Death Valley Observatories</figcaption></figure><section class="story-section" id="chapter-1"><div class="chapter-number">01 / 09</div><h2>From a passion to an observatory</h2><p>DVO began with a question: could three astronomy enthusiasts make a living from their passion? Juan, Nico and Marcelo spent their first year testing the business case, then more than a year travelling across the United States to find the right skies. Rather than build near home, they carried a 12-inch telescope, a CEM120 mount and a sky quality meter, around 80 kg of equipment, to prospective locations. They compared their measurements with historical cloud, wind and humidity data. The search led to western Nevada, near the mountains separating Amargosa Valley and Death Valley. The observatory takes its name from that proximity. For readers comparing sky quality at home, our <a href="../../dark-skies.html">dark-sky guide</a> explains the practical difference darker locations can make.</p><blockquote>“Purchasing that land was the turning point. There was no going back, and we began construction of our first observatory.”</blockquote><p>Building at a remote site brought practical difficulties: contractors, electricity, water, automation, customer systems and even choosing a name and logo. That isolation has been both a major logistical challenge and one of the site's greatest advantages.</p></section>
 <figure class="dvo-photo "><img src="../../assets/images/interviews/death-valley-observatories/dvo-nevada-mountain-landscape.jpg" width="1536" height="397" alt="The wide desert valley and surrounding mountains" loading="lazy" decoding="async"><figcaption>The wide desert valley and surrounding mountains · Photo: Death Valley Observatories</figcaption></figure><section class="story-section" id="chapter-2"><div class="chapter-number">02 / 09</div><h2>What is actually there?</h2><p>At the time of the interview, DVO reported around 90 installed telescopes and another 25 awaiting installation in its second observatory. A waiting list was already open for the third. Equipment ranges from Seestar smart telescopes and 135 mm camera lenses to 60–150 mm refractors, Newtonians up to 12 inches, 10- and 14.5-inch iDKs and a 24-inch PlaneWave L600.</p><blockquote>“We don't want to become too large and compromise the quality of our service.”</blockquote><p>The observatory is run by its three owners, Juan, Nico and Marcelo, alongside two employees, Francisco and Indrajit. Together, the team provides day-and-night on-site coverage for preventative maintenance, support requests and improvements. The roofs remain closed when weather presents a risk, and DVO reports that the buildings are designed to withstand winds of 250 km/h. Customers arrange their own equipment insurance because DVO does not provide it.</p></section>

@@ -46,69 +46,249 @@ meta:
     content: "#050812"
   - name: google-site-verification
     content: dpjt1n2T9-E4MhPQJ5DMY9DRUibkKm5IDaVuImVNBQY
-headerHtml: |-
-  <header id="header-main">
-        <div class="logo-container"><a href="./" class="nav-link logo-link" id="logo"><img src="./assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="1408" height="768"></a></div>
-        <button type="button" id="mobile-menu-button" class="mobile-menu-toggle" aria-label="Open navigation menu" aria-controls="mobile-navigation-main" aria-expanded="false">
-          <i class="fas fa-bars" aria-hidden="true"></i>
-        </button>
-        <nav id="navigation-main" aria-label="Primary navigation">
-          <a href="./tools.html" class="nav-link">Tools</a>
-          <a href="./gallery.html" class="nav-link">Gallery</a>
-          <a href="./reviews.html" class="nav-link">Reviews</a>
-          <a href="./useful-resources.html" class="nav-link">Resources</a>
-          <a href="./news.html" class="nav-link">News</a>
-          <a href="./articles.html" class="nav-link">Articles</a>
-          <a href="./affiliate-links.html" class="nav-link">Discounts &amp; Deals</a>
-          <a href="./about.html" class="nav-link">About</a>
-          <a href="./contact.html" class="nav-link">Contact</a>
-          <a href="#support-oaj" class="nav-link oaj-support-nav"><i class="fa-regular fa-heart" aria-hidden="true"></i> Support us</a>
-        </nav>
-        <nav id="mobile-navigation-main" class="mobile-navigation" aria-label="Mobile primary navigation" aria-hidden="true">
-          <button type="button" id="mobile-menu-close" class="mobile-menu-close" aria-label="Close navigation menu">
-            <i class="fas fa-times" aria-hidden="true"></i>
-          </button>
-          <a href="./tools.html" class="nav-link mobile-nav-link">Tools</a>
-          <a href="./gallery.html" class="nav-link mobile-nav-link">Gallery</a>
-          <a href="./reviews.html" class="nav-link mobile-nav-link">Reviews</a>
-          <a href="./useful-resources.html" class="nav-link mobile-nav-link">Resources</a>
-          <a href="./news.html" class="nav-link mobile-nav-link">News</a>
-          <a href="./articles.html" class="nav-link">Articles</a>
-          <a href="./affiliate-links.html" class="nav-link">Discounts &amp; Deals</a>
-          <a href="./about.html" class="nav-link mobile-nav-link">About</a>
-          <a href="./contact.html" class="nav-link mobile-nav-link">Contact</a>
-          <a href="#support-oaj" class="nav-link mobile-nav-link oaj-support-nav"><i class="fa-regular fa-heart" aria-hidden="true"></i> Support us</a>
-        </nav>
-      </header><div id="mobile-nav-backdrop" class="mobile-nav-backdrop" aria-hidden="true"></div>
-beforeHeaderHtml: "
-
-  \    <a class=\"skip-link\" href=\"#page-main\">Skip to main content</a>
-
-  \    "
-footerHtml: |-
-  <footer>
-        <div class="footer-content">
-          <div class="social-container">
-            <p class="footer-heading">Connect With Us</p>
-            <div class="social-links">
-              <a href="https://www.instagram.com/our.astro.journey" target="_blank" rel="noopener noreferrer" aria-label="Our Astro Journey on Instagram"><i class="fa-brands fa-instagram"></i></a>
-              <a href="https://www.threads.net/our.astro.journey" target="_blank" rel="noopener noreferrer" aria-label="Our Astro Journey on Threads"><i class="fa-brands fa-threads"></i></a>
-              <a href="https://www.tiktok.com/@ourastrojourney" target="_blank" rel="noopener noreferrer" aria-label="Our Astro Journey on TikTok"><i class="fa-brands fa-tiktok"></i></a>
-              <a href="https://www.youtube.com/@OurAstroJourneyYT" target="_blank" rel="noopener noreferrer" aria-label="Our Astro Journey on YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
-              <a href="https://www.youtube.com/@OurAstroJourneyYT" target="_blank" rel="noopener noreferrer" aria-label="Our Astro Journey on YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
-            </div>
-          </div>
-          <nav class="footer-legal" aria-label="Legal">
-            <a href="./privacy.html">Privacy</a>
-            <a href="./terms.html">Terms</a>
-            <a href="https://ko-fi.com/urastrojourney" target="_blank" rel="noopener noreferrer" data-oaj-support>Support OAJ</a>
-            <button type="button" class="footer-cookie-settings" data-cookie-settings>Cookie settings</button>
-          </nav>
-          <div class="copyright-container">
-            <p>&copy; 2026 Matt Brambley | OurAstroJourney</p>
-          </div>
-        </div>
-      </footer>
+headerData:
+  attributes:
+    id: header-main
+  logoContainerAttributes:
+    class: logo-container
+  logoLinkAttributes:
+    href: ./
+    class: nav-link logo-link
+    id: logo
+  logoImageAttributes:
+    src: ./assets/images/branding/logo.png
+    alt: Our Astro Journey home
+    class: logo-img
+    width: "312"
+    height: "170"
+  toggleButtonAttributes:
+    type: button
+    id: mobile-menu-button
+    class: mobile-menu-toggle
+    aria-label: Open navigation menu
+    aria-controls: mobile-navigation-main
+    aria-expanded: "false"
+  toggleIconAttributes:
+    class: fas fa-bars
+    aria-hidden: "true"
+  desktopNavAttributes:
+    id: navigation-main
+    aria-label: Primary navigation
+  desktopLinks:
+    - attributes:
+        href: ./tools.html
+        class: nav-link
+      text: Tools
+      iconAttributes: null
+    - attributes:
+        href: ./gallery.html
+        class: nav-link
+      text: Gallery
+      iconAttributes: null
+    - attributes:
+        href: ./reviews.html
+        class: nav-link
+      text: Reviews
+      iconAttributes: null
+    - attributes:
+        href: ./useful-resources.html
+        class: nav-link
+      text: Resources
+      iconAttributes: null
+    - attributes:
+        href: ./news.html
+        class: nav-link
+      text: News
+      iconAttributes: null
+    - attributes:
+        href: ./articles.html
+        class: nav-link
+      text: Articles
+      iconAttributes: null
+    - attributes:
+        href: ./affiliate-links.html
+        class: nav-link
+      text: Discounts & Deals
+      iconAttributes: null
+    - attributes:
+        href: ./about.html
+        class: nav-link
+      text: About
+      iconAttributes: null
+    - attributes:
+        href: ./contact.html
+        class: nav-link
+      text: Contact
+      iconAttributes: null
+    - attributes:
+        href: "#support-oaj"
+        class: nav-link oaj-support-nav
+      text: Support us
+      iconAttributes:
+        class: fa-regular fa-heart
+        aria-hidden: "true"
+  mobileNavAttributes:
+    id: mobile-navigation-main
+    class: mobile-navigation
+    aria-label: Mobile primary navigation
+    aria-hidden: "true"
+  mobileCloseButtonAttributes:
+    type: button
+    id: mobile-menu-close
+    class: mobile-menu-close
+    aria-label: Close navigation menu
+  mobileCloseIconAttributes:
+    class: fas fa-times
+    aria-hidden: "true"
+  mobileLinks:
+    - attributes:
+        href: ./tools.html
+        class: nav-link mobile-nav-link
+      text: Tools
+      iconAttributes: null
+    - attributes:
+        href: ./gallery.html
+        class: nav-link mobile-nav-link
+      text: Gallery
+      iconAttributes: null
+    - attributes:
+        href: ./reviews.html
+        class: nav-link mobile-nav-link
+      text: Reviews
+      iconAttributes: null
+    - attributes:
+        href: ./useful-resources.html
+        class: nav-link mobile-nav-link
+      text: Resources
+      iconAttributes: null
+    - attributes:
+        href: ./news.html
+        class: nav-link mobile-nav-link
+      text: News
+      iconAttributes: null
+    - attributes:
+        href: ./articles.html
+        class: nav-link
+      text: Articles
+      iconAttributes: null
+    - attributes:
+        href: ./affiliate-links.html
+        class: nav-link
+      text: Discounts & Deals
+      iconAttributes: null
+    - attributes:
+        href: ./about.html
+        class: nav-link mobile-nav-link
+      text: About
+      iconAttributes: null
+    - attributes:
+        href: ./contact.html
+        class: nav-link mobile-nav-link
+      text: Contact
+      iconAttributes: null
+    - attributes:
+        href: "#support-oaj"
+        class: nav-link mobile-nav-link oaj-support-nav
+      text: Support us
+      iconAttributes:
+        class: fa-regular fa-heart
+        aria-hidden: "true"
+  backdropAttributes:
+    id: mobile-nav-backdrop
+    class: mobile-nav-backdrop
+    aria-hidden: "true"
+beforeHeaderData:
+  notice: null
+  spacerAttributes: null
+  skipLink:
+    attributes:
+      class: skip-link
+      href: "#page-main"
+    text: Skip to main content
+footerData:
+  type: standard
+  attributes: {}
+  footerContentAttributes:
+    class: footer-content
+  socialContainerAttributes:
+    class: social-container
+  headingAttributes:
+    class: footer-heading
+  headingText: Connect With Us
+  socialLinksContainerAttributes:
+    class: social-links
+  socialLinks:
+    - attributes:
+        href: https://www.instagram.com/our.astro.journey
+        target: _blank
+        rel: noopener noreferrer
+        aria-label: Our Astro Journey on Instagram
+      text: ""
+      iconAttributes:
+        class: fa-brands fa-instagram
+    - attributes:
+        href: https://www.threads.net/our.astro.journey
+        target: _blank
+        rel: noopener noreferrer
+        aria-label: Our Astro Journey on Threads
+      text: ""
+      iconAttributes:
+        class: fa-brands fa-threads
+    - attributes:
+        href: https://www.tiktok.com/@ourastrojourney
+        target: _blank
+        rel: noopener noreferrer
+        aria-label: Our Astro Journey on TikTok
+      text: ""
+      iconAttributes:
+        class: fa-brands fa-tiktok
+    - attributes:
+        href: https://www.youtube.com/@OurAstroJourneyYT
+        target: _blank
+        rel: noopener noreferrer
+        aria-label: Our Astro Journey on YouTube
+      text: ""
+      iconAttributes:
+        class: fa-brands fa-youtube
+        aria-hidden: "true"
+    - attributes:
+        href: https://www.youtube.com/@OurAstroJourneyYT
+        target: _blank
+        rel: noopener noreferrer
+        aria-label: Our Astro Journey on YouTube
+      text: ""
+      iconAttributes:
+        class: fa-brands fa-youtube
+        aria-hidden: "true"
+  legalNavAttributes:
+    class: footer-legal
+    aria-label: Legal
+  legalLinks:
+    - attributes:
+        href: ./privacy.html
+      text: Privacy
+      iconAttributes: null
+    - attributes:
+        href: ./terms.html
+      text: Terms
+      iconAttributes: null
+    - attributes:
+        href: https://ko-fi.com/urastrojourney
+        target: _blank
+        rel: noopener noreferrer
+        data-oaj-support: true
+      text: Support OAJ
+      iconAttributes: null
+  cookieButtonAttributes:
+    type: button
+    class: footer-cookie-settings
+    data-cookie-settings: true
+  cookieButtonText: Cookie settings
+  copyrightContainerAttributes:
+    class: copyright-container
+  copyrightParagraphAttributes: {}
+  copyrightText: © 2026 Matt Brambley | OurAstroJourney
+  inlineParts: []
 bodyEndHtml: "
 
 
@@ -121,12 +301,16 @@ bodyEndHtml: "
   \    <script src=\"./assets/js/support.js?v=20261006-1\"></script>
 
   \  "
-headExtrasHtml: "\n\n\n\n  <!-- Primary Meta Tags -->\n\n\n\n\n  <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/\" />\n  <script>\n    if (window.location.pathname === '/index.html') {\n      window.location.replace('/' + window.location.search + window.location.hash);\n    }\n  </script>\n  <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\">\n\n  <!-- Open Graph / Facebook -->\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  <link rel=\"alternate\" hreflang=\"en-GB\" href=\"https://ourastrojourney.co.uk/\">\n\n\n\n  <!-- Favicon -->\n  <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\">\n  <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"./assets/images/branding/favicon-16x16.png\">\n  <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./assets/images/branding/apple-touch-icon.png\">\n\n  <!-- Stylesheets -->\n  <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\">\n  <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n  <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260919-legal1\" />\n  <link rel=\"stylesheet\" href=\"./assets/css/support.css?v=20261013-2\" />\n\n  <!-- Google Analytics -->\n  <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\"></script>\n\n  <!-- Schema.org structured data -->\n  <script type=\"application/ld+json\">\n  {\n    \"@context\": \"https://schema.org\",\n    \"@graph\": [\n      {\n        \"@type\": \"Organization\",\n        \"@id\": \"https://ourastrojourney.co.uk/#organization\",\n        \"name\": \"Our Astro Journey\",\n        \"url\": \"https://ourastrojourney.co.uk/\",\n        \"logo\": \"https://ourastrojourney.co.uk/assets/images/branding/logo.png\",\n        \"sameAs\": [\n          \"https://www.instagram.com/our.astro.journey\",\n          \"https://www.threads.net/our.astro.journey\"\n        ]\n      },\n      {\n        \"@type\": \"WebSite\",\n        \"@id\": \"https://ourastrojourney.co.uk/#website\",\n        \"url\": \"https://ourastrojourney.co.uk/\",\n        \"name\": \"Our Astro Journey\",\n        \"description\": \"A beginner-friendly astronomy and astrophotography site with smart telescope guides, moon and deep-sky learning, weather planning, and solar eclipse resources.\",\n        \"publisher\": {\n          \"@id\": \"https://ourastrojourney.co.uk/#organization\"\n        },\n        \"creator\": {\n          \"@id\": \"https://ourastrojourney.co.uk/#person\"\n        },\n        \"inLanguage\": \"en-GB\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"@id\": \"https://ourastrojourney.co.uk/#person\",\n        \"name\": \"Matt Brambley\",\n        \"url\": \"https://ourastrojourney.co.uk/\"\n      },\n      {\n        \"@type\": \"Blog\",\n        \"@id\": \"https://ourastrojourney.co.uk/#blog\",\n        \"name\": \"Our Astro Journey\",\n        \"description\": \"Beginner astrophotography content covering moon photography, nebula and galaxy imaging, weather planning, dark sky locations, astronomy resources, and solar eclipse safety.\",\n        \"url\": \"https://ourastrojourney.co.uk/\",\n        \"author\": {\n          \"@id\": \"https://ourastrojourney.co.uk/#person\"\n        },\n        \"inLanguage\": \"en-GB\"\n      },\n      {\n        \"@type\": \"ItemList\",\n        \"@id\": \"https://ourastrojourney.co.uk/#latest-updates\",\n        \"name\": \"Latest site updates\",\n        \"itemListOrder\": \"https://schema.org/ItemListOrderDescending\",\n        \"numberOfItems\": 3,\n        \"itemListElement\": [\n          {\n            \"@type\": \"ListItem\",\n            \"position\": 1,\n            \"url\": \"https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html\",\n            \"name\": \"Hubble & JWST Image Data Downloader\"\n          },\n          {\n            \"@type\": \"ListItem\",\n            \"position\": 2,\n            \"url\": \"https://ourastrojourney.co.uk/start-here.html\",\n            \"name\": \"Start Here and beginner learning pages\"\n          },\n          {\n            \"@type\": \"ListItem\",\n            \"position\": 3,\n            \"url\": \"https://ourastrojourney.co.uk/beginner-learning-path.html\",\n            \"name\": \"Beginner astronomy learning path\"\n          }\n        ]\n      }\n    ]\n  }\n  </script>"
+headExtrasHtml: "\n\n\n\n  <!-- Primary Meta Tags -->\n\n\n\n\n  <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/\" />\n  <script>\n    if (window.location.pathname === '/index.html') {\n      window.location.replace('/' + window.location.search + window.location.hash);\n    }\n  </script>\n  <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\">\n\n  <!-- Open Graph / Facebook -->\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  <link rel=\"alternate\" hreflang=\"en-GB\" href=\"https://ourastrojourney.co.uk/\">\n\n\n\n  <!-- Favicon -->\n  <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\">\n  <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"./assets/images/branding/favicon-16x16.png\">\n  <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./assets/images/branding/apple-touch-icon.png\">\n\n  <link rel=\"preload\" as=\"image\" type=\"image/avif\" href=\"./assets/images/branding/hero-ing-640.avif\" imagesrcset=\"./assets/images/branding/hero-ing-640.avif 640w, ./assets/images/branding/hero-ing-1040.avif 1040w\" imagesizes=\"(max-width: 600px) min(90vw, 420px), 520px\" fetchpriority=\"high\">\n  <!-- Stylesheets -->\n\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin>\n<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\">\n  <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n  <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260919-legal1\" />\n  <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap\">\n  <link rel=\"stylesheet\" href=\"./assets/css/support.css?v=20261013-2\" />\n\n  <!-- Google Analytics -->\n  <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\" defer></script>\n\n  <!-- Schema.org structured data -->\n  <script type=\"application/ld+json\">\n  {\n    \"@context\": \"https://schema.org\",\n    \"@graph\": [\n      {\n        \"@type\": \"Organization\",\n        \"@id\": \"https://ourastrojourney.co.uk/#organization\",\n        \"name\": \"Our Astro Journey\",\n        \"url\": \"https://ourastrojourney.co.uk/\",\n        \"logo\": \"https://ourastrojourney.co.uk/assets/images/branding/logo.png\",\n        \"sameAs\": [\n          \"https://www.instagram.com/our.astro.journey\",\n          \"https://www.threads.net/our.astro.journey\"\n        ]\n      },\n      {\n        \"@type\": \"WebSite\",\n        \"@id\": \"https://ourastrojourney.co.uk/#website\",\n        \"url\": \"https://ourastrojourney.co.uk/\",\n        \"name\": \"Our Astro Journey\",\n        \"description\": \"A beginner-friendly astronomy and astrophotography site with smart telescope guides, moon and deep-sky learning, weather planning, and solar eclipse resources.\",\n        \"publisher\": {\n          \"@id\": \"https://ourastrojourney.co.uk/#organization\"\n        },\n        \"creator\": {\n          \"@id\": \"https://ourastrojourney.co.uk/#person\"\n        },\n        \"inLanguage\": \"en-GB\"\n      },\n      {\n        \"@type\": \"Person\",\n        \"@id\": \"https://ourastrojourney.co.uk/#person\",\n        \"name\": \"Matt Brambley\",\n        \"url\": \"https://ourastrojourney.co.uk/\"\n      },\n      {\n        \"@type\": \"Blog\",\n        \"@id\": \"https://ourastrojourney.co.uk/#blog\",\n        \"name\": \"Our Astro Journey\",\n        \"description\": \"Beginner astrophotography content covering moon photography, nebula and galaxy imaging, weather planning, dark sky locations, astronomy resources, and solar eclipse safety.\",\n        \"url\": \"https://ourastrojourney.co.uk/\",\n        \"author\": {\n          \"@id\": \"https://ourastrojourney.co.uk/#person\"\n        },\n        \"inLanguage\": \"en-GB\"\n      },\n      {\n        \"@type\": \"ItemList\",\n        \"@id\": \"https://ourastrojourney.co.uk/#latest-updates\",\n        \"name\": \"Latest site updates\",\n        \"itemListOrder\": \"https://schema.org/ItemListOrderDescending\",\n        \"numberOfItems\": 3,\n        \"itemListElement\": [\n          {\n            \"@type\": \"ListItem\",\n            \"position\": 1,\n            \"url\": \"https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html\",\n            \"name\": \"Hubble & JWST Image Data Downloader\"\n          },\n          {\n            \"@type\": \"ListItem\",\n            \"position\": 2,\n            \"url\": \"https://ourastrojourney.co.uk/start-here.html\",\n            \"name\": \"Start Here and beginner learning pages\"\n          },\n          {\n            \"@type\": \"ListItem\",\n            \"position\": 3,\n            \"url\": \"https://ourastrojourney.co.uk/beginner-learning-path.html\",\n            \"name\": \"Beginner astronomy learning path\"\n          }\n        ]\n      }\n    ]\n  }\n  </script>"
 ---
 <main id="page-main" role="main">
       <section id="section-cta">
         <div class="cta-container">
-          <img src="./assets/images/branding/hero-ing.jpg" alt="Night sky starfield background" class="cta-img" width="2400" height="1559">
+          <picture>
+            <source type="image/avif" srcset="./assets/images/branding/hero-ing-640.avif 640w, ./assets/images/branding/hero-ing-1040.avif 1040w" sizes="(max-width: 600px) min(90vw, 420px), 520px">
+            <source type="image/webp" srcset="./assets/images/branding/hero-ing-640.webp 640w, ./assets/images/branding/hero-ing-1040.webp 1040w" sizes="(max-width: 600px) min(90vw, 420px), 520px">
+            <img src="./assets/images/branding/hero-ing.jpg" alt="Night sky starfield background" class="cta-img" width="2400" height="1559" fetchpriority="high" decoding="async">
+          </picture>
           <h1 id="cta-heading">Beginner Astrophotography in the UK</h1>
           <h2 id="cta-subheading">Follow our astro journey as we learn moon photography, deep-sky imaging, weather planning, and dark sky exploration.</h2>
           <div class="hero-actions">

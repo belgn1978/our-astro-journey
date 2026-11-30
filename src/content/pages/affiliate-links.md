@@ -39,58 +39,208 @@ meta:
     content: Night sky background from Our Astro Journey
   - name: theme-color
     content: "#050812"
-headerHtml: |-
-  <header id="header-main">
-        <div class="logo-container"><a href="./" class="nav-link logo-link" id="logo"><img src="./assets/images/affiliate-optimized/oaj-logo.webp" alt="Our Astro Journey home" class="logo-img" width="336" height="183"></a></div>
-        <button type="button" id="mobile-menu-button" class="mobile-menu-toggle" aria-label="Open navigation menu" aria-controls="mobile-navigation-main" aria-expanded="false">
-          <i class="fas fa-bars" aria-hidden="true"></i>
-        </button>
-        <nav id="navigation-main" aria-label="Primary navigation">
-          <a href="./tools.html" class="nav-link">Tools</a>
-          <a href="./gallery.html" class="nav-link">Gallery</a>
-          <a href="./reviews.html" class="nav-link">Reviews</a>
-          <a href="./useful-resources.html" class="nav-link" aria-current="true">Resources</a>
-          <a href="./news.html" class="nav-link">News</a>
-          <a href="./articles.html" class="nav-link">Articles</a>
-          <a href="./affiliate-links.html" class="nav-link">Discounts &amp; Deals</a>
-          <a href="./about.html" class="nav-link">About</a>
-          <a href="./contact.html" class="nav-link">Contact</a>
-        </nav>
-        <nav id="mobile-navigation-main" class="mobile-navigation" aria-label="Mobile primary navigation" aria-hidden="true">
-          <button type="button" id="mobile-menu-close" class="mobile-menu-close" aria-label="Close navigation menu"><i class="fas fa-times" aria-hidden="true"></i></button>
-          <a href="./tools.html" class="nav-link mobile-nav-link">Tools</a>
-          <a href="./gallery.html" class="nav-link mobile-nav-link">Gallery</a>
-          <a href="./reviews.html" class="nav-link mobile-nav-link">Reviews</a>
-          <a href="./useful-resources.html" class="nav-link mobile-nav-link" aria-current="true">Resources</a>
-          <a href="./news.html" class="nav-link mobile-nav-link">News</a>
-          <a href="./articles.html" class="nav-link">Articles</a>
-          <a href="./affiliate-links.html" class="nav-link">Discounts &amp; Deals</a>
-          <a href="./about.html" class="nav-link mobile-nav-link">About</a>
-          <a href="./contact.html" class="nav-link mobile-nav-link">Contact</a>
-        </nav>
-      </header><div id="mobile-nav-backdrop" class="mobile-nav-backdrop" aria-hidden="true"></div>
-beforeHeaderHtml: "
-
-  \    <a class=\"skip-link\" href=\"#page-main\">Skip to main content</a>
-
-  \    "
-footerHtml: |-
-  <footer>
-        <div class="footer-content">
-          <div class="social-container">
-            <p class="footer-heading">Connect With Us</p>
-            <div class="social-links">
-              <a href="https://www.instagram.com/our.astro.journey" target="_blank" rel="noopener noreferrer" aria-label="Our Astro Journey on Instagram"><i class="fa-brands fa-instagram"></i></a>
-              <a href="https://www.threads.net/our.astro.journey" target="_blank" rel="noopener noreferrer" aria-label="Our Astro Journey on Threads"><i class="fa-brands fa-threads"></i></a>
-              <a href="https://www.tiktok.com/@ourastrojourney" target="_blank" rel="noopener noreferrer" aria-label="Our Astro Journey on TikTok"><i class="fa-brands fa-tiktok"></i></a>
-              <a href="https://www.youtube.com/@OurAstroJourneyYT" target="_blank" rel="noopener noreferrer" aria-label="Our Astro Journey on YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
-            </div>
-          </div>
-          <div class="copyright-container">
-            <p>&copy; 2026 Matt Brambley | OurAstroJourney</p>
-          </div>
-        </div>
-      </footer>
+headerData:
+  attributes:
+    id: header-main
+  logoContainerAttributes:
+    class: logo-container
+  logoLinkAttributes:
+    href: ./
+    class: nav-link logo-link
+    id: logo
+  logoImageAttributes:
+    src: ./assets/images/affiliate-optimized/oaj-logo.webp
+    alt: Our Astro Journey home
+    class: logo-img
+    width: "336"
+    height: "183"
+  toggleButtonAttributes:
+    type: button
+    id: mobile-menu-button
+    class: mobile-menu-toggle
+    aria-label: Open navigation menu
+    aria-controls: mobile-navigation-main
+    aria-expanded: "false"
+  toggleIconAttributes:
+    class: fas fa-bars
+    aria-hidden: "true"
+  desktopNavAttributes:
+    id: navigation-main
+    aria-label: Primary navigation
+  desktopLinks:
+    - attributes:
+        href: ./tools.html
+        class: nav-link
+      text: Tools
+      iconAttributes: null
+    - attributes:
+        href: ./gallery.html
+        class: nav-link
+      text: Gallery
+      iconAttributes: null
+    - attributes:
+        href: ./reviews.html
+        class: nav-link
+      text: Reviews
+      iconAttributes: null
+    - attributes:
+        href: ./useful-resources.html
+        class: nav-link
+        aria-current: "true"
+      text: Resources
+      iconAttributes: null
+    - attributes:
+        href: ./news.html
+        class: nav-link
+      text: News
+      iconAttributes: null
+    - attributes:
+        href: ./articles.html
+        class: nav-link
+      text: Articles
+      iconAttributes: null
+    - attributes:
+        href: ./affiliate-links.html
+        class: nav-link
+      text: Discounts & Deals
+      iconAttributes: null
+    - attributes:
+        href: ./about.html
+        class: nav-link
+      text: About
+      iconAttributes: null
+    - attributes:
+        href: ./contact.html
+        class: nav-link
+      text: Contact
+      iconAttributes: null
+  mobileNavAttributes:
+    id: mobile-navigation-main
+    class: mobile-navigation
+    aria-label: Mobile primary navigation
+    aria-hidden: "true"
+  mobileCloseButtonAttributes:
+    type: button
+    id: mobile-menu-close
+    class: mobile-menu-close
+    aria-label: Close navigation menu
+  mobileCloseIconAttributes:
+    class: fas fa-times
+    aria-hidden: "true"
+  mobileLinks:
+    - attributes:
+        href: ./tools.html
+        class: nav-link mobile-nav-link
+      text: Tools
+      iconAttributes: null
+    - attributes:
+        href: ./gallery.html
+        class: nav-link mobile-nav-link
+      text: Gallery
+      iconAttributes: null
+    - attributes:
+        href: ./reviews.html
+        class: nav-link mobile-nav-link
+      text: Reviews
+      iconAttributes: null
+    - attributes:
+        href: ./useful-resources.html
+        class: nav-link mobile-nav-link
+        aria-current: "true"
+      text: Resources
+      iconAttributes: null
+    - attributes:
+        href: ./news.html
+        class: nav-link mobile-nav-link
+      text: News
+      iconAttributes: null
+    - attributes:
+        href: ./articles.html
+        class: nav-link
+      text: Articles
+      iconAttributes: null
+    - attributes:
+        href: ./affiliate-links.html
+        class: nav-link
+      text: Discounts & Deals
+      iconAttributes: null
+    - attributes:
+        href: ./about.html
+        class: nav-link mobile-nav-link
+      text: About
+      iconAttributes: null
+    - attributes:
+        href: ./contact.html
+        class: nav-link mobile-nav-link
+      text: Contact
+      iconAttributes: null
+  backdropAttributes:
+    id: mobile-nav-backdrop
+    class: mobile-nav-backdrop
+    aria-hidden: "true"
+beforeHeaderData:
+  notice: null
+  spacerAttributes: null
+  skipLink:
+    attributes:
+      class: skip-link
+      href: "#page-main"
+    text: Skip to main content
+footerData:
+  type: standard
+  attributes: {}
+  footerContentAttributes:
+    class: footer-content
+  socialContainerAttributes:
+    class: social-container
+  headingAttributes:
+    class: footer-heading
+  headingText: Connect With Us
+  socialLinksContainerAttributes:
+    class: social-links
+  socialLinks:
+    - attributes:
+        href: https://www.instagram.com/our.astro.journey
+        target: _blank
+        rel: noopener noreferrer
+        aria-label: Our Astro Journey on Instagram
+      text: ""
+      iconAttributes:
+        class: fa-brands fa-instagram
+    - attributes:
+        href: https://www.threads.net/our.astro.journey
+        target: _blank
+        rel: noopener noreferrer
+        aria-label: Our Astro Journey on Threads
+      text: ""
+      iconAttributes:
+        class: fa-brands fa-threads
+    - attributes:
+        href: https://www.tiktok.com/@ourastrojourney
+        target: _blank
+        rel: noopener noreferrer
+        aria-label: Our Astro Journey on TikTok
+      text: ""
+      iconAttributes:
+        class: fa-brands fa-tiktok
+    - attributes:
+        href: https://www.youtube.com/@OurAstroJourneyYT
+        target: _blank
+        rel: noopener noreferrer
+        aria-label: Our Astro Journey on YouTube
+      text: ""
+      iconAttributes:
+        class: fa-brands fa-youtube
+        aria-hidden: "true"
+  legalNavAttributes: null
+  legalLinks: []
+  cookieButtonAttributes: null
+  cookieButtonText: ""
+  copyrightContainerAttributes:
+    class: copyright-container
+  copyrightParagraphAttributes: {}
+  copyrightText: © 2026 Matt Brambley | OurAstroJourney
+  inlineParts: []
 bodyEndHtml: "
 
 
@@ -101,7 +251,7 @@ bodyEndHtml: "
   \    <script src=\"./assets/js/affiliate-copy.js?v=20261129-1\" defer></script>
 
   \  "
-headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/affiliate-links.html\" />\n    <link rel=\"alternate\" hreflang=\"en-GB\" href=\"https://ourastrojourney.co.uk/affiliate-links.html\" />\n\n\n\n\n\n\n\n\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"./assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\" />\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260924-subnav-dark1\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/affiliate.css?v=20261006-1\" />\n    <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\"></script>\n    <script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n      \"@type\": \"WebPage\",\n      \"name\": \"Astronomy Discount Codes and Telescope Offers\",\n      \"url\": \"https://ourastrojourney.co.uk/affiliate-links.html\",\n      \"description\": \"Verified reader discounts and referral rewards for astronomy equipment, plus disclosed affiliate shopping links.\",\n      \"inLanguage\": \"en-GB\"\n    },\n    {\n      \"@type\": \"ItemList\",\n      \"name\": \"Our Astro Journey reader discounts and referral rewards\",\n      \"itemListElement\": [\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 1,\n          \"name\": \"DWARFLAB OAJ5 automatic reader discount\",\n          \"url\": \"https://www.awin1.com/cread.php?awinmid=55609&awinaffid=2992179&clickref=oaj_discounts&ued=https%3A%2F%2Fwww.dwarflab.com%2Fdiscount%2FOAJ5%3Faff%3D510\"\n        },\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 2,\n          \"name\": \"Seestar $20 referral reward (registration and eligibility required)\",\n          \"url\": \"https://lnk.rise-ai.com/bhh7JkFpRyk61gs\"\n        },\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 3,\n          \"name\": \"Move Shoot Move 5% reader discount through tracked link\",\n          \"url\": \"https://www.moveshootmove.com/?aff=735\"\n        }\n      ]\n    },\n    {\n      \"@type\": \"ItemList\",\n      \"name\": \"Standard astronomy and astrophotography affiliate shopping links\",\n      \"itemListElement\": [\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 1,\n          \"name\": \"Clifton Cameras affiliate shopping link; no exclusive reader discount\",\n          \"url\": \"https://www.awin1.com/cread.php?awinmid=25687&awinaffid=2992179&clickref=oaj_partners_clifton&ued=https%3A%2F%2Fwww.cliftoncameras.co.uk%2F\"\n        },\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 2,\n          \"name\": \"Unistellar affiliate shopping link; no exclusive reader discount\",\n          \"url\": \"https://www.awin1.com/cread.php?awinmid=62307&awinaffid=2992179&clickref=oaj_click&ued=https%3A%2F%2Fwww.unistellar.com%2Fen-uk%2F%3Futm_source%3Dgoogle%26utm_medium%3Dcpc%26utm_campaign%3Dflash2025%26utm_term%26utm_content%3Duk%26tw_source%3Dgoogle%26tw_adid%3D635522946883%26tw_campaign%3D13753661182%26tw_kwdid%3Dkwd-341208693770%26gad_source%3D1%26gad_campaignid%3D13753661182%26gclid%3DCj0KCQjw6ObWBhDDARIsAFdfcUg11nk-c2KpnQvRhBa8ziGPEZFn-3cq3LldfO8gVSA9FLBDO8Curq4aAjhjEALw_wcB\"\n        }\n      ]\n    },\n    {\n      \"@type\": \"BreadcrumbList\",\n      \"itemListElement\": [\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 1,\n          \"name\": \"Home\",\n          \"item\": \"https://ourastrojourney.co.uk/\"\n        },\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 2,\n          \"name\": \"Discounts and Affiliate Links\",\n          \"item\": \"https://ourastrojourney.co.uk/affiliate-links.html\"\n        }\n      ]\n    }\n  ]\n}\n</script>\n\n    <style>\n      .oaj-partner-section{padding:1.5rem 0 2rem}.oaj-partner-logo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;margin-top:1.25rem}.oaj-partner-logo-card{min-height:135px;padding:1.25rem .8rem;border:1px solid rgba(180,190,220,.3);border-radius:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.9rem;text-decoration:none;text-align:center;transition:transform .2s,border-color .2s}.oaj-partner-logo-card:hover,.oaj-partner-logo-card:focus-visible{transform:translateY(-3px);border-color:#8ba9e8}.oaj-partner-wordmark{font-size:clamp(.9rem,2vw,1.4rem);font-weight:850;letter-spacing:.035em;line-height:1.3}.oaj-partner-offer{font-size:.88rem;font-weight:600}.oaj-partner-dwarflab{background:#12161a;color:#fff}.oaj-partner-zwo{background:#12161a;color:#fff}.oaj-partner-msm{background:#e9ecef;color:#15191e}.oaj-partner-dwarflab .oaj-partner-offer{color:#b9f18a}.oaj-partner-zwo .oaj-partner-offer{color:#f2f4f8}.oaj-partner-msm .oaj-partner-offer{color:#414851}.oaj-partner-clifton{background:#fff;color:#72777b}.oaj-partner-clifton .oaj-partner-wordmark{font-weight:500;letter-spacing:-.045em}.oaj-clifton-mark{font-weight:800;font-size:1.45em;color:#42a9ca;margin-right:.2em}.oaj-clifton-blue{color:#42a9ca}.oaj-partner-clifton .oaj-partner-offer{color:#444;font-size:.8rem}@media(max-width:900px) and (min-width:651px){.oaj-partner-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.oaj-partner-logo-grid{grid-template-columns:1fr}.oaj-partner-logo-card{min-height:105px}}\n    .oaj-partner-logo{display:block;width:100%;max-width:205px;height:65px;object-fit:contain;object-position:center}.oaj-partner-logo-card{overflow:hidden}.oaj-partner-clifton .oaj-partner-logo{max-width:215px}.oaj-partner-zwo .oaj-partner-logo{max-width:270px;height:76px}\n    .oaj-partner-unistellar{background:#080a0f;color:#fff}.oaj-partner-unistellar .oaj-partner-wordmark{letter-spacing:.2em;font-size:clamp(.75rem,1.5vw,1.15rem)}.oaj-partner-unistellar .oaj-partner-offer{color:#d6deec}\n    .affiliate-offer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1rem;margin:1.25rem 0}.affiliate-offer-card{min-width:0}.affiliate-offer-card h3{margin-top:.5rem}.affiliate-offer-logo{width:auto;max-width:min(100%,190px);height:54px;object-fit:contain;object-position:left center}.affiliate-code-row{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin:.8rem 0}.affiliate-code{display:inline-block;padding:.55rem .8rem;border:1px dashed currentColor;border-radius:8px;font:700 1.1rem ui-monospace,monospace;letter-spacing:.08em}.copy-code-button{min-height:44px;padding:.55rem .8rem;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}.copy-code-button:focus-visible{outline:3px solid #8ba9e8;outline-offset:3px}.copy-status{min-height:1.4em}.verified-date{font-size:.9rem;opacity:.85}.affiliate-standard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1rem}.affiliate-standard-card{min-width:0}\n    </style>"
+headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/affiliate-links.html\" />\n    <link rel=\"alternate\" hreflang=\"en-GB\" href=\"https://ourastrojourney.co.uk/affiliate-links.html\" />\n\n\n\n\n\n\n\n\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"./assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\" />\n\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin>\n<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260924-subnav-dark1\" />\n  <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap\">\n    <link rel=\"stylesheet\" href=\"./assets/css/affiliate.css?v=20261006-1\" />\n    <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\" defer></script>\n    <script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\n      \"@type\": \"WebPage\",\n      \"name\": \"Astronomy Discount Codes and Telescope Offers\",\n      \"url\": \"https://ourastrojourney.co.uk/affiliate-links.html\",\n      \"description\": \"Verified reader discounts and referral rewards for astronomy equipment, plus disclosed affiliate shopping links.\",\n      \"inLanguage\": \"en-GB\"\n    },\n    {\n      \"@type\": \"ItemList\",\n      \"name\": \"Our Astro Journey reader discounts and referral rewards\",\n      \"itemListElement\": [\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 1,\n          \"name\": \"DWARFLAB OAJ5 automatic reader discount\",\n          \"url\": \"https://www.awin1.com/cread.php?awinmid=55609&awinaffid=2992179&clickref=oaj_discounts&ued=https%3A%2F%2Fwww.dwarflab.com%2Fdiscount%2FOAJ5%3Faff%3D510\"\n        },\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 2,\n          \"name\": \"Seestar $20 referral reward (registration and eligibility required)\",\n          \"url\": \"https://lnk.rise-ai.com/bhh7JkFpRyk61gs\"\n        },\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 3,\n          \"name\": \"Move Shoot Move 5% reader discount through tracked link\",\n          \"url\": \"https://www.moveshootmove.com/?aff=735\"\n        }\n      ]\n    },\n    {\n      \"@type\": \"ItemList\",\n      \"name\": \"Standard astronomy and astrophotography affiliate shopping links\",\n      \"itemListElement\": [\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 1,\n          \"name\": \"Clifton Cameras affiliate shopping link; no exclusive reader discount\",\n          \"url\": \"https://www.awin1.com/cread.php?awinmid=25687&awinaffid=2992179&clickref=oaj_partners_clifton&ued=https%3A%2F%2Fwww.cliftoncameras.co.uk%2F\"\n        },\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 2,\n          \"name\": \"Unistellar affiliate shopping link; no exclusive reader discount\",\n          \"url\": \"https://www.awin1.com/cread.php?awinmid=62307&awinaffid=2992179&clickref=oaj_click&ued=https%3A%2F%2Fwww.unistellar.com%2Fen-uk%2F%3Futm_source%3Dgoogle%26utm_medium%3Dcpc%26utm_campaign%3Dflash2025%26utm_term%26utm_content%3Duk%26tw_source%3Dgoogle%26tw_adid%3D635522946883%26tw_campaign%3D13753661182%26tw_kwdid%3Dkwd-341208693770%26gad_source%3D1%26gad_campaignid%3D13753661182%26gclid%3DCj0KCQjw6ObWBhDDARIsAFdfcUg11nk-c2KpnQvRhBa8ziGPEZFn-3cq3LldfO8gVSA9FLBDO8Curq4aAjhjEALw_wcB\"\n        }\n      ]\n    },\n    {\n      \"@type\": \"BreadcrumbList\",\n      \"itemListElement\": [\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 1,\n          \"name\": \"Home\",\n          \"item\": \"https://ourastrojourney.co.uk/\"\n        },\n        {\n          \"@type\": \"ListItem\",\n          \"position\": 2,\n          \"name\": \"Discounts and Affiliate Links\",\n          \"item\": \"https://ourastrojourney.co.uk/affiliate-links.html\"\n        }\n      ]\n    }\n  ]\n}\n</script>\n\n    <style>\n      .oaj-partner-section{padding:1.5rem 0 2rem}.oaj-partner-logo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;margin-top:1.25rem}.oaj-partner-logo-card{min-height:135px;padding:1.25rem .8rem;border:1px solid rgba(180,190,220,.3);border-radius:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.9rem;text-decoration:none;text-align:center;transition:transform .2s,border-color .2s}.oaj-partner-logo-card:hover,.oaj-partner-logo-card:focus-visible{transform:translateY(-3px);border-color:#8ba9e8}.oaj-partner-wordmark{font-size:clamp(.9rem,2vw,1.4rem);font-weight:850;letter-spacing:.035em;line-height:1.3}.oaj-partner-offer{font-size:.88rem;font-weight:600}.oaj-partner-dwarflab{background:#12161a;color:#fff}.oaj-partner-zwo{background:#12161a;color:#fff}.oaj-partner-msm{background:#e9ecef;color:#15191e}.oaj-partner-dwarflab .oaj-partner-offer{color:#b9f18a}.oaj-partner-zwo .oaj-partner-offer{color:#f2f4f8}.oaj-partner-msm .oaj-partner-offer{color:#414851}.oaj-partner-clifton{background:#fff;color:#72777b}.oaj-partner-clifton .oaj-partner-wordmark{font-weight:500;letter-spacing:-.045em}.oaj-clifton-mark{font-weight:800;font-size:1.45em;color:#42a9ca;margin-right:.2em}.oaj-clifton-blue{color:#42a9ca}.oaj-partner-clifton .oaj-partner-offer{color:#444;font-size:.8rem}@media(max-width:900px) and (min-width:651px){.oaj-partner-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.oaj-partner-logo-grid{grid-template-columns:1fr}.oaj-partner-logo-card{min-height:105px}}\n    .oaj-partner-logo{display:block;width:100%;max-width:205px;height:65px;object-fit:contain;object-position:center}.oaj-partner-logo-card{overflow:hidden}.oaj-partner-clifton .oaj-partner-logo{max-width:215px}.oaj-partner-zwo .oaj-partner-logo{max-width:270px;height:76px}\n    .oaj-partner-unistellar{background:#080a0f;color:#fff}.oaj-partner-unistellar .oaj-partner-wordmark{letter-spacing:.2em;font-size:clamp(.75rem,1.5vw,1.15rem)}.oaj-partner-unistellar .oaj-partner-offer{color:#d6deec}\n    .affiliate-offer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1rem;margin:1.25rem 0}.affiliate-offer-card{min-width:0}.affiliate-offer-card h3{margin-top:.5rem}.affiliate-offer-logo{width:auto;max-width:min(100%,190px);height:54px;object-fit:contain;object-position:left center}.affiliate-code-row{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin:.8rem 0}.affiliate-code{display:inline-block;padding:.55rem .8rem;border:1px dashed currentColor;border-radius:8px;font:700 1.1rem ui-monospace,monospace;letter-spacing:.08em}.copy-code-button{min-height:44px;padding:.55rem .8rem;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}.copy-code-button:focus-visible{outline:3px solid #8ba9e8;outline-offset:3px}.copy-status{min-height:1.4em}.verified-date{font-size:.9rem;opacity:.85}.affiliate-standard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1rem}.affiliate-standard-card{min-width:0}\n    </style>"
 ---
 <main id="page-main" role="main">
       <section class="page-hero">

@@ -18,11 +18,14 @@ meta:
     content: This tool has moved. Search and download public Hubble and JWST FITS data from the official MAST archive with beginner-friendly recommendations.
   - http-equiv: refresh
     content: 0; url=https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html
-headerHtml: ""
-beforeHeaderHtml: ""
-footerHtml: ""
+headerData: null
+beforeHeaderData:
+  notice: null
+  spacerAttributes: null
+  skipLink: null
+footerData: null
 bodyEndHtml: ""
-headExtrasHtml: "\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html\" />\n\n    <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260917-nav4\" />\n    <script>\n      window.location.replace('https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html' + window.location.search);\n    </script>\n  <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\" defer></script>"
+headExtrasHtml: "\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html\" />\n\n\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin>\n<link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260917-nav4\" />\n  <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap\">\n    <script>\n      window.location.replace('https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html' + window.location.search);\n    </script>\n  <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\" defer></script>"
 ---
 <a class="skip-link" href="#page-main">Skip to main content</a>
     <main id="page-main" role="main">

@@ -47,58 +47,208 @@ meta:
     content: "Seestar S30 Plus first look: explore its 2K cameras, APO optics, battery, storage and ZWO sample astrophotography, with beginner-friendly explanations."
   - name: twitter:image
     content: https://ourastrojourney.co.uk/assets/images/Seestar-S30-Plus/s30-plus-hero.webp
-headerHtml: |-
-  <header id="header-main">
-        <div class="logo-container"><a href="../../" class="nav-link logo-link" id="logo"><img src="../../assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="1408" height="768"></a></div>
-        <button type="button" id="mobile-menu-button" class="mobile-menu-toggle" aria-label="Open navigation menu" aria-controls="mobile-navigation-main" aria-expanded="false">
-          <i class="fas fa-bars" aria-hidden="true"></i>
-        </button>
-        <nav id="navigation-main" aria-label="Primary navigation">
-          <a href="../../tools.html" class="nav-link">Tools</a>
-          <a href="../../gallery.html" class="nav-link">Gallery</a>
-          <a href="../../reviews.html" class="nav-link" aria-current="true">Reviews</a>
-          <a href="../../useful-resources.html" class="nav-link">Resources</a>
-          <a href="../../news.html" class="nav-link">News</a>
-          <a href="../../articles.html" class="nav-link">Articles</a>
-          <a href="../../affiliate-links.html" class="nav-link">Discounts &amp; Deals</a>
-          <a href="../../about.html" class="nav-link">About</a>
-          <a href="../../contact.html" class="nav-link">Contact</a>
-        </nav>
-        <nav id="mobile-navigation-main" class="mobile-navigation" aria-label="Mobile primary navigation" aria-hidden="true">
-          <button type="button" id="mobile-menu-close" class="mobile-menu-close" aria-label="Close navigation menu"><i class="fas fa-times" aria-hidden="true"></i></button>
-          <a href="../../tools.html" class="nav-link mobile-nav-link">Tools</a>
-          <a href="../../gallery.html" class="nav-link mobile-nav-link">Gallery</a>
-          <a href="../../reviews.html" class="nav-link mobile-nav-link" aria-current="true">Reviews</a>
-          <a href="../../useful-resources.html" class="nav-link mobile-nav-link">Resources</a>
-          <a href="../../news.html" class="nav-link mobile-nav-link">News</a>
-          <a href="../../articles.html" class="nav-link">Articles</a>
-          <a href="../../affiliate-links.html" class="nav-link">Discounts &amp; Deals</a>
-          <a href="../../about.html" class="nav-link mobile-nav-link">About</a>
-          <a href="../../contact.html" class="nav-link mobile-nav-link">Contact</a>
-        </nav>
-      </header><div id="mobile-nav-backdrop" class="mobile-nav-backdrop" aria-hidden="true"></div>
-beforeHeaderHtml: "
-
-  \    <a class=\"skip-link\" href=\"#page-main\">Skip to main content</a>
-
-  \    "
-footerHtml: |-
-  <footer>
-        <div class="footer-content">
-          <div class="social-container">
-            <p class="footer-heading">Connect With Us</p>
-            <div class="social-links">
-              <a href="https://www.instagram.com/our.astro.journey" target="_blank" rel="noopener noreferrer" aria-label="Our Astro Journey on Instagram"><i class="fa-brands fa-instagram"></i></a>
-              <a href="https://www.threads.net/our.astro.journey" target="_blank" rel="noopener noreferrer" aria-label="Our Astro Journey on Threads"><i class="fa-brands fa-threads"></i></a>
-              <a href="https://www.tiktok.com/@ourastrojourney" target="_blank" rel="noopener noreferrer" aria-label="Our Astro Journey on TikTok"><i class="fa-brands fa-tiktok"></i></a>
-              <a href="https://www.youtube.com/@OurAstroJourneyYT" target="_blank" rel="noopener noreferrer" aria-label="Our Astro Journey on YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
-            </div>
-          </div>
-          <div class="copyright-container">
-            <p>&copy; 2026 Matt Brambley | OurAstroJourney</p>
-          </div>
-        </div>
-      </footer>
+headerData:
+  attributes:
+    id: header-main
+  logoContainerAttributes:
+    class: logo-container
+  logoLinkAttributes:
+    href: ../../
+    class: nav-link logo-link
+    id: logo
+  logoImageAttributes:
+    src: ../../assets/images/branding/logo.png
+    alt: Our Astro Journey home
+    class: logo-img
+    width: "312"
+    height: "170"
+  toggleButtonAttributes:
+    type: button
+    id: mobile-menu-button
+    class: mobile-menu-toggle
+    aria-label: Open navigation menu
+    aria-controls: mobile-navigation-main
+    aria-expanded: "false"
+  toggleIconAttributes:
+    class: fas fa-bars
+    aria-hidden: "true"
+  desktopNavAttributes:
+    id: navigation-main
+    aria-label: Primary navigation
+  desktopLinks:
+    - attributes:
+        href: ../../tools.html
+        class: nav-link
+      text: Tools
+      iconAttributes: null
+    - attributes:
+        href: ../../gallery.html
+        class: nav-link
+      text: Gallery
+      iconAttributes: null
+    - attributes:
+        href: ../../reviews.html
+        class: nav-link
+        aria-current: "true"
+      text: Reviews
+      iconAttributes: null
+    - attributes:
+        href: ../../useful-resources.html
+        class: nav-link
+      text: Resources
+      iconAttributes: null
+    - attributes:
+        href: ../../news.html
+        class: nav-link
+      text: News
+      iconAttributes: null
+    - attributes:
+        href: ../../articles.html
+        class: nav-link
+      text: Articles
+      iconAttributes: null
+    - attributes:
+        href: ../../affiliate-links.html
+        class: nav-link
+      text: Discounts & Deals
+      iconAttributes: null
+    - attributes:
+        href: ../../about.html
+        class: nav-link
+      text: About
+      iconAttributes: null
+    - attributes:
+        href: ../../contact.html
+        class: nav-link
+      text: Contact
+      iconAttributes: null
+  mobileNavAttributes:
+    id: mobile-navigation-main
+    class: mobile-navigation
+    aria-label: Mobile primary navigation
+    aria-hidden: "true"
+  mobileCloseButtonAttributes:
+    type: button
+    id: mobile-menu-close
+    class: mobile-menu-close
+    aria-label: Close navigation menu
+  mobileCloseIconAttributes:
+    class: fas fa-times
+    aria-hidden: "true"
+  mobileLinks:
+    - attributes:
+        href: ../../tools.html
+        class: nav-link mobile-nav-link
+      text: Tools
+      iconAttributes: null
+    - attributes:
+        href: ../../gallery.html
+        class: nav-link mobile-nav-link
+      text: Gallery
+      iconAttributes: null
+    - attributes:
+        href: ../../reviews.html
+        class: nav-link mobile-nav-link
+        aria-current: "true"
+      text: Reviews
+      iconAttributes: null
+    - attributes:
+        href: ../../useful-resources.html
+        class: nav-link mobile-nav-link
+      text: Resources
+      iconAttributes: null
+    - attributes:
+        href: ../../news.html
+        class: nav-link mobile-nav-link
+      text: News
+      iconAttributes: null
+    - attributes:
+        href: ../../articles.html
+        class: nav-link
+      text: Articles
+      iconAttributes: null
+    - attributes:
+        href: ../../affiliate-links.html
+        class: nav-link
+      text: Discounts & Deals
+      iconAttributes: null
+    - attributes:
+        href: ../../about.html
+        class: nav-link mobile-nav-link
+      text: About
+      iconAttributes: null
+    - attributes:
+        href: ../../contact.html
+        class: nav-link mobile-nav-link
+      text: Contact
+      iconAttributes: null
+  backdropAttributes:
+    id: mobile-nav-backdrop
+    class: mobile-nav-backdrop
+    aria-hidden: "true"
+beforeHeaderData:
+  notice: null
+  spacerAttributes: null
+  skipLink:
+    attributes:
+      class: skip-link
+      href: "#page-main"
+    text: Skip to main content
+footerData:
+  type: standard
+  attributes: {}
+  footerContentAttributes:
+    class: footer-content
+  socialContainerAttributes:
+    class: social-container
+  headingAttributes:
+    class: footer-heading
+  headingText: Connect With Us
+  socialLinksContainerAttributes:
+    class: social-links
+  socialLinks:
+    - attributes:
+        href: https://www.instagram.com/our.astro.journey
+        target: _blank
+        rel: noopener noreferrer
+        aria-label: Our Astro Journey on Instagram
+      text: ""
+      iconAttributes:
+        class: fa-brands fa-instagram
+    - attributes:
+        href: https://www.threads.net/our.astro.journey
+        target: _blank
+        rel: noopener noreferrer
+        aria-label: Our Astro Journey on Threads
+      text: ""
+      iconAttributes:
+        class: fa-brands fa-threads
+    - attributes:
+        href: https://www.tiktok.com/@ourastrojourney
+        target: _blank
+        rel: noopener noreferrer
+        aria-label: Our Astro Journey on TikTok
+      text: ""
+      iconAttributes:
+        class: fa-brands fa-tiktok
+    - attributes:
+        href: https://www.youtube.com/@OurAstroJourneyYT
+        target: _blank
+        rel: noopener noreferrer
+        aria-label: Our Astro Journey on YouTube
+      text: ""
+      iconAttributes:
+        class: fa-brands fa-youtube
+        aria-hidden: "true"
+  legalNavAttributes: null
+  legalLinks: []
+  cookieButtonAttributes: null
+  cookieButtonText: ""
+  copyrightContainerAttributes:
+    class: copyright-container
+  copyrightParagraphAttributes: {}
+  copyrightText: © 2026 Matt Brambley | OurAstroJourney
+  inlineParts: []
 bodyEndHtml: "
 
 
@@ -107,11 +257,15 @@ bodyEndHtml: "
   \    <script src=\"../../assets/js/affiliate-tracking.js?v=20261006-1\"></script>
 
   \  "
-headExtrasHtml: "\n\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/reviews/entries/seestar-s30-plus-first-look.html\" />\n    <script>\n      if (window.location.pathname.endsWith('/reviews/entries/index.html')) {\n        window.location.replace('/reviews/entries/' + window.location.search + window.location.hash);\n      }\n    </script>\n\n\n\n\n\n\n\n\n\n\n\n\n    <link rel=\"alternate\" hreflang=\"en-GB\" href=\"https://ourastrojourney.co.uk/reviews/entries/seestar-s30-plus-first-look.html\" />\n    <script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https://ourastrojourney.co.uk/reviews/entries/seestar-s30-plus-first-look.html#article\",\"headline\":\"Seestar S30 Plus: First Look & Sample Images\",\"description\":\"Seestar S30 Plus first look: explore its 2K cameras, APO optics, battery, storage and ZWO sample astrophotography, with beginner-friendly explanations.\",\"image\":[\"https://ourastrojourney.co.uk/assets/images/Seestar-S30-Plus/s30-plus-hero.webp\"],\"datePublished\":\"2026-11-18\",\"dateModified\":\"2026-11-29\",\"author\":{\"@type\":\"Person\",\"name\":\"Matt Brambley\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"Our Astro Journey\",\"url\":\"https://ourastrojourney.co.uk/\"},\"mainEntityOfPage\":\"https://ourastrojourney.co.uk/reviews/entries/seestar-s30-plus-first-look.html\",\"inLanguage\":\"en-GB\"},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://ourastrojourney.co.uk/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Reviews\",\"item\":\"https://ourastrojourney.co.uk/reviews.html\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"S30 Plus First Look\",\"item\":\"https://ourastrojourney.co.uk/reviews/entries/seestar-s30-plus-first-look.html\"}]}]}</script>\n\n\n\n<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"../../assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"../../assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"../../assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\" />\n    <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"../../assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"../../assets/css/styles.css?v=20260917-nav4\" />\n    <link rel=\"stylesheet\" href=\"../../assets/css/affiliate.css?v=20261006-1\" />\n    <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\"></script>\n\n\n    <style>\n      /* Compact S30 Plus specification cards on narrow screens only. */\n      @media (max-width: 700px) {\n        .rev-specs .specs-grid {\n          display: grid;\n          grid-template-columns: minmax(0, 1fr);\n          gap: 0.7rem;\n          background: transparent;\n          border: 0;\n          border-radius: 0;\n          overflow: visible;\n          margin-top: 1.1rem;\n        }\n        .rev-specs .spec-row {\n          display: grid;\n          grid-template-columns: minmax(0, 1fr);\n          gap: 0.25rem;\n          padding: 0.8rem 0.95rem;\n          background: rgba(255, 255, 255, 0.055);\n          border: 1px solid rgba(255, 255, 255, 0.14);\n          border-radius: 12px;\n          cursor: auto;\n          min-width: 0;\n        }\n        .rev-specs .spec-name,\n        .rev-specs .spec-what,\n        .rev-specs .spec-meaning {\n          padding: 0;\n          background: transparent;\n          line-height: 1.4;\n          overflow-wrap: anywhere;\n        }\n        .rev-specs .spec-name { font-size: 0.98rem; }\n        .rev-specs .spec-what { font-size: 0.93rem; color: #f0f3fb; }\n        .rev-specs .spec-meaning { font-size: 0.86rem; line-height: 1.45; }\n        .rev-specs .spec-row:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }\n      }\n    </style>"
+headExtrasHtml: "\n\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/reviews/entries/seestar-s30-plus-first-look.html\" />\n    <script>\n      if (window.location.pathname.endsWith('/reviews/entries/index.html')) {\n        window.location.replace('/reviews/entries/' + window.location.search + window.location.hash);\n      }\n    </script>\n\n\n\n\n\n\n\n\n\n\n\n\n    <link rel=\"alternate\" hreflang=\"en-GB\" href=\"https://ourastrojourney.co.uk/reviews/entries/seestar-s30-plus-first-look.html\" />\n    <script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https://ourastrojourney.co.uk/reviews/entries/seestar-s30-plus-first-look.html#article\",\"headline\":\"Seestar S30 Plus: First Look & Sample Images\",\"description\":\"Seestar S30 Plus first look: explore its 2K cameras, APO optics, battery, storage and ZWO sample astrophotography, with beginner-friendly explanations.\",\"image\":[\"https://ourastrojourney.co.uk/assets/images/Seestar-S30-Plus/s30-plus-hero.webp\"],\"datePublished\":\"2026-11-18\",\"dateModified\":\"2026-11-29\",\"author\":{\"@type\":\"Person\",\"name\":\"Matt Brambley\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"Our Astro Journey\",\"url\":\"https://ourastrojourney.co.uk/\"},\"mainEntityOfPage\":\"https://ourastrojourney.co.uk/reviews/entries/seestar-s30-plus-first-look.html\",\"inLanguage\":\"en-GB\"},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://ourastrojourney.co.uk/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Reviews\",\"item\":\"https://ourastrojourney.co.uk/reviews.html\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"S30 Plus First Look\",\"item\":\"https://ourastrojourney.co.uk/reviews/entries/seestar-s30-plus-first-look.html\"}]}]}</script>\n\n\n\n<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"../../assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"../../assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"../../assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\" />\n\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin>\n<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"../../assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"../../assets/css/styles.css?v=20260917-nav4\" />\n  <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap\">\n    <link rel=\"stylesheet\" href=\"../../assets/css/affiliate.css?v=20261006-1\" />\n    <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\" defer></script>\n\n\n    <style>\n      /* Compact S30 Plus specification cards on narrow screens only. */\n      @media (max-width: 700px) {\n        .rev-specs .specs-grid {\n          display: grid;\n          grid-template-columns: minmax(0, 1fr);\n          gap: 0.7rem;\n          background: transparent;\n          border: 0;\n          border-radius: 0;\n          overflow: visible;\n          margin-top: 1.1rem;\n        }\n        .rev-specs .spec-row {\n          display: grid;\n          grid-template-columns: minmax(0, 1fr);\n          gap: 0.25rem;\n          padding: 0.8rem 0.95rem;\n          background: rgba(255, 255, 255, 0.055);\n          border: 1px solid rgba(255, 255, 255, 0.14);\n          border-radius: 12px;\n          cursor: auto;\n          min-width: 0;\n        }\n        .rev-specs .spec-name,\n        .rev-specs .spec-what,\n        .rev-specs .spec-meaning {\n          padding: 0;\n          background: transparent;\n          line-height: 1.4;\n          overflow-wrap: anywhere;\n        }\n        .rev-specs .spec-name { font-size: 0.98rem; }\n        .rev-specs .spec-what { font-size: 0.93rem; color: #f0f3fb; }\n        .rev-specs .spec-meaning { font-size: 0.86rem; line-height: 1.45; }\n        .rev-specs .spec-row:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }\n      }\n    </style>"
 ---
 <main id="page-main" role="main">
 <section class="page-hero rev-hero"><div class="content-wrapper"><h1 class="rev-heading section-heading">Seestar S30 Plus: First Look, Specifications &amp; Sample Images</h1><p class="section-intro">A beginner-friendly look at the Seestar S30 Plus, its published features and sample astrophotography supplied by ZWO.</p></div></section>
-<section class="rev-block"><div class="content-wrapper"><h2 class="rev-subheading section-subheading">Introduction</h2><div class="rev-content"><div class="rev-text"><p>The Seestar S30 Plus is designed to make astronomy and astrophotography accessible without a complicated traditional setup. Here we explore the specifications, features and sample images from ZWO's press materials.</p><p><strong>Disclosure:</strong> This is a first look based on manufacturer information and supplied sample images. We have not physically tested the S30 Plus. Sample images are credited to ZWO and should not be mistaken for our own captures or processing.</p></div><div class="rev-img"><img src="../../assets/images/Seestar-S30-Plus/s30-plus-hero.webp" alt="Seestar S30 Plus product photograph supplied by ZWO" width="1536" height="916" fetchpriority="high" decoding="async"></div></div></div></section>
+<section class="rev-block"><div class="content-wrapper"><h2 class="rev-subheading section-subheading">Introduction</h2><div class="rev-content"><div class="rev-text"><p>The Seestar S30 Plus is designed to make astronomy and astrophotography accessible without a complicated traditional setup. Here we explore the specifications, features and sample images from ZWO's press materials.</p><p><strong>Disclosure:</strong> This is a first look based on manufacturer information and supplied sample images. We have not physically tested the S30 Plus. Sample images are credited to ZWO and should not be mistaken for our own captures or processing.</p></div><div class="rev-img"><picture>
+<source type="image/avif" srcset="../../assets/images/Seestar-S30-Plus/s30-plus-hero-640.avif 640w, ../../assets/images/Seestar-S30-Plus/s30-plus-hero-1040.avif 1040w" sizes="(max-width: 700px) 100vw, min(48vw, 42rem)">
+<source type="image/webp" srcset="../../assets/images/Seestar-S30-Plus/s30-plus-hero-640.webp 640w, ../../assets/images/Seestar-S30-Plus/s30-plus-hero-1040.webp 1040w" sizes="(max-width: 700px) 100vw, min(48vw, 42rem)">
+<img src="../../assets/images/Seestar-S30-Plus/s30-plus-hero.webp" alt="Seestar S30 Plus product photograph supplied by ZWO" width="1536" height="916" loading="lazy" decoding="async">
+</picture></div></div></div></section>
 <section class="rev-specs"><div class="content-wrapper"><h2 class="rev-subheading section-subheading">Specifications and what they mean for beginners</h2><p>Specifications from ZWO's S30 Plus press and reviewer materials, explained for beginners.</p><div class="specs-grid" id="specsGrid"><div class="spec-row"><div class="spec-name">Imaging system</div><div class="spec-what">Separate telephoto and wide-angle cameras</div><div class="spec-meaning">Use the telephoto view for deep-sky objects and the wide-angle view for star fields and nightscapes.</div></div>
 <div class="spec-row"><div class="spec-name">Image resolution</div><div class="spec-what">1440 × 2560 (2K), each camera</div><div class="spec-meaning">Both imaging modes can produce detailed portrait-format images.</div></div>
 <div class="spec-row"><div class="spec-name">Telephoto optics</div><div class="spec-what">Four-element APO with ED glass</div><div class="spec-meaning">Designed to improve colour correction and keep stars looking sharper.</div></div>
