@@ -70,18 +70,20 @@ jobs:
       - name: Start the noindex static server on loopback
         run: |
           set -euo pipefail
-          python3 scripts/staging-server.py --directory preview-artifact/dist --host 127.0.0.1 --port 4173 > /tmp/oaj-preview.log 2>&1 &
+          python3 scripts/staging-server.py --directory preview-artifact/dist --host 127.0.0.1 --port 4173 --basic-auth-file /tmp/oaj-preview-auth > /tmp/oaj-preview.log 2>&1 &
           echo $! > /tmp/oaj-preview.pid
           for attempt in $(seq 1 30); do
             code="$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:4173/ || true)"
-            if [ "$code" = 200 ]; then break; fi
+            if [ "$code" = 401 ]; then break; fi
             sleep 1
           done
-          test "$code" = 200
-          curl --fail --silent -I http://127.0.0.1:4173/ | grep -qi 'X-Robots-Tag: noindex'
-          curl --fail --silent http://127.0.0.1:4173/ | cmp - preview-artifact/dist/index.html
-          curl --fail --silent http://127.0.0.1:4173/robots.txt | grep -q 'Disallow: /'
-          echo 'Local loopback check passed: preview page, noindex header and robots policy verified.'
+          test "$code" = 401
+          credential="$(cat /tmp/oaj-preview-auth)"
+          curl --fail --silent --user "$credential" -I http://127.0.0.1:4173/ | grep -qi 'X-Robots-Tag: noindex'
+          curl --fail --silent --user "$credential" http://127.0.0.1:4173/ | cmp - preview-artifact/dist/index.html
+          curl --fail --silent --user "$credential" http://127.0.0.1:4173/robots.txt | grep -q 'Disallow: /'
+          unset credential
+          echo 'Local loopback check passed: anonymous 401; authenticated page, noindex header and robots policy verified.'
 
       - name: Open a temporary HTTPS tunnel
         id: tunnel
