@@ -83,48 +83,42 @@ jobs:
           curl --fail --silent http://127.0.0.1:4173/robots.txt | grep -q 'Disallow: /'
           echo 'Local loopback check passed: preview page, noindex header and robots policy verified.'
 
-      - name: Open a temporary authenticated HTTPS tunnel
+      - name: Open a temporary HTTPS tunnel
         id: tunnel
         run: |
           set -euo pipefail
-          ssh-keyscan -T 10 -p 443 -t rsa free.pinggy.io > /tmp/pinggy-known-hosts 2>/dev/null
-          fingerprint="$(ssh-keygen -lf /tmp/pinggy-known-hosts -E sha256 | awk 'NR == 1 {print $2}')"
-          echo "Pinggy host key fingerprint received: $fingerprint"
-          test "$fingerprint" = 'SHA256:nFd5rfJMGuZXvfeRzJ/BtT3TfksAxTWMajcrHRcI7AM'
-          echo 'SSH host key matches the provider-published fingerprint.'
-          credential="$(cat /tmp/oaj-preview-auth)"
-          auth_option="b:$credential"
-          printf '::add-mask::%s\n' "$auth_option"
-          ssh -t -p 443 -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/tmp/pinggy-known-hosts \
+          ssh-keyscan -T 10 -t ed25519 localhost.run > /tmp/localhost-run-known-hosts 2>/dev/null
+          fingerprint="$(ssh-keygen -lf /tmp/localhost-run-known-hosts -E sha256 | awk 'NR == 1 {print $2}')"
+          test "$fingerprint" = 'SHA256:pG6qrBxubYfWa1Zadu/V0NUgjEDiBds/7e2xzte/QNM'
+          ssh -T -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/tmp/localhost-run-known-hosts \
             -o ServerAliveInterval=60 -o ServerAliveCountMax=3 \
-            -R0:127.0.0.1:4173 free.pinggy.io "$auth_option" > /tmp/pinggy.log 2>&1 &
-          echo $! > /tmp/pinggy.pid
+            -R 80:127.0.0.1:4173 nokey@localhost.run > /tmp/localhost-run.log 2>&1 &
+          echo $! > /tmp/localhost-run.pid
           url=''
           for attempt in $(seq 1 45); do
-            url="$(grep -Eo 'https://[a-zA-Z0-9.-]+\.pinggy(-free)?\.link' /tmp/pinggy.log | head -1 || true)"
+            url="$(grep -Eo 'https://[a-zA-Z0-9.-]+\.(localhost\.run|app\.lhr\.life)' /tmp/localhost-run.log | head -1 || true)"
             if [ -n "$url" ]; then break; fi
-            if ! kill -0 "$(cat /tmp/pinggy.pid)" 2>/dev/null; then break; fi
+            if ! kill -0 "$(cat /tmp/localhost-run.pid)" 2>/dev/null; then break; fi
             sleep 2
           done
           if [ -z "$url" ]; then
-            echo 'Pinggy did not provide a preview URL.'
-            tail -n 40 /tmp/pinggy.log
+            echo 'localhost.run did not provide a preview URL.'
+            tail -n 25 /tmp/localhost-run.log
             exit 1
           fi
-          code="$(curl --connect-timeout 10 --max-time 30 --silent --output /dev/null --write-out '%{http_code}' "$url/" || true)"
+          code="$(curl --connect-timeout 10 --max-time 20 --silent --output /dev/null --write-out '%{http_code}' "$url/" || true)"
           if [ "$code" != 401 ]; then
-            echo "The public tunnel returned HTTP $code without credentials; expected 401."
-            tail -n 40 /tmp/pinggy.log
+            echo "Anonymous preview response was HTTP $code; expected 401."
             exit 1
           fi
+          credential="$(cat /tmp/oaj-preview-auth)"
           auth_code="$(curl --connect-timeout 10 --max-time 30 --silent --output /tmp/authenticated-preview.html --dump-header /tmp/authenticated-preview-headers --write-out '%{http_code}' --user "$credential" "$url/" || true)"
-          echo "Authenticated tunnel response: HTTP $auth_code."
-          grep -Ei '^(HTTP/|X-Robots-Tag:|Cache-Control:)' /tmp/authenticated-preview-headers || true
-          if [ "$auth_code" != 200 ]; then tail -n 30 /tmp/pinggy.log; exit 1; fi
+          echo "Authenticated preview response: HTTP $auth_code."
+          if [ "$auth_code" != 200 ]; then tail -n 25 /tmp/localhost-run.log; exit 1; fi
           grep -qi 'X-Robots-Tag: noindex' /tmp/authenticated-preview-headers
           cmp /tmp/authenticated-preview.html preview-artifact/dist/index.html
           curl --connect-timeout 10 --max-time 30 --fail --silent --show-error --user "$credential" "$url/robots.txt" | grep -q 'Disallow: /'
-          unset auth_option credential
+          unset credential
           echo "url=$url" >> "$GITHUB_OUTPUT"
           printf '%s\n' "$url" > preview-url.txt
           {
@@ -133,10 +127,8 @@ jobs:
             echo "**Preview URL:** $url"
             echo
             echo 'The preview requires HTTP Basic Auth, expires with this workflow run, sends no analytics and disables tracked affiliate, donation and campaign actions.'
-            echo
-            echo 'Free tunnel browser-screening: the provider may show a one-time interstitial before the Basic Auth prompt.'
           } >> "$GITHUB_STEP_SUMMARY"
-          echo 'Tunnel verification passed: anonymous 401; authenticated page and noindex policy verified.'
+          echo 'Tunnel check passed: anonymous 401; authenticated page, noindex header and robots policy verified.'
 
       - name: Publish the non-secret preview address
         uses: actions/upload-artifact@v4
