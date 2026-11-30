@@ -9,49 +9,34 @@ lang: en-GB
 bodyClass: ""
 bodyAttributes: {}
 meta:
-  - meta: true
-    charset: UTF-8
-  - meta: true
-    name: viewport
+  - charset: UTF-8
+  - name: viewport
     content: width=device-width, initial-scale=1.0
-  - meta: true
-    name: referrer
+  - name: referrer
     content: strict-origin-when-cross-origin
-  - meta: true
-    name: description
+  - name: description
     content: Contact Our Astro Journey for beginner astronomy questions, smart telescope feedback, and equipment review enquiries in plain English.
-  - meta: true
-    name: robots
+  - name: robots
     content: index, follow, max-image-preview:large
-  - meta: true
-    name: author
+  - name: author
     content: Matt Brambley
-  - meta: true
-    property: og:type
+  - property: og:type
     content: website
-  - meta: true
-    property: og:url
+  - property: og:url
     content: https://ourastrojourney.co.uk/contact.html
-  - meta: true
-    property: og:site_name
+  - property: og:site_name
     content: Our Astro Journey
-  - meta: true
-    property: og:locale
+  - property: og:locale
     content: en_GB
-  - meta: true
-    property: og:title
+  - property: og:title
     content: Contact Our Astro Journey | Beginner Astronomy Questions
-  - meta: true
-    property: og:description
+  - property: og:description
     content: Get in touch with beginner astronomy questions, review suggestions, and smart telescope topics for future guides.
-  - meta: true
-    property: og:image
+  - property: og:image
     content: https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg
-  - meta: true
-    property: og:image:alt
+  - property: og:image:alt
     content: Night sky background from Our Astro Journey
-  - meta: true
-    name: theme-color
+  - name: theme-color
     content: "#050812"
 headerHtml: |-
   <header id="header-main">

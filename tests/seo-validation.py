@@ -32,6 +32,7 @@ class Page(HTMLParser):
         self.canonical = []
         self.robots = []
         self.meta_keys = []
+        self.invalid_meta_marker = False
         self.h1 = 0
         self.links = []
         self.images = []
@@ -48,6 +49,7 @@ class Page(HTMLParser):
         elif tag == 'meta' and a.get('name', '').lower() == 'robots':
             self.robots.append(a.get('content', '').lower())
         if tag == 'meta':
+            if 'meta' in a: self.invalid_meta_marker = True
             key = a.get('name', '').lower() or a.get('property', '').lower()
             if key: self.meta_keys.append(key)
         elif tag == 'link' and 'canonical' in a.get('rel', []):
@@ -74,6 +76,7 @@ for f in ROOT.rglob('*.html'):
     page = Page(); page.feed(f.read_text(encoding='utf-8', errors='replace'))
     rel = f.relative_to(ROOT).as_posix(); pages[rel] = page
     noindex = any('noindex' in x for x in page.robots)
+    if page.invalid_meta_marker: errors.append(f'{rel}: invalid meta= tag attribute')
     for field, vals in [('title', page.title), ('description', page.description)]:
         if len(vals) != 1 or not vals[0].strip(): errors.append(f'{rel}: expected exactly one non-empty {field}')
     if len(page.canonical) > 1: errors.append(f'{rel}: multiple canonical tags')

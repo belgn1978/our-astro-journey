@@ -10,49 +10,34 @@ bodyClass: weather-page
 bodyAttributes:
   class: weather-page
 meta:
-  - meta: true
-    charset: UTF-8
-  - meta: true
-    name: viewport
+  - charset: UTF-8
+  - name: viewport
     content: width=device-width, initial-scale=1.0
-  - meta: true
-    name: referrer
+  - name: referrer
     content: strict-origin-when-cross-origin
-  - meta: true
-    name: description
+  - name: description
     content: Check UK astronomy and astrophotography weather before observing. Understand cloud cover, seeing, transparency, wind and dew, with links to local forecasts.
-  - meta: true
-    name: robots
+  - name: robots
     content: index, follow, max-image-preview:large
-  - meta: true
-    name: author
+  - name: author
     content: Matt Brambley
-  - meta: true
-    property: og:type
+  - property: og:type
     content: website
-  - meta: true
-    property: og:url
+  - property: og:url
     content: https://ourastrojourney.co.uk/weather.html
-  - meta: true
-    property: og:site_name
+  - property: og:site_name
     content: Our Astro Journey
-  - meta: true
-    property: og:locale
+  - property: og:locale
     content: en_GB
-  - meta: true
-    property: og:title
+  - property: og:title
     content: Astronomy Weather Forecast UK | Clouds, Seeing & Dew
-  - meta: true
-    property: og:description
+  - property: og:description
     content: Check local cloud cover, seeing, transparency, wind and dew before astrophotography. Search your location for the Clear Outside forecast.
-  - meta: true
-    property: og:image
+  - property: og:image
     content: https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg
-  - meta: true
-    property: og:image:alt
+  - property: og:image:alt
     content: Night sky background from Our Astro Journey
-  - meta: true
-    name: theme-color
+  - name: theme-color
     content: "#050812"
 headerHtml: |-
   <header id="header-main">

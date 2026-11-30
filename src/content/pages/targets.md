@@ -10,22 +10,16 @@ bodyClass: ""
 bodyAttributes:
   data-catalogue-view: categories
 meta:
-  - meta: true
-    charset: UTF-8
-  - meta: true
-    name: viewport
+  - charset: UTF-8
+  - name: viewport
     content: width=device-width, initial-scale=1.0
-  - meta: true
-    name: referrer
+  - name: referrer
     content: strict-origin-when-cross-origin
-  - meta: true
-    name: description
+  - name: description
     content: Explore amateur astrophotography targets by type, difficulty and visibility from your location, with practical integration-time guidance.
-  - meta: true
-    name: author
+  - name: author
     content: Matt Brambley
-  - meta: true
-    name: theme-color
+  - name: theme-color
     content: "#050812"
 headerHtml: |-
   <header id="header-main">

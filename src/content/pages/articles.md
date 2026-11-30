@@ -9,34 +9,24 @@ lang: en-GB
 bodyClass: ""
 bodyAttributes: {}
 meta:
-  - meta: true
-    charset: utf-8
-  - meta: true
-    name: viewport
+  - charset: utf-8
+  - name: viewport
     content: width=device-width,initial-scale=1
-  - meta: true
-    name: description
+  - name: description
     content: Explore original astronomy articles, remote observatory interviews, astrophotography features and the science projects amateur astronomers can support.
-  - meta: true
-    name: robots
+  - name: robots
     content: index,follow,max-image-preview:large
-  - meta: true
-    property: og:type
+  - property: og:type
     content: website
-  - meta: true
-    property: og:site_name
+  - property: og:site_name
     content: Our Astro Journey
-  - meta: true
-    property: og:title
+  - property: og:title
     content: Astronomy Articles & Observatory Features | Our Astro Journey
-  - meta: true
-    property: og:description
+  - property: og:description
     content: Interviews, observatory features and the science behind amateur astronomy.
-  - meta: true
-    property: og:url
+  - property: og:url
     content: https://ourastrojourney.co.uk/articles.html
-  - meta: true
-    property: og:image
+  - property: og:image
     content: https://ourastrojourney.co.uk/assets/images/interviews/death-valley-observatories/dvo-observatory-desert-hero.jpg
 headerHtml: |-
   <header id="header-main">

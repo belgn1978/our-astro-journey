@@ -9,19 +9,14 @@ lang: en-GB
 bodyClass: ""
 bodyAttributes: {}
 meta:
-  - meta: true
-    charset: utf-8
-  - meta: true
-    name: viewport
+  - charset: utf-8
+  - name: viewport
     content: width=device-width,initial-scale=1
-  - meta: true
-    name: robots
+  - name: robots
     content: noindex,nofollow
-  - meta: true
-    name: theme-color
+  - name: theme-color
     content: "#070c1e"
-  - meta: true
-    name: description
+  - name: description
     content: Find Our Astro Journey on social media and explore our beginner-friendly astronomy website.
 headerHtml: ""
 beforeHeaderHtml: ""

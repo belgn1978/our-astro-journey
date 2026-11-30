@@ -9,61 +9,42 @@ lang: en-GB
 bodyClass: ""
 bodyAttributes: {}
 meta:
-  - meta: true
-    charset: UTF-8
-  - meta: true
-    name: viewport
+  - charset: UTF-8
+  - name: viewport
     content: width=device-width, initial-scale=1.0
-  - meta: true
-    name: referrer
+  - name: referrer
     content: strict-origin-when-cross-origin
-  - meta: true
-    name: description
+  - name: description
     content: Beginner astronomy and astrophotography in plain English, with smart telescope guides, honest reviews, planning tools, galleries and practical resources.
-  - meta: true
-    name: author
+  - name: author
     content: Matt Brambley
-  - meta: true
-    name: robots
+  - name: robots
     content: index, follow, max-image-preview:large
-  - meta: true
-    property: og:type
+  - property: og:type
     content: website
-  - meta: true
-    property: og:url
+  - property: og:url
     content: https://ourastrojourney.co.uk/
-  - meta: true
-    property: og:site_name
+  - property: og:site_name
     content: Our Astro Journey
-  - meta: true
-    property: og:locale
+  - property: og:locale
     content: en_GB
-  - meta: true
-    property: og:title
+  - property: og:title
     content: Beginner Astronomy & Smart Telescope Guides | Our Astro Journey
-  - meta: true
-    property: og:description
+  - property: og:description
     content: Beginner astronomy and astrophotography in plain English, with smart telescope guides, honest reviews, planning tools, galleries and practical resources.
-  - meta: true
-    property: og:image
+  - property: og:image
     content: https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg
-  - meta: true
-    property: og:image:secure_url
+  - property: og:image:secure_url
     content: https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg
-  - meta: true
-    property: og:image:alt
+  - property: og:image:alt
     content: Our Astro Journey astrophotography blog hero image showing a night sky scene
-  - meta: true
-    property: og:image:width
+  - property: og:image:width
     content: "1200"
-  - meta: true
-    property: og:image:height
+  - property: og:image:height
     content: "630"
-  - meta: true
-    name: theme-color
+  - name: theme-color
     content: "#050812"
-  - meta: true
-    name: google-site-verification
+  - name: google-site-verification
     content: dpjt1n2T9-E4MhPQJ5DMY9DRUibkKm5IDaVuImVNBQY
 headerHtml: |-
   <header id="header-main">

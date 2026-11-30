@@ -10,46 +10,32 @@ bodyClass: reviews-page
 bodyAttributes:
   class: reviews-page
 meta:
-  - meta: true
-    charset: UTF-8
-  - meta: true
-    name: viewport
+  - charset: UTF-8
+  - name: viewport
     content: width=device-width, initial-scale=1.0
-  - meta: true
-    name: referrer
+  - name: referrer
     content: strict-origin-when-cross-origin
-  - meta: true
-    name: description
+  - name: description
     content: Read honest beginner-friendly astronomy and smart telescope reviews, with practical pros, cons, and setup notes from real UK observing sessions.
-  - meta: true
-    name: robots
+  - name: robots
     content: noindex, follow
-  - meta: true
-    name: author
+  - name: author
     content: Matt Brambley
-  - meta: true
-    http-equiv: refresh
+  - http-equiv: refresh
     content: 0; url=https://ourastrojourney.co.uk/reviews.html
-  - meta: true
-    property: og:type
+  - property: og:type
     content: website
-  - meta: true
-    property: og:url
+  - property: og:url
     content: https://ourastrojourney.co.uk/reviews.html
-  - meta: true
-    property: og:site_name
+  - property: og:site_name
     content: Our Astro Journey
-  - meta: true
-    property: og:locale
+  - property: og:locale
     content: en_GB
-  - meta: true
-    property: og:title
+  - property: og:title
     content: Beginner Telescope Reviews | Smart Telescope Guides
-  - meta: true
-    property: og:description
+  - property: og:description
     content: Read honest beginner-friendly astronomy and smart telescope reviews, with practical pros, cons, and setup notes from real UK observing sessions.
-  - meta: true
-    property: og:image
+  - property: og:image
     content: https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg
 headerHtml: |-
   <header id="header-main">

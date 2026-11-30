@@ -9,55 +9,38 @@ lang: en-GB
 bodyClass: ""
 bodyAttributes: {}
 meta:
-  - meta: true
-    charset: utf-8
-  - meta: true
-    name: viewport
+  - charset: utf-8
+  - name: viewport
     content: width=device-width,initial-scale=1
-  - meta: true
-    name: robots
+  - name: robots
     content: index,follow,max-image-preview:large
-  - meta: true
-    name: description
+  - name: description
     content: "Inside Death Valley Observatories in Nevada: how remote telescope hosting and rentals work, its dark skies, equipment, team and scientific observing projects."
-  - meta: true
-    name: author
+  - name: author
     content: Our Astro Journey
-  - meta: true
-    property: og:type
+  - property: og:type
     content: article
-  - meta: true
-    property: og:site_name
+  - property: og:site_name
     content: Our Astro Journey
-  - meta: true
-    property: og:locale
+  - property: og:locale
     content: en_GB
-  - meta: true
-    property: og:title
+  - property: og:title
     content: Inside Death Valley Observatories | Remote Astronomy in Nevada
-  - meta: true
-    property: og:description
+  - property: og:description
     content: Explore the Nevada observatory hosting remote telescopes, offering rentals and supporting amateur scientific observing.
-  - meta: true
-    property: og:url
+  - property: og:url
     content: https://ourastrojourney.co.uk/reviews/entries/death-valley-observatories-interview.html
-  - meta: true
-    property: og:image
+  - property: og:image
     content: https://ourastrojourney.co.uk/assets/images/interviews/death-valley-observatories/dvo-observatory-desert-hero.jpg
-  - meta: true
-    name: twitter:card
+  - name: twitter:card
     content: summary_large_image
-  - meta: true
-    name: twitter:title
+  - name: twitter:title
     content: Inside Death Valley Observatories | Remote Astronomy in Nevada
-  - meta: true
-    name: twitter:description
+  - name: twitter:description
     content: Remote telescope hosting, rentals, dark skies and scientific observing at a Nevada observatory.
-  - meta: true
-    name: twitter:image
+  - name: twitter:image
     content: https://ourastrojourney.co.uk/assets/images/interviews/death-valley-observatories/dvo-observatory-desert-hero.jpg
-  - meta: true
-    name: referrer
+  - name: referrer
     content: strict-origin-when-cross-origin
 headerHtml: |-
   <header id="header-main">

@@ -9,19 +9,14 @@ lang: en-GB
 bodyClass: ""
 bodyAttributes: {}
 meta:
-  - meta: true
-    charset: UTF-8
-  - meta: true
-    name: viewport
+  - charset: UTF-8
+  - name: viewport
     content: width=device-width, initial-scale=1.0
-  - meta: true
-    name: robots
+  - name: robots
     content: noindex, follow
-  - meta: true
-    name: description
+  - name: description
     content: This tool has moved. Search and download public Hubble and JWST FITS data from the official MAST archive with beginner-friendly recommendations.
-  - meta: true
-    http-equiv: refresh
+  - http-equiv: refresh
     content: 0; url=https://ourastrojourney.co.uk/hubble-jwst-fits-downloader.html
 headerHtml: ""
 beforeHeaderHtml: ""

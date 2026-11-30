@@ -10,58 +10,40 @@ bodyClass: iss-page
 bodyAttributes:
   class: iss-page
 meta:
-  - meta: true
-    charset: UTF-8
-  - meta: true
-    name: viewport
+  - charset: UTF-8
+  - name: viewport
     content: width=device-width, initial-scale=1.0
-  - meta: true
-    name: referrer
+  - name: referrer
     content: strict-origin-when-cross-origin
-  - meta: true
-    name: description
+  - name: description
     content: Find out how to predict an ISS transit across the Sun or Moon. Use location-based transit predictions, centreline guidance, timing and safe photography tips.
-  - meta: true
-    name: robots
+  - name: robots
     content: index, follow, max-image-preview:large
-  - meta: true
-    name: author
+  - name: author
     content: Matt Brambley
-  - meta: true
-    property: og:type
+  - property: og:type
     content: website
-  - meta: true
-    property: og:url
+  - property: og:url
     content: https://ourastrojourney.co.uk/iss-transit-planner.html
-  - meta: true
-    property: og:site_name
+  - property: og:site_name
     content: Our Astro Journey
-  - meta: true
-    property: og:locale
+  - property: og:locale
     content: en_GB
-  - meta: true
-    property: og:title
+  - property: og:title
     content: "ISS Transit Finder: Solar & Lunar Passes | Our Astro Journey"
-  - meta: true
-    property: og:description
+  - property: og:description
     content: Find and plan ISS solar or lunar transits from your location. Get coordinates, timing, centreline tips and beginner photo guidance.
-  - meta: true
-    property: og:image
+  - property: og:image
     content: https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg
-  - meta: true
-    property: og:image:secure_url
+  - property: og:image:secure_url
     content: https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg
-  - meta: true
-    property: og:image:alt
+  - property: og:image:alt
     content: Night sky background from Our Astro Journey
-  - meta: true
-    property: og:image:width
+  - property: og:image:width
     content: "1200"
-  - meta: true
-    property: og:image:height
+  - property: og:image:height
     content: "630"
-  - meta: true
-    name: theme-color
+  - name: theme-color
     content: "#050812"
 headerHtml: |-
   <header id="header-main">

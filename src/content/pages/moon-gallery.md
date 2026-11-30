@@ -9,49 +9,34 @@ lang: en-GB
 bodyClass: ""
 bodyAttributes: {}
 meta:
-  - meta: true
-    charset: UTF-8
-  - meta: true
-    name: viewport
+  - charset: UTF-8
+  - name: viewport
     content: width=device-width, initial-scale=1.0
-  - meta: true
-    name: referrer
+  - name: referrer
     content: strict-origin-when-cross-origin
-  - meta: true
-    name: description
+  - name: description
     content: Explore beginner moon photography examples, including night mode and zoom attempts, with practical context for first-time astrophotography sessions.
-  - meta: true
-    name: robots
+  - name: robots
     content: index, follow, max-image-preview:large
-  - meta: true
-    name: author
+  - name: author
     content: Matt Brambley
-  - meta: true
-    property: og:type
+  - property: og:type
     content: website
-  - meta: true
-    property: og:url
+  - property: og:url
     content: https://ourastrojourney.co.uk/moon-gallery.html
-  - meta: true
-    property: og:site_name
+  - property: og:site_name
     content: Our Astro Journey
-  - meta: true
-    property: og:locale
+  - property: og:locale
     content: en_GB
-  - meta: true
-    property: og:title
+  - property: og:title
     content: Moon Photography Gallery | Beginner Astrophotography
-  - meta: true
-    property: og:description
+  - property: og:description
     content: Explore beginner moon photography examples with practical context for first-time imaging sessions.
-  - meta: true
-    property: og:image
+  - property: og:image
     content: https://ourastrojourney.co.uk/assets/images/gallery/my-pictures/MoonNightModePixel1.jpg
-  - meta: true
-    property: og:image:alt
+  - property: og:image:alt
     content: Moon photography example from a beginner session
-  - meta: true
-    name: theme-color
+  - name: theme-color
     content: "#050812"
 headerHtml: |-
   <header id="header-main">

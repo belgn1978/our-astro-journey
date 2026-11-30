@@ -10,25 +10,18 @@ bodyClass: legal-page
 bodyAttributes:
   class: legal-page
 meta:
-  - meta: true
-    charset: UTF-8
-  - meta: true
-    name: viewport
+  - charset: UTF-8
+  - name: viewport
     content: width=device-width, initial-scale=1.0
-  - meta: true
-    name: referrer
+  - name: referrer
     content: strict-origin-when-cross-origin
-  - meta: true
-    name: description
+  - name: description
     content: Privacy information for Our Astro Journey, including website analytics, contact messages, location-based astronomy tools and connected social accounts.
-  - meta: true
-    name: robots
+  - name: robots
     content: index, follow
-  - meta: true
-    name: author
+  - name: author
     content: Matt Brambley
-  - meta: true
-    name: theme-color
+  - name: theme-color
     content: "#050812"
 headerHtml: |-
   <header id="header-main">

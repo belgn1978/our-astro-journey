@@ -10,19 +10,14 @@ bodyClass: ""
 bodyAttributes:
   data-catalogue-view: listing
 meta:
-  - meta: true
-    charset: UTF-8
-  - meta: true
-    name: viewport
+  - charset: UTF-8
+  - name: viewport
     content: width=device-width, initial-scale=1.0
-  - meta: true
-    name: referrer
+  - name: referrer
     content: strict-origin-when-cross-origin
-  - meta: true
-    name: description
+  - name: description
     content: Filter amateur astrophotography targets by difficulty, visibility, observing type and integration time.
-  - meta: true
-    name: theme-color
+  - name: theme-color
     content: "#050812"
 headerHtml: |-
   <header id="header-main"><div class="logo-container"><a href="./" class="nav-link logo-link" id="logo"><img src="./assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="1408" height="768"></a></div><button type="button" id="mobile-menu-button" class="mobile-menu-toggle" aria-label="Open navigation menu" aria-controls="mobile-navigation-main" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i></button><nav id="navigation-main" aria-label="Primary navigation"><a href="./tools.html" class="nav-link" aria-current="page">Tools</a><a href="./gallery.html" class="nav-link">Gallery</a><a href="./reviews.html" class="nav-link">Reviews</a><a href="./useful-resources.html" class="nav-link">Resources</a><a href="./news.html" class="nav-link">News</a>

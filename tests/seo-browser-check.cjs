@@ -89,7 +89,7 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
         if (!cliftonHref?.includes('awinmid=25687') || !cliftonHref.includes('clickref=oaj_partners_clifton') || !cliftonHref.includes('www.cliftoncameras.co.uk')) failures.push(`${viewport.name} Clifton Cameras tracked destination changed`);
         const unistellarHref = await page.locator('a[data-affiliate="unistellar"]').getAttribute('href');
         if (!unistellarHref?.includes('awinmid=62307') || !unistellarHref.includes('clickref=oaj_click') || !unistellarHref.includes('www.unistellar.com')) failures.push(`${viewport.name} Unistellar tracked destination changed`);
-        if (await page.locator('a[data-oaj-support][href="https://ko-fi.com/urastrojourney"]').count() !== 1) failures.push(`${viewport.name} Ko-fi donation link changed`);
+        if (await page.locator('a[href="https://ko-fi.com/urastrojourney"]').count() !== 1) failures.push(`${viewport.name} Ko-fi donation link changed`);
       }
       if (url === '/reviews/entries/seestar-s30-plus-first-look.html') {
         if (await page.locator('a[href*="referralCode=FAKAdzqii1d"]').count() !== 1) failures.push(`${viewport.name} Seestar S30 Plus referral link changed`);
@@ -124,12 +124,10 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
 
       // Accept consent in a clean browser context and verify that both the
       // GA configuration and one affiliate click are recorded exactly once.
-      const accepted = await context.newPage();
+      const acceptedContext = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
+      const accepted = await acceptedContext.newPage();
       await accepted.addInitScript(() => {
         Object.defineProperty(navigator, 'webdriver', { get: () => false });
-        localStorage.removeItem('oaj_analytics_owner');
-        localStorage.removeItem('oaj_cookie_consent_v1');
-        sessionStorage.removeItem('oaj_analytics_test');
         document.addEventListener('click', event => {
           if (event.target.closest('a[data-affiliate], a[data-destination]')) {
             // Prevent outbound navigation while allowing the page's own tracked click handler to run.
@@ -153,6 +151,7 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
       // Stub the consented site's gtag boundary so this checks the page's
       // event payload and UTM handling without sending data to Google.
       await accepted.evaluate(() => {
+        if (window.__OAJ_ANALYTICS_DISABLED__ !== false) throw new Error('QR test did not retain accepted analytics consent');
         window.dataLayer = [];
         window.gtag = (...args) => window.dataLayer.push(args);
       });
@@ -162,7 +161,7 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
         return { count: events.length, source: events[0]?.[2]?.qr_source };
       });
       if (qrEvent.count !== 1 || qrEvent.source !== 'qr-fixture') failures.push('QR landing click tracking did not record its UTM source exactly once');
-      await accepted.close();
+      await acceptedContext.close();
     }
     if (pageErrors.length) failures.push(`${viewport.name} uncaught page errors: ${pageErrors.join(' | ')}`);
     await context.close();

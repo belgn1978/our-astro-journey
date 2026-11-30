@@ -73,7 +73,11 @@ for (const file of files) {
   const canonical = firstMatch(head, /<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']*)["'][^>]*>/i)
     || firstMatch(head, /<link\b[^>]*href=["']([^"']*)["'][^>]*rel=["']canonical["'][^>]*>/i);
 
-  const meta = [...head.matchAll(/<meta\b[^>]*>/gi)].map(([tag]) => attributes(tag));
+  const meta = [...head.matchAll(/<meta\b[^>]*>/gi)].map(([tag]) => {
+    const parsed = attributes(tag);
+    delete parsed.meta; // The parser sees the tag name as its first attribute.
+    return parsed;
+  });
   const headExtrasHtml = head
     .replace(/<title\b[^>]*>[\s\S]*?<\/title\s*>/i, '')
     .replace(/<meta\b[^>]*>/gi, '')
