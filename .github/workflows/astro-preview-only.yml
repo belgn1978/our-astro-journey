@@ -16,7 +16,7 @@ concurrency:
 jobs:
   preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 115
+    timeout-minutes: 65
     steps:
       - name: Check out preview access workflow
         uses: actions/checkout@v4
@@ -89,40 +89,35 @@ jobs:
         id: tunnel
         run: |
           set -euo pipefail
-          ssh-keyscan -T 10 -t ed25519 localhost.run > /tmp/localhost-run-known-hosts 2>/dev/null
-          fingerprint="$(ssh-keygen -lf /tmp/localhost-run-known-hosts -E sha256 | awk 'NR == 1 {print $2}')"
-          test "$fingerprint" = 'SHA256:pG6qrBxubYfWa1Zadu/V0NUgjEDiBds/7e2xzte/QNM'
-          ssh -T -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/tmp/localhost-run-known-hosts \
+          ssh-keyscan -T 10 -p 443 -t rsa free.pinggy.io > /tmp/pinggy-known-hosts 2>/dev/null
+          fingerprint="$(ssh-keygen -lf /tmp/pinggy-known-hosts -E sha256 | awk 'NR == 1 {print $2}')"
+          test "$fingerprint" = 'SHA256:nFd5rfJMGuZXvfeRzJ/BtT3TfksAxTWMajcrHRcI7AM'
+          ssh -T -p 443 -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/tmp/pinggy-known-hosts \
             -o ServerAliveInterval=60 -o ServerAliveCountMax=3 \
-            -R 80:127.0.0.1:4173 nokey@localhost.run > /tmp/localhost-run.log 2>&1 &
-          echo $! > /tmp/localhost-run.pid
+            -R0:127.0.0.1:4173 free.pinggy.io > /tmp/pinggy.log 2>&1 &
+          echo $! > /tmp/pinggy.pid
           url=''
           for attempt in $(seq 1 45); do
-            url="$(grep -Eo 'https://[a-zA-Z0-9.-]+\.localhost\.run' /tmp/localhost-run.log | head -1 || true)"
+            url="$(grep -Eo 'https://[a-zA-Z0-9.-]+\.pinggy(-free)?\.link' /tmp/pinggy.log | head -1 || true)"
             if [ -n "$url" ]; then break; fi
-            if ! kill -0 "$(cat /tmp/localhost-run.pid)" 2>/dev/null; then break; fi
+            if ! kill -0 "$(cat /tmp/pinggy.pid)" 2>/dev/null; then break; fi
             sleep 2
           done
           if [ -z "$url" ]; then
-            echo 'The localhost.run SSH tunnel did not provide a preview URL.'
-            tail -n 40 /tmp/localhost-run.log
+            echo 'Pinggy did not provide a preview URL.'
+            tail -n 40 /tmp/pinggy.log
             exit 1
           fi
-          code=''
-          for attempt in $(seq 1 30); do
-            code="$(curl --silent --output /dev/null --write-out '%{http_code}' "$url/" || true)"
-            if [ "$code" = 401 ]; then break; fi
-            sleep 2
-          done
+          code="$(curl --connect-timeout 10 --max-time 30 --silent --output /dev/null --write-out '%{http_code}' "$url/" || true)"
           if [ "$code" != 401 ]; then
-            echo "The public tunnel returned HTTP $code for an unauthenticated request; expected 401."
-            tail -n 40 /tmp/localhost-run.log
+            echo "The public tunnel returned HTTP $code without credentials; expected 401."
+            tail -n 40 /tmp/pinggy.log
             exit 1
           fi
           credential="$(cat /tmp/oaj-preview-auth)"
-          curl --fail --silent --show-error --user "$credential" -I "$url/" | grep -qi 'X-Robots-Tag: noindex'
-          curl --fail --silent --show-error --user "$credential" "$url/robots.txt" | grep -q 'Disallow: /'
-          curl --fail --silent --show-error --user "$credential" "$url/" | cmp - preview-artifact/dist/index.html
+          curl --connect-timeout 10 --max-time 30 --fail --silent --show-error --user "$credential" -I "$url/" | grep -qi 'X-Robots-Tag: noindex'
+          curl --connect-timeout 10 --max-time 30 --fail --silent --show-error --user "$credential" "$url/robots.txt" | grep -q 'Disallow: /'
+          curl --connect-timeout 10 --max-time 30 --fail --silent --show-error --user "$credential" "$url/" | cmp - preview-artifact/dist/index.html
           unset credential
           echo "url=$url" >> "$GITHUB_OUTPUT"
           printf '%s\n' "$url" > preview-url.txt
@@ -132,6 +127,8 @@ jobs:
             echo "**Preview URL:** $url"
             echo
             echo 'The preview requires HTTP Basic Auth, expires with this workflow run, sends no analytics and disables tracked affiliate, donation and campaign actions.'
+            echo
+            echo 'Free tunnel browser-screening: the provider may show a one-time interstitial before the Basic Auth prompt.'
           } >> "$GITHUB_STEP_SUMMARY"
           echo 'Tunnel verification passed: anonymous 401; authenticated page and noindex policy verified.'
 
@@ -154,4 +151,4 @@ jobs:
         run: rm -f /tmp/oaj-preview-auth /tmp/oaj-preview-access.enc.in /tmp/preview-access.enc
 
       - name: Keep this preview available for phone review
-        run: sleep 105m
+        run: sleep 55m
