@@ -34,8 +34,6 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
       await page.locator('h1').first().waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
       const state = await page.evaluate(async () => {
         const images = [...document.images];
-        images.forEach((image) => { image.loading = 'eager'; });
-        await Promise.all(images.map((image) => image.decode().catch(() => null)));
         return {
           title: document.title,
           heading: document.querySelector('h1')?.textContent?.trim() || '',
