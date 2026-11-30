@@ -63,6 +63,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.x'
+      - name: Install SEO image-validation dependency
+        run: python3 -m pip install Pillow
       - name: Install project dependencies
         run: npm ci
       - name: Build the complete Astro site
@@ -95,7 +97,6 @@ jobs:
           retention-days: 90
       - name: Validate source and built site SEO, routes and local links
         run: |
-          python3 -m pip install Pillow
           python3 tests/seo-validation.py
           python3 tests/seo-validation.py dist
           python3 tests/live-production-parity.py
