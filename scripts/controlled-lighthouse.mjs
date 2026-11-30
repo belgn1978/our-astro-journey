@@ -9,6 +9,8 @@ const pages = [
   { id: 'home', path: 'index.html', device: 'mobile' },
   { id: 'dvo-interview', path: 'reviews/entries/death-valley-observatories-interview.html', device: 'mobile' },
   { id: 'iss-planner', path: 'iss-transit-planner.html', device: 'mobile' },
+  { id: 'affiliate-links', path: 'affiliate-links.html', device: 'mobile' },
+  { id: 'dwarf-mini-review', path: 'reviews/entries/index.html', device: 'mobile' },
   { id: 'home', path: 'index.html', device: 'desktop' },
 ];
 const variants = [
