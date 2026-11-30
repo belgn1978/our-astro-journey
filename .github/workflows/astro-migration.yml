@@ -142,7 +142,6 @@ jobs:
           done
           test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:4173/)" = 401
           curl --fail --silent --user "$(cat /tmp/oaj-preview-auth)" -I http://127.0.0.1:4173/ | grep -qi 'X-Robots-Tag: noindex'
-          cp /tmp/oaj-preview-auth preview-access.txt
       - name: Open a temporary phone-accessible preview
         id: tunnel
         run: |
