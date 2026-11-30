@@ -30,7 +30,7 @@ for (const file of ['reviews/index.html', 'reviews/entries/index.html']) {
   }
 }
 
-for (const file of ['robots.txt', 'sitemap.xml']) {
+for (const file of ['robots.txt', 'sitemap.xml', 'CNAME']) {
   try {
     await cp(join(root, file), join(output, file), { force: true });
   } catch (error) {
