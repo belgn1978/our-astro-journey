@@ -67,34 +67,35 @@ jobs:
           unset credential
           rm -f /tmp/oaj-preview-access.enc.in
 
-      - name: Start the protected noindex static server
+      - name: Start the noindex static server on loopback
         run: |
           set -euo pipefail
-          python3 scripts/staging-server.py --directory preview-artifact/dist --host 127.0.0.1 --port 4173 --basic-auth-file /tmp/oaj-preview-auth > /tmp/oaj-preview.log 2>&1 &
+          python3 scripts/staging-server.py --directory preview-artifact/dist --host 127.0.0.1 --port 4173 > /tmp/oaj-preview.log 2>&1 &
           echo $! > /tmp/oaj-preview.pid
           for attempt in $(seq 1 30); do
             code="$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:4173/ || true)"
-            if [ "$code" = 401 ]; then break; fi
+            if [ "$code" = 200 ]; then break; fi
             sleep 1
           done
-          test "$code" = 401
-          credential="$(cat /tmp/oaj-preview-auth)"
-          curl --fail --silent --user "$credential" -I http://127.0.0.1:4173/ | grep -qi 'X-Robots-Tag: noindex'
-          curl --fail --silent --user "$credential" http://127.0.0.1:4173/ | cmp - preview-artifact/dist/index.html
-          curl --fail --silent --user "$credential" http://127.0.0.1:4173/robots.txt | grep -q 'Disallow: /'
-          unset credential
-          echo 'Local preview check passed: anonymous 401; authenticated page, noindex header, robots policy and preview body verified.'
+          test "$code" = 200
+          curl --fail --silent -I http://127.0.0.1:4173/ | grep -qi 'X-Robots-Tag: noindex'
+          curl --fail --silent http://127.0.0.1:4173/ | cmp - preview-artifact/dist/index.html
+          curl --fail --silent http://127.0.0.1:4173/robots.txt | grep -q 'Disallow: /'
+          echo 'Local loopback check passed: preview page, noindex header and robots policy verified.'
 
-      - name: Open a temporary HTTPS tunnel
+      - name: Open a temporary authenticated HTTPS tunnel
         id: tunnel
         run: |
           set -euo pipefail
           ssh-keyscan -T 10 -p 443 -t rsa free.pinggy.io > /tmp/pinggy-known-hosts 2>/dev/null
           fingerprint="$(ssh-keygen -lf /tmp/pinggy-known-hosts -E sha256 | awk 'NR == 1 {print $2}')"
           test "$fingerprint" = 'SHA256:nFd5rfJMGuZXvfeRzJ/BtT3TfksAxTWMajcrHRcI7AM'
+          credential="$(cat /tmp/oaj-preview-auth)"
+          auth_option="b:$credential"
+          printf '::add-mask::%s\n' "$auth_option"
           ssh -T -p 443 -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/tmp/pinggy-known-hosts \
             -o ServerAliveInterval=60 -o ServerAliveCountMax=3 \
-            -R0:127.0.0.1:4173 free.pinggy.io > /tmp/pinggy.log 2>&1 &
+            -R0:127.0.0.1:4173 free.pinggy.io "$auth_option" > /tmp/pinggy.log 2>&1 &
           echo $! > /tmp/pinggy.pid
           url=''
           for attempt in $(seq 1 45); do
@@ -114,11 +115,10 @@ jobs:
             tail -n 40 /tmp/pinggy.log
             exit 1
           fi
-          credential="$(cat /tmp/oaj-preview-auth)"
           curl --connect-timeout 10 --max-time 30 --fail --silent --show-error --user "$credential" -I "$url/" | grep -qi 'X-Robots-Tag: noindex'
           curl --connect-timeout 10 --max-time 30 --fail --silent --show-error --user "$credential" "$url/robots.txt" | grep -q 'Disallow: /'
           curl --connect-timeout 10 --max-time 30 --fail --silent --show-error --user "$credential" "$url/" | cmp - preview-artifact/dist/index.html
-          unset credential
+          unset auth_option credential
           echo "url=$url" >> "$GITHUB_OUTPUT"
           printf '%s\n' "$url" > preview-url.txt
           {
