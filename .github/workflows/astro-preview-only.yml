@@ -90,10 +90,11 @@ jobs:
           ssh-keyscan -T 10 -p 443 -t rsa free.pinggy.io > /tmp/pinggy-known-hosts 2>/dev/null
           fingerprint="$(ssh-keygen -lf /tmp/pinggy-known-hosts -E sha256 | awk 'NR == 1 {print $2}')"
           test "$fingerprint" = 'SHA256:nFd5rfJMGuZXvfeRzJ/BtT3TfksAxTWMajcrHRcI7AM'
+          echo 'SSH host key matches the provider-published fingerprint.'
           credential="$(cat /tmp/oaj-preview-auth)"
           auth_option="b:$credential"
           printf '::add-mask::%s\n' "$auth_option"
-          ssh -T -p 443 -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/tmp/pinggy-known-hosts \
+          ssh -t -p 443 -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/tmp/pinggy-known-hosts \
             -o ServerAliveInterval=60 -o ServerAliveCountMax=3 \
             -R0:127.0.0.1:4173 free.pinggy.io "$auth_option" > /tmp/pinggy.log 2>&1 &
           echo $! > /tmp/pinggy.pid
