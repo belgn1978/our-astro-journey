@@ -89,6 +89,7 @@ jobs:
           set -euo pipefail
           ssh-keyscan -T 10 -p 443 -t rsa free.pinggy.io > /tmp/pinggy-known-hosts 2>/dev/null
           fingerprint="$(ssh-keygen -lf /tmp/pinggy-known-hosts -E sha256 | awk 'NR == 1 {print $2}')"
+          echo "Pinggy host key fingerprint received: $fingerprint"
           test "$fingerprint" = 'SHA256:nFd5rfJMGuZXvfeRzJ/BtT3TfksAxTWMajcrHRcI7AM'
           echo 'SSH host key matches the provider-published fingerprint.'
           credential="$(cat /tmp/oaj-preview-auth)"
