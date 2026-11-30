@@ -123,7 +123,10 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
         localStorage.removeItem('oaj_cookie_consent_v1');
         sessionStorage.removeItem('oaj_analytics_test');
         document.addEventListener('click', event => {
-          if (event.target.closest('a[data-affiliate], a[data-destination]')) event.preventDefault();
+          if (event.target.closest('a[data-affiliate], a[data-destination]')) {
+            // Prevent outbound navigation while allowing the page's own tracked click handler to run.
+            event.preventDefault();
+          }
         }, true);
       });
       await accepted.route('https://www.googletagmanager.com/gtag/js**', route =>
