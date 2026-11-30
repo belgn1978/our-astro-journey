@@ -129,7 +129,10 @@ bodyEndHtml: "
 
   \  "
 ---
-<main id="page-main" role="main">
+
+    
+
+    <main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Smart Telescope Setup For Beginners</h1>
@@ -152,9 +155,12 @@ bodyEndHtml: "
             <a href="./affiliate-links.html">Discounts & links</a>
           </nav>
         </div>
+
+
       <section>
         <div class="content-wrapper feature-card-grid guide-card-grid">
           <h2 class="section-subheading">Setup framework that works</h2>
+
           <article class="feature-card">
             <h3>Before you go outside</h3>
             <ul class="guide-list">
@@ -164,6 +170,7 @@ bodyEndHtml: "
               <li>Use <a href="./weather.html">weather planning</a> to avoid wasted setups.</li>
             </ul>
           </article>
+
           <article class="feature-card">
             <h3>At the observing site</h3>
             <ul class="guide-list">
@@ -173,6 +180,7 @@ bodyEndHtml: "
               <li>If faint objects fail repeatedly, switch to moon or bright clusters and log conditions.</li>
             </ul>
           </article>
+
           <article class="feature-card">
             <h3>App workflow basics</h3>
             <ul class="guide-list">
@@ -182,6 +190,7 @@ bodyEndHtml: "
               <li>Do not chase perfect settings in poor skies.</li>
             </ul>
           </article>
+
           <article class="feature-card">
             <h3>Target strategy for beginners</h3>
             <p>Use a target ladder to build confidence and reduce failed sessions.</p>
@@ -192,6 +201,7 @@ bodyEndHtml: "
               <li>Fainter deep-sky targets after consistent success in earlier steps.</li>
             </ol>
           </article>
+
           <article class="feature-card">
             <h3>Device families to consider</h3>
             <p>You can use this workflow with any beginner smart telescope platform. We are building dedicated experience notes for DWARF Mini, DWARF 3, and Seestar-style systems as practical testing continues.</p>
@@ -201,6 +211,7 @@ bodyEndHtml: "
               <li>Use <a href="./affiliate-links.html">discount and buying links</a> as one input only.</li>
             </ul>
           </article>
+
           <article class="feature-card guide-experiment-card">
             <h3>After-session routine</h3>
             <ul class="guide-list">
@@ -213,4 +224,5 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
+
     

@@ -134,7 +134,10 @@ bodyEndHtml: "
 
   \  "
 ---
-<main id="page-main" role="main">
+
+    
+
+    <main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Moon Gallery</h1>
@@ -148,6 +151,8 @@ bodyEndHtml: "
             <a href="./hubble-gallery.html">Hubble</a>
           </nav>
         </div>
+
+
       <section>
         <div class="content-wrapper">
           <div class="session-container">
@@ -188,6 +193,7 @@ bodyEndHtml: "
               </div>
             </div>
           </div>
+
           <article class="feature-card">
             <h2>Continue your moon photography journey</h2>
             <ul class="resource-list">
@@ -200,4 +206,5 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
+
     

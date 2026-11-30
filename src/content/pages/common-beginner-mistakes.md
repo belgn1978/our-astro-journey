@@ -133,7 +133,10 @@ bodyEndHtml: "
 
   \  "
 ---
-<main id="page-main" role="main">
+
+    
+
+    <main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Common Beginner Astronomy Mistakes</h1>
@@ -156,9 +159,12 @@ bodyEndHtml: "
             <a href="./affiliate-links.html">Discounts & links</a>
           </nav>
         </div>
+
+
       <section>
         <div class="content-wrapper feature-card-grid guide-card-grid">
           <h2 class="section-subheading">Mistakes and quick fixes</h2>
+
           <article class="feature-card">
             <h3>Mistake: Planning no-session nights</h3>
             <p>Beginners often plan around enthusiasm instead of conditions.</p>
@@ -167,6 +173,7 @@ bodyEndHtml: "
               <li>Fix: set a low bar goal when conditions are mixed.</li>
             </ul>
           </article>
+
           <article class="feature-card">
             <h3>Mistake: Picking targets that are too hard</h3>
             <p>Faint targets in poor skies create frustration quickly.</p>
@@ -175,6 +182,7 @@ bodyEndHtml: "
               <li>Fix: save faint targets for better dark-sky nights.</li>
             </ul>
           </article>
+
           <article class="feature-card">
             <h3>Mistake: Changing too many settings</h3>
             <p>Tweaking multiple controls at once makes troubleshooting impossible.</p>
@@ -183,6 +191,7 @@ bodyEndHtml: "
               <li>Fix: keep a short session log after each attempt.</li>
             </ul>
           </article>
+
           <article class="feature-card">
             <h3>Mistake: Ignoring location quality</h3>
             <p>Light pollution and poor horizon choices can erase good setup work.</p>
@@ -191,6 +200,7 @@ bodyEndHtml: "
               <li>Fix: face away from nearby direct lights.</li>
             </ul>
           </article>
+
           <article class="feature-card">
             <h3>Mistake: Expecting instant social-media results</h3>
             <p>Comparing early attempts to advanced edits is discouraging.</p>
@@ -199,6 +209,7 @@ bodyEndHtml: "
               <li>Fix: use the <a href="./gallery.html">gallery</a> for realistic progress context.</li>
             </ul>
           </article>
+
           <article class="feature-card guide-red-flags-card">
             <h3>Mistake: Skipping safety basics for solar observing</h3>
             <ul class="guide-list">
@@ -209,4 +220,5 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
+
     

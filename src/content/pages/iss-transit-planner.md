@@ -195,7 +195,10 @@ bodyEndHtml: "
 
   \  "
 ---
-<main id="page-main" role="main">
+
+    
+
+    <main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">ISS Transit Finder: Plan Solar &amp; Lunar Crossings</h1>
@@ -211,6 +214,7 @@ bodyEndHtml: "
             <a href="./hubble-jwst-fits-downloader.html">Hubble & JWST data</a>
           </nav>
         </div>
+
       <section>
         <div class="content-wrapper">
           <article class="feature-card">
@@ -218,6 +222,7 @@ bodyEndHtml: "
             <p>The International Space Station orbits about 420 km above Earth, travelling at roughly 27,600 km/h. From a narrow strip of ground, usually only a few kilometres wide, it occasionally passes directly between you and the Sun or Moon. That is an ISS transit, and it is over fast: most last between half a second and a second and a half.</p>
             <p>Because everything happens so quickly, success comes from planning rather than expensive gear. You need an accurate prediction, a spot on the centreline of the transit path, precise time, and a camera already recording before the station arrives.</p>
           </article>
+
           <div class="iss-panel">
             <div class="iss-controls">
               <p>Search your observing location to get precise coordinates for <a href="https://transit-finder.com/" target="_blank" rel="noopener noreferrer">Transit-Finder</a>, the standard free tool for predicting ISS solar and lunar transits near you.</p>
@@ -284,6 +289,7 @@ bodyEndHtml: "
               </div>
             </div>
           </div>
+
           <article class="feature-card">
             <h2>ISS transit finder: how to check your location</h2>
             <p>Looking for an ISS solar transit calculator or an ISS Moon transit finder? This page helps you find your observing coordinates; <a href="https://transit-finder.com/" target="_blank" rel="noopener noreferrer">Transit-Finder</a> calculates the predicted crossing times and ground tracks. The live ISS position displayed above is not a transit prediction.</p>
@@ -295,6 +301,7 @@ bodyEndHtml: "
             </ol>
             <p>Predictions are location-specific. A transit visible from one town may be missed entirely a few kilometres away, and the ISS passing overhead does not necessarily mean it will cross the Sun or Moon.</p>
           </article>
+
           <article class="feature-card">
             <h2>ISS solar and lunar transit questions</h2>
             <h3>How do I find the next ISS transit near me?</h3>
@@ -308,6 +315,7 @@ bodyEndHtml: "
             <h3>Do I need a solar filter to photograph an ISS transit?</h3>
             <p>For a solar transit, yes: use a suitable certified solar filter securely fitted over the front of the telescope or camera lens before aiming at the Sun. Lunar transits do not require a solar filter, provided your equipment is not aimed at the Sun.</p>
           </article>
+
           <article class="feature-card">
             <h2>How to plan your first ISS transit photo</h2>
             <ol class="resource-list">
@@ -320,11 +328,13 @@ bodyEndHtml: "
               <li><strong>Review and stack.</strong> Pull the frames that contain the station and stack or blend them into a composite showing the full crossing. Tools like PIPP and AutoStakkert are listed on our <a href="./useful-resources.html">resources page</a>.</li>
             </ol>
           </article>
+
           <article class="feature-card iss-safety-card">
             <h2>Solar transits: safety first</h2>
             <p><strong>Never point a telescope, telephoto lens, or your eyes at the Sun without a certified full-aperture solar filter fitted to the front of the optics.</strong> Concentrated sunlight can permanently damage eyesight and camera sensors in an instant.</p>
             <p>The same rules that apply to eclipse photography apply to solar ISS transits. Read our <a href="./solar-eclipse-guide.html">solar eclipse safety guide</a> before attempting any solar imaging, and inspect filters for scratches or pinholes before every session.</p>
           </article>
+
           <article class="feature-card">
             <h2>Beginner camera settings that work</h2>
             <ul class="resource-list">
@@ -334,6 +344,7 @@ bodyEndHtml: "
               <li><strong>Support:</strong> a sturdy tripod with everything locked down. There is no time to track the station manually, so a fixed frame with the target centred is the reliable approach.</li>
             </ul>
           </article>
+
           <article class="feature-card">
             <h2>Pair transit planning with these pages</h2>
             <ul class="resource-list">
@@ -343,6 +354,7 @@ bodyEndHtml: "
               <li><a href="./gallery.html">Gallery</a> and <a href="./moon-gallery.html">Moon gallery</a> to see what beginner setups can achieve.</li>
             </ul>
           </article>
+
           <article class="feature-card iss-share-card">
             <h2>Caught the ISS? Tag us!</h2>
             <p>If you capture the ISS crossing the Sun or Moon, we would love to see it. Share your image or video and tag us so we can celebrate your capture:</p>
@@ -355,4 +367,5 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
+
     

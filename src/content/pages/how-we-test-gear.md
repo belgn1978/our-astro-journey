@@ -133,7 +133,10 @@ bodyEndHtml: "
 
   \  "
 ---
-<main id="page-main" role="main">
+
+    
+
+    <main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">How We Test Astronomy Gear</h1>
@@ -150,9 +153,12 @@ bodyEndHtml: "
             <a href="./how-we-test-gear.html" aria-current="page">How we test gear</a>
           </nav>
         </div>
+
+
       <section>
         <div class="content-wrapper feature-card-grid guide-card-grid">
           <h2 class="section-subheading">Testing principles</h2>
+
           <article class="feature-card">
             <h3>Beginner-first scoring</h3>
             <p>We prioritize what matters most to newcomers: setup clarity, reliability, app usability, realistic results, and value.</p>
@@ -164,6 +170,7 @@ bodyEndHtml: "
               <li>Value for beginner budgets.</li>
             </ul>
           </article>
+
           <article class="feature-card">
             <h3>Real-world test context</h3>
             <p>We do not test only in perfect skies. Sessions include mixed cloud, light pollution, and short time windows because that is real beginner life.</p>
@@ -173,6 +180,7 @@ bodyEndHtml: "
               <li>Any failed attempts are noted, not hidden.</li>
             </ul>
           </article>
+
           <article class="feature-card">
             <h3>Disclosure and independence</h3>
             <ul class="guide-list">
@@ -182,6 +190,7 @@ bodyEndHtml: "
             </ul>
             <p>See <a href="./affiliate-links.html">discounts and affiliate links</a> for current offers and disclosure context.</p>
           </article>
+
           <article class="feature-card">
             <h3>How to use our reviews</h3>
             <ul class="guide-list">
@@ -190,6 +199,7 @@ bodyEndHtml: "
               <li>Pair review reading with <a href="./weather.html">weather</a> and <a href="./dark-skies.html">dark sky</a> planning.</li>
             </ul>
           </article>
+
           <article class="feature-card guide-experiment-card">
             <h3>What we are building next</h3>
             <p>We are expanding practical smart telescope comparisons and first-night walkthroughs. Review entries will link back to setup guides, beginner mistakes, and sample image outcomes so each purchase decision is easier to validate.</p>
@@ -202,4 +212,5 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
+
     

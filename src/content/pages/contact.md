@@ -129,7 +129,10 @@ bodyEndHtml: "
 
   \  "
 ---
-<main id="page-main" role="main">
+
+    
+
+    <main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Contact Us</h1>
@@ -143,6 +146,7 @@ bodyEndHtml: "
             <p>You can use this form for beginner astronomy questions, content suggestions, smart telescope topics (including DWARF Mini, DWARF 3, and Seestar), or review enquiries.</p>
             <p>We read every message and use common questions to improve future guides and reviews.</p>
           </article>
+
           <form action="https://formspree.io/f/xnjlekvb" method="POST" class="contact-form" autocomplete="on">
             <div class="form-group">
               <label for="name">Name</label>
@@ -159,6 +163,7 @@ bodyEndHtml: "
             <button type="submit" class="submit-btn">Send Message</button>
             <p class="form-privacy-note">By sending this form, your message is processed through Formspree and delivered to Our Astro Journey. See our <a href="./privacy.html">Privacy Policy</a>.</p>
           </form>
+
           <article class="feature-card">
             <h2>Helpful pages before you message</h2>
             <ul class="resource-list">
@@ -171,4 +176,5 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
+
     

@@ -135,7 +135,10 @@ bodyEndHtml: "
 
   \  "
 ---
-<main id="page-main" role="main">
+
+    
+
+    <main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Nearby Dark Sky Sites</h1>
@@ -151,6 +154,7 @@ bodyEndHtml: "
             <a href="./hubble-jwst-fits-downloader.html">Hubble & JWST data</a>
           </nav>
         </div>
+
       <section>
         <div class="content-wrapper">
           <article class="feature-card">
@@ -158,6 +162,7 @@ bodyEndHtml: "
             <p>If you are new to astrophotography, moving to a dark-sky location often improves results more than buying expensive equipment. Less light pollution and sky glow means better contrast in deep-sky photography and easier target detection.</p>
             <p>For moon photography and bright targets you can still practice from home, but this page helps you find alternatives when you want to push further.</p>
           </article>
+
           <div class="darksky-panel">
             <div class="darksky-controls">
               <div class="location-search darksky-search">
@@ -211,6 +216,7 @@ bodyEndHtml: "
             </div>
             <section class="darksky-known-section" aria-labelledby="darksky-known-heading"><h2 id="darksky-known-heading">Known astronomy locations</h2><p id="darksky-known-summary">Search to see known observatories and astronomy locations nearby.</p><div id="darksky-known-sites" class="darksky-list"></div></section><section class="darksky-modeled-section" aria-labelledby="darksky-modeled-heading"><h2 id="darksky-modeled-heading">Estimated dark-sky locations</h2><div id="darksky-list" class="darksky-list"></div></section>
           </div>
+
           <article class="feature-card">
             <h2>Build a simple planning routine</h2>
             <ul class="resource-list">
@@ -223,4 +229,5 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
+
     

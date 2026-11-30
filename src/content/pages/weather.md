@@ -128,7 +128,10 @@ bodyEndHtml: "
 
   \  "
 ---
-<main id="page-main" role="main">
+
+    
+
+    <main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Astrophotography Weather Forecast</h1>
@@ -144,6 +147,7 @@ bodyEndHtml: "
             <a href="./hubble-jwst-fits-downloader.html">Hubble & JWST data</a>
           </nav>
         </div>
+
       <section>
         <div class="content-wrapper">
           <article class="feature-card">
@@ -151,6 +155,7 @@ bodyEndHtml: "
             <p>Cloud cover tells you whether the sky is likely to be visible. Transparency matters for faint deep-sky targets, seeing affects how steady fine detail appears, and wind can shake a tripod or telescope. Temperature, humidity, and dew risk can also influence how comfortably and reliably you can observe.</p>
             <p>A short planning routine helps: check cloud cover and the forecast conditions, compare two nearby locations, then decide whether moon photography or deep-sky photography is realistic for that night. If conditions are poor, use the session for equipment setup practice instead of a long capture attempt.</p>
           </article>
+
           <div class="weather-panel">
             <div class="weather-controls">
               <p>Search a location to view the Clear Outside forecast panel with weather and cloud cover details.</p>
@@ -197,6 +202,7 @@ bodyEndHtml: "
               </div>
             </div>
           </div>
+
           <article class="feature-card">
             <h2>Pair weather with these pages</h2>
             <ul class="resource-list">
@@ -209,4 +215,5 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
+
     

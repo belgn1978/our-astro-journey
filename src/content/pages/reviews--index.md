@@ -97,7 +97,10 @@ bodyEndHtml: "
 
   \  "
 ---
-<main id="page-main" role="main">
+
+    
+
+    <main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Reviews</h1>
@@ -110,6 +113,8 @@ bodyEndHtml: "
             <a href="../how-we-test-gear.html">How we test gear</a>
           </nav>
         </div>
+
+
       <section>
         <div class="content-wrapper">
           <h2 class="section-subheading">How our review process works</h2>
@@ -119,7 +124,9 @@ bodyEndHtml: "
             <p>Each review focuses on beginner usability, setup time, image quality in typical UK conditions, app experience, and value for money.</p>
             <p>We call out both strengths and limitations, including where a cheaper setup may be a better fit.</p>
           </article>
+
           <div class="feature-card-grid" id="reviews-list" aria-live="polite"></div>
+
           <article class="feature-card">
             <h3>Planned beginner comparison topics</h3>
             <p>Our DWARF Mini review is now live. Upcoming coverage includes further smart telescope workflows and beginner setup experiences, including DWARF 3 and Seestar-style use cases where possible.</p>
@@ -133,4 +140,5 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
+
     

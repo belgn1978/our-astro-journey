@@ -84,7 +84,10 @@ bodyEndHtml: |2
   
     <script src="./assets/js/main.js?v=20260919-legal1"></script>
 ---
-<main id="page-main" role="main">
+
+  
+
+  <main id="page-main" role="main">
     <section class="page-hero">
       <div class="content-wrapper">
         <h1 class="section-heading">Terms of Service</h1>
@@ -92,6 +95,7 @@ bodyEndHtml: |2
         <p class="legal-updated">Last updated: 19 September 2026</p>
       </div>
     </section>
+
     <section class="legal-section">
       <div class="content-wrapper legal-content">
         <article class="legal-card">
@@ -99,47 +103,57 @@ bodyEndHtml: |2
           <p>These terms apply when you use the Our Astro Journey website and services. By using the site, you agree to use it lawfully and in accordance with these terms. If you do not agree, please do not use the affected service.</p>
           <p>Our Astro Journey is operated by Matt Brambley in the United Kingdom. Contact: <a href="mailto:matt@ourastrojourney.com">matt@ourastrojourney.com</a>.</p>
         </article>
+
         <article class="legal-card">
           <h2>Astronomy information and tools</h2>
           <p>Our guides, target information, planning tools, calculators, forecasts and other astronomy resources are provided for general information and hobby use. We work to keep information accurate, but astronomy data, weather, visibility, transit predictions, launch schedules and third-party information can change or contain errors.</p>
           <p>You are responsible for checking time-sensitive information before relying on it, particularly for travel, observing sessions and rare events.</p>
         </article>
+
         <article class="legal-card">
           <h2>Solar observing and safety</h2>
           <p>Looking at or imaging the Sun can cause permanent eye injury and can damage equipment. Solar content on this site is educational and does not replace the instructions supplied with certified solar-viewing equipment. Never look directly at the Sun through a telescope, binoculars, camera viewfinder or other optical device unless a suitable purpose-designed solar filter is correctly fitted and inspected.</p>
         </article>
+
         <article class="legal-card">
           <h2>Connected social accounts and creator features</h2>
           <p>Some services may allow an authorised user to connect a supported social account, review public content/performance information, prepare posts or send content to a platform. You must only connect an account you are authorised to use.</p>
           <p>When a platform asks you to approve permissions, the permissions shown by that platform control what Our Astro Journey can access. Platform rules and technical limitations continue to apply. A connected feature may stop working if the platform changes its API, your permission expires, you revoke access, or the platform restricts the app.</p>
           <p>You remain responsible for reviewing content before publication and for complying with the rules of the social platform on which you publish it.</p>
         </article>
+
         <article class="legal-card">
           <h2>Your content</h2>
           <p>You keep ownership of content you provide to Our Astro Journey. Where a feature requires processing, storing, resizing, analysing or sending that content to a service you have selected, you give us permission to do those things only as needed to provide the feature.</p>
           <p>Do not submit content you do not have the right to use, or content that is unlawful, harmful, deceptive, infringing or intended to compromise another person's account or systems.</p>
         </article>
+
         <article class="legal-card">
           <h2>Affiliate links and reviews</h2>
           <p>Some pages may contain affiliate links or discount codes. If you buy through an affiliate link, Our Astro Journey may receive a commission without increasing the price you pay. Reviews and opinions are intended to remain independent, and any relevant commercial relationship should be disclosed with the content.</p>
         </article>
+
         <article class="legal-card">
           <h2>Third-party services</h2>
           <p>The site links to and, in some tools, communicates with third-party services. Examples can include astronomy data archives, weather/data providers, Google services, Formspree and social platforms. We do not control those services and cannot guarantee their availability, accuracy, security or continued operation. Their own terms and privacy policies apply when you use them.</p>
         </article>
+
         <article class="legal-card">
           <h2>Intellectual property</h2>
           <p>Unless stated otherwise, the site's original written content, branding, layout, photographs and graphics are owned by or licensed to Our Astro Journey. You may link to public pages and make normal personal use of the site. You may not republish substantial original content, remove attribution, impersonate the brand or use the site in a way that suggests endorsement without permission.</p>
           <p>Third-party astronomy images, catalogues, product images and data remain subject to the rights and licences of their respective owners or providers.</p>
         </article>
+
         <article class="legal-card">
           <h2>Availability and changes</h2>
           <p>We may change, suspend or withdraw a feature, integration or page, particularly where a third-party API changes or a feature is experimental. We may update these terms when the service changes. The latest date is shown at the top of this page.</p>
         </article>
+
         <article class="legal-card">
           <h2>Liability</h2>
           <p>Nothing in these terms excludes liability that cannot legally be excluded. To the extent permitted by law, Our Astro Journey is not responsible for indirect or consequential losses arising from hobby use of free information or tools, loss of data caused by a third-party service, or decisions made using information that should reasonably have been independently checked.</p>
         </article>
+
         <article class="legal-card">
           <h2>Law</h2>
           <p>These terms are governed by the laws of England and Wales. Nothing in these terms removes any consumer rights that apply to you under mandatory law.</p>
@@ -147,4 +161,5 @@ bodyEndHtml: |2
       </div>
     </section>
   </main>
+
   

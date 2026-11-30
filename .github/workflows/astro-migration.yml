@@ -130,6 +130,10 @@ jobs:
               f.write('oaj-review:' + secrets.token_urlsafe(24))
           PY
           chmod 600 /tmp/oaj-preview-auth
+          echo "::add-mask::$(cat /tmp/oaj-preview-auth)"
+          openssl pkeyutl -encrypt -pubin -inkey .github/preview-access-public.pem \
+            -in /tmp/oaj-preview-auth -out preview-access.enc \
+            -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256
           python3 scripts/staging-server.py --directory preview-artifact/dist --host 127.0.0.1 --port 4173 --basic-auth-file /tmp/oaj-preview-auth > /tmp/oaj-preview.log 2>&1 &
           echo $! > /tmp/oaj-preview.pid
           for attempt in $(seq 1 30); do
@@ -169,7 +173,6 @@ jobs:
             echo 'This temporary preview expires when this workflow run ends. It is marked noindex, does not load Google Analytics, and disables tracked affiliate, donation and campaign actions.'
           } >> "$GITHUB_STEP_SUMMARY"
           printf '%s\n' "$url" > preview-url.txt
-          printf '%s\n' "$(cat /tmp/oaj-preview-auth)" > preview-access.txt
           echo "Temporary preview ready: $url"
       - name: Publish the temporary preview address
         uses: actions/upload-artifact@v4
@@ -181,7 +184,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: astro-phone-preview-access
-          path: preview-access.txt
+          path: preview-access.enc
           retention-days: 1
+      - name: Remove temporary plaintext credential
+        if: always()
+        run: rm -f /tmp/oaj-preview-auth preview-access.enc
       - name: Keep the preview available for review
         run: sleep 105m

@@ -180,7 +180,10 @@ bodyEndHtml: "
 
   \  "
 ---
-<main id="page-main" role="main">
+
+    
+
+    <main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Astronomy Discount Codes & Telescope Offers</h1>
@@ -199,22 +202,26 @@ bodyEndHtml: "
             <a href="./affiliate-links.html" aria-current="page">Discounts & links</a>
           </nav>
         </div>
+
       <section class="oaj-partner-section" aria-labelledby="reader-offers-heading">
         <div class="content-wrapper">
           <h2 id="reader-offers-heading" class="section-subheading">Reader discounts and referral rewards</h2>
           <p>These are the current offers associated with Our Astro Journey. A discount code, a referral reward and an affiliate shopping link work differently; each card explains what to do and what is known about eligibility.</p>
           <p class="affiliate-fineprint"><strong>Affiliate disclosure:</strong> Some links below are affiliate or referral links. If you buy or register through them, Our Astro Journey may earn a commission, store credit or another partner-defined benefit at no additional cost to you. We identify the link type and do not describe standard affiliate links as reader discounts.</p>
           <p class="verified-date"><strong>Offer details last checked:</strong> 29 November 2026. Retailer terms and checkout eligibility can change; confirm the discount or reward shown before completing an order.</p>
+
           <div class="affiliate-offer-grid">
             <article class="feature-card affiliate-highlight affiliate-offer-card">
               <img class="affiliate-offer-logo" src="./assets/images/affiliate-optimized/dwarflab-logo.webp" alt="DWARFLAB" width="504" height="189" loading="lazy" decoding="async">
               <h3>DWARFLAB OAJ5 automatic 5% discount</h3>
               <p><strong>5% off eligible DWARF Mini and DWARF 3 telescopes.</strong> The DRACO telescope and accessories are excluded from this reader offer.</p>
+              
               <p class="copy-status" aria-live="polite"></p>
               <p><strong>How to redeem:</strong> The 5% discount is automatically applied when you use our DWARFLAB affiliate link; no manual code entry is required. OAJ5 is included in the tracked link. The offer applies to eligible DWARF Mini and DWARF 3 telescopes; DRACO and accessories are excluded. It cannot be combined with other promotional discounts. Confirm that the discount appears in your order total at checkout before completing your purchase.</p>
               <div class="affiliate-actions"><a class="button" href="https://www.awin1.com/cread.php?awinmid=55609&amp;awinaffid=2992179&amp;clickref=oaj_discounts&amp;ued=https%3A%2F%2Fwww.dwarflab.com%2Fdiscount%2FOAJ5%3Faff%3D510" target="_blank" rel="noopener sponsored noreferrer" data-affiliate="dwarflab" data-offer="Automatic 5% off Mini and DWARF 3">Get 5% off at DWARFLAB</a></div>
               <p>Our <a href="./reviews/entries/">DWARF Mini hands-on review</a> covers setup, workflow and image quality from real use. This page does not imply the DRACO first look is a hands-on review.</p>
             </article>
+
             <article class="feature-card affiliate-offer-card">
               <img class="affiliate-offer-logo" src="./assets/images/affiliate-optimized/seestar-logo.webp" alt="Seestar by ZWO" width="380" height="65" loading="lazy" decoding="async">
               <h3>Seestar $20 referral reward</h3>
@@ -223,6 +230,7 @@ bodyEndHtml: "
               <div class="affiliate-actions"><a class="button button-secondary" href="https://lnk.rise-ai.com/bhh7JkFpRyk61gs" target="_blank" rel="noopener sponsored noreferrer" data-affiliate="zwo" data-offer="$20 off">Open Seestar referral offer</a></div>
               <p>See our <a href="./reviews/entries/seestar-s30-plus-first-look.html">Seestar S30 Plus first look</a> for manufacturer-supplied specifications and sample images. It is not a hands-on review.</p>
             </article>
+
             <article class="feature-card affiliate-offer-card">
               <img class="affiliate-offer-logo" src="./assets/images/affiliate-optimized/move-shoot-move-logo.webp" alt="Move Shoot Move" width="554" height="189" loading="lazy" decoding="async">
               <h3>Move Shoot Move 5% reader discount</h3>
@@ -241,6 +249,7 @@ bodyEndHtml: "
           <p class="affiliate-fineprint">Other temporary manufacturer promotions may also run alongside or instead of reader offers. Retailers control those promotions and terms can change. We only list them separately when the current banner and any stated dates can be checked; always confirm the final checkout total.</p>
         </div>
       </section>
+
       <section class="oaj-partner-section" aria-labelledby="standard-affiliate-heading">
         <div class="content-wrapper">
           <h2 id="standard-affiliate-heading" class="section-subheading">Other astronomy and photography retailers</h2>
@@ -260,6 +269,7 @@ bodyEndHtml: "
           </div>
         </div>
       </section>
+
       <section>
         <div class="content-wrapper">
           <article class="feature-card">
@@ -276,4 +286,5 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
+
     

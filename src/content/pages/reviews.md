@@ -131,7 +131,10 @@ bodyEndHtml: "
 
   \  "
 ---
-<main id="page-main" role="main">
+
+    
+
+    <main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Reviews</h1>
@@ -145,6 +148,8 @@ bodyEndHtml: "
             <a href="./articles.html">Observatory articles</a>
           </nav>
         </div>
+
+
       <section>
         <div class="content-wrapper">
           <h2 class="section-subheading">How our review process works</h2>
@@ -154,11 +159,13 @@ bodyEndHtml: "
             <p>Each review focuses on beginner usability, setup time, image quality for typical UK conditions, app experience, and value for money.</p>
             <p>We call out both strengths and limitations, including where a cheaper setup might be a better fit.</p>
           </article>
+
           <div class="feature-card-grid" id="reviews-list" aria-live="polite">
             <article class="feature-card review-link-card"><a class="review-card-link" href="/reviews/entries/seestar-s30-plus-first-look.html" aria-label="Read Seestar S30 Plus first look: specifications and sample images"><img class="review-card-image" src="/assets/images/Seestar-S30-Plus/s30-plus-hero.webp" alt="Seestar S30 Plus smart telescope, photograph supplied by ZWO" loading="lazy" decoding="async"><h3 class="review-card-title">Seestar S30 Plus First Look: Specs &amp; Sample Images</h3></a></article>
             <article class="feature-card review-link-card"><a class="review-card-link" href="/reviews/entries/draco-first-look.html" aria-label="Read DWARFLAB DRACO first look and image processing"><img class="review-card-image" src="/assets/images/Draco/img_draco_page_40_tripod_gallery_4.webp" alt="DWARFLAB DRACO smart telescope on tripod" loading="lazy" decoding="async"><h3 class="review-card-title">DWARFLAB DRACO First Look &amp; Image Processing</h3></a></article>
             <article class="feature-card review-link-card"><a class="review-card-link" href="/reviews/entries/" aria-label="Read DWARF Mini hands-on review"><img class="review-card-image" src="/reviews/images/dwarfmini.jpg" alt="DWARF Mini smart telescope" loading="lazy" decoding="async"><h3 class="review-card-title">DWARF Mini Hands-on Review</h3></a></article>
           </div>
+
           <article class="feature-card">
             <h3>Planned beginner comparison topics</h3>
             <p>Our <a href="./reviews/entries/">DWARF Mini smart telescope review</a> is now live. For the automatic DWARFLAB OAJ5 discount and current Seestar and Move Shoot Move offer details, see the <a href="./affiliate-links.html">astronomy discounts and affiliate links page</a>.</p>
@@ -174,4 +181,5 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
+
     

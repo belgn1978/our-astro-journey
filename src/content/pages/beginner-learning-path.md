@@ -135,7 +135,10 @@ bodyEndHtml: "
 
   \  "
 ---
-<main id="page-main" role="main">
+
+    
+
+    <main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">Beginner Astronomy Learning Path</h1>
@@ -158,9 +161,12 @@ bodyEndHtml: "
             <a href="./affiliate-links.html">Discounts & links</a>
           </nav>
         </div>
+
+
       <section>
         <div class="content-wrapper feature-card-grid guide-card-grid">
           <h2 class="section-subheading">Four-stage progression</h2>
+
           <article class="feature-card">
             <h3>Stage 1: First nights (Week 1)</h3>
             <p>Goal: one successful session with a simple target and clear notes.</p>
@@ -171,6 +177,7 @@ bodyEndHtml: "
               <li>Log what happened in short bullet points.</li>
             </ul>
           </article>
+
           <article class="feature-card">
             <h3>Stage 2: Better planning (Weeks 2-3)</h3>
             <p>Goal: improve hit rate by planning around conditions.</p>
@@ -181,6 +188,7 @@ bodyEndHtml: "
               <li>Plan two short sessions instead of one long session.</li>
             </ul>
           </article>
+
           <article class="feature-card">
             <h3>Stage 3: Better consistency (Weeks 4-6)</h3>
             <p>Goal: repeat a workflow that gives similar results each time.</p>
@@ -191,6 +199,7 @@ bodyEndHtml: "
               <li>Review the <a href="./smart-telescope-setup.html">smart telescope setup guide</a> if needed.</li>
             </ul>
           </article>
+
           <article class="feature-card">
             <h3>Stage 4: Processing foundations (Weeks 7-8)</h3>
             <p>Goal: improve clarity and contrast without over-processing.</p>
@@ -201,6 +210,7 @@ bodyEndHtml: "
               <li>Track before/after versions to see real progress.</li>
             </ul>
           </article>
+
           <article class="feature-card guide-experiment-card">
             <h3>Definition of progress</h3>
             <p>You are progressing if you can do the same session with less confusion, fewer setup errors, and a better final result. Improvement is consistency, not perfection.</p>
@@ -219,6 +229,7 @@ bodyEndHtml: "
             <p class="eyebrow">Phone-first astrophotography</p>
             <h2 id="mobile-astrophotography-heading">Mobile astrophotography with a smartphone</h2>
             <p>You can start taking night-sky photos with the phone already in your pocket. The biggest improvements come from keeping the phone still, choosing a bright target and learning how its camera handles low light. Camera controls differ between phones, so use the closest equivalent setting available on yours.</p>
+
             <h3>Start with a steady phone</h3>
             <ul class="guide-list">
               <li>Rest your phone on a firm surface or use a tripod and secure phone clamp. Set a two-second timer or remote shutter so tapping the screen does not shake the shot.</li>
@@ -226,13 +237,17 @@ bodyEndHtml: "
               <li>For stars and constellations, try your phone’s Night Sight, night mode or long-exposure mode. Keep the phone still throughout the exposure; if stars become short streaks, use a shorter exposure.</li>
               <li>Start with the Moon, bright constellations or a wide view of the night sky. Very faint nebulae and galaxies are harder because phone sensors collect much less light than dedicated astronomy cameras.</li>
             </ul>
+
             <h3>Taking pictures through a telescope</h3>
             <p>For a first try, photograph the Moon through an eyepiece. A phone-to-eyepiece clamp helps line up the camera with the small bright image. Centre the Moon in the eyepiece first, then move the phone slowly until the circular view fills the screen. Reduce exposure to keep lunar detail from turning white. Avoid holding the phone by hand against the eyepiece, and do not use this method on the Sun.</p>
+
             <h3>What to expect</h3>
             <p>Phone night modes often combine several exposures, so they work best when the phone is braced and the scene stays still. City lights can wash out faint stars; choose a darker, open view when you can. A phone is a useful way to practise framing and capture the Moon, constellations and bright sky scenes before deciding whether you need more equipment.</p>
             <p>For more ideas, browse the <a href="./targets.html">target catalogue</a> and check the <a href="./weather.html">astrophotography weather forecast</a> before a session. Never point a phone, telescope or camera at the Sun without a certified solar filter fitted securely over the front of the optics.</p>
           </article>
         </div>
       </section>
+
     </main>
+
     

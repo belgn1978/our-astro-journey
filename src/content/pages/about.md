@@ -134,7 +134,10 @@ bodyEndHtml: "
 
   \  "
 ---
-<main id="page-main" role="main">
+
+    
+
+    <main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
           <h1 class="section-heading">About Our Astrophotography Journey</h1>
@@ -152,6 +155,7 @@ bodyEndHtml: "
             <p>We are also building practical coverage for smart telescope users, including DWARF Mini, DWARF 3, and Seestar-related topics, so newcomers can compare options with honest expectations.</p>
             <p>Our goal is simple: help beginners enjoy the sky more often by combining plain-English guides, real-world image attempts, and transparent review notes.</p>
           </article>
+
           <article class="feature-card">
             <h2>Start here if you are new</h2>
             <p>If you are just getting started, these pages give the quickest route through the site.</p>
@@ -170,4 +174,5 @@ bodyEndHtml: "
         </div>
       </section>
     </main>
+
     

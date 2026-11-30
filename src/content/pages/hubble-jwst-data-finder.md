@@ -27,7 +27,8 @@ beforeHeaderHtml: ""
 footerHtml: ""
 bodyEndHtml: ""
 ---
-<a class="skip-link" href="#page-main">Skip to main content</a>
+
+    <a class="skip-link" href="#page-main">Skip to main content</a>
     <main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
