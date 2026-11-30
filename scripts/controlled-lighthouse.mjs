@@ -19,6 +19,31 @@ const variants = [
   { id: 'production', base: 'https://ourastrojourney.co.uk' },
 ];
 
+const mediaPath = '/reviews/images/dwarf_app_20mb.mp4';
+async function probeVideoRange(base, required) {
+  try {
+    const response = await fetch(base + mediaPath, { headers: { Range: 'bytes=0-1023' } });
+    const result = { status: response.status, contentRange: response.headers.get('content-range'), contentLength: response.headers.get('content-length') };
+    if (required && response.status !== 206) throw new Error(base + ' did not honor a 1 KiB Range request (HTTP ' + response.status + ').');
+    if (response.status === 206) {
+      const body = await response.arrayBuffer();
+      result.receivedBytes = body.byteLength;
+      if (required && body.byteLength !== 1024) throw new Error(base + ' returned ' + body.byteLength + ' range bytes instead of 1024.');
+    } else {
+      await response.body?.cancel();
+    }
+    return result;
+  } catch (error) {
+    if (required) throw error;
+    return { error: String(error.message || error) };
+  }
+}
+const mediaRangeChecks = {
+  source: await probeVideoRange('http://127.0.0.1:4173', true),
+  astro: await probeVideoRange('http://127.0.0.1:4174', true),
+  production: await probeVideoRange('https://ourastrojourney.co.uk', false),
+};
+
 for (let sample = 1; sample <= 3; sample++) {
   for (const page of pages) {
     for (const variant of variants) {
@@ -124,6 +149,11 @@ for (const row of rows) {
       lines.push('- ' + row.page + ', ' + id + ': ' + asset.url + ' — ' + fmt(asset.medianTransferBytes, ' B') + ' (' + asset.type + ', ' + asset.samples + '/3 samples' + (asset.statuses.length ? ', HTTP ' + asset.statuses.join('/') : '') + ')');
     }
   }
+}
+lines.push('', '## Video byte-range probe', '', 'The staging test server and the live site are asked for only the first 1 KiB of the review video. A 206 response confirms that this audit does not need to transfer the full video to read its metadata.', '');
+for (const id of ['source', 'astro', 'production']) {
+  const check = mediaRangeChecks[id];
+  lines.push('- ' + id + ': ' + (check.error || ('HTTP ' + check.status + (check.contentRange ? ', ' + check.contentRange : '') + (check.contentLength ? ', Content-Length ' + check.contentLength : '') + (check.receivedBytes !== undefined ? ', read ' + check.receivedBytes + ' bytes' : ''))));
 }
 lines.push('', '## Lighthouse optimization findings', '');
 for (const row of rows) {

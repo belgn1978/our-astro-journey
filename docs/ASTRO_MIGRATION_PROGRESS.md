@@ -1,6 +1,6 @@
 # Astro migration progress
 
-Updated: 30 November 2026
+Updated: 30 November 2026 (12:30 UTC)
 
 ## Safety boundary
 
@@ -13,12 +13,14 @@ Updated: 30 November 2026
 - The original 38 `.html` files reconcile to 36 public routes plus two prototype fragments (`home-rest.html` and `dvo-main.html`). All 36 public routes are generated at their existing URLs, including `.html` paths and both review index paths. The 189 sitemap URLs, media, downloadable files, `robots.txt` and `CNAME` are copied into the build.
 - The collections cover pages, articles, review listings, tools, guides, galleries and legal pages. Source HTML is still the publishing input so the existing Content Control style publisher can update content without changing its workflow.
 - The migration now converts page content to Astro's `render(entry)` / `<Content />` path. Navigation, mobile menu, skip link/banner, footer and metadata are represented as typed collection data and rendered by Astro components. The extractor no longer stores the shared header/footer as raw HTML fragments. Page-specific source content, scripts and head extras are retained.
-- The previous Astro build already preserved titles, metadata, canonical/resource links, structured data, heading structure, image sources/alt text, scripts and body attributes. The updated CI parity check will verify these again after component conversion.
+- The latest CI parity check passed after component conversion: titles, meta attributes, headings, links, images/alt text, scripts, JSON-LD and body attributes match for all 36 source pages. Live production/source parity also passed for the same 36 routes.
 
 ## Latest completed GitHub Actions verification
 
-Run 46404355559, commit `4008f62cc03512f9568115b825f02835c8379041`:
-https://github.com/belgn1978/our-astro-journey/actions/runs/46404355559
+Run 46413145025, commit `4f331b6badc87ecb3141d65527c41750e8a39b9a`:
+https://github.com/belgn1978/our-astro-journey/actions/runs/46413145025
+
+The verification job passed, including the genuine Astro content renderer/components, 36-page production comparison, test publishing fixture, Chromium/WebKit checks, interactive tools, consent/tracking, axe comparison, controlled Lighthouse runs and generation of separate production and sanitized preview artifacts.
 
 Verified successfully:
 
@@ -29,22 +31,25 @@ Verified successfully:
 - Cookie consent, analytics single-loader/event checks, affiliate tracking and QR event checks in the isolated test site.
 - Hubble/FITS regression check.
 - Axe comparison over 39 route variants at mobile and desktop: source and Astro each had 3 mobile and 2 desktop findings; no new Astro-only findings.
-- Three-run Lighthouse medians for five mobile pages and the desktop homepage. The source-to-Astro performance scores were home 69→68, DVO 72→72, ISS planner 89→90, affiliate links 90→89, DWARF Mini review 87→85; desktop home 91→92. Accessibility scored 100 in every comparison. These results do not demonstrate a broad migration speed improvement.
+- Three-run Lighthouse medians: source/Astro mobile scores were home 69/68 (LCP 10.36/10.36 s), DVO 71/71 (7.65/7.65 s), ISS 90/90 (2.88/2.88 s), affiliate 90/90 (2.88/2.88 s), and DWARF Mini review 85/83 (3.33/3.48 s); desktop home 92/93 (1.73/1.69 s). Accessibility scored 100 in each measured case. Paired transfer sizes were essentially identical except the review page where Astro was about 19 KB higher. These results do not demonstrate a broad migration speed improvement.
 - Protected preview preparation for 36 pages: noindex/noarchive directives, disallow-all robots policy, no Analytics loader and no tracked outbound actions. The preview server verified unauthenticated 401, authenticated 200 and noindex/no-store headers.
 
-The Lighthouse source/Astro hosts use the same local server, without compression or caching. The much higher production scores include different hosting and delivery conditions, so they are not treated as an Astro gain. The local DWARF Mini review transferred about 15.9 MB from the source and 15.7 MB from Astro, versus about 1.5 MB in the production audit. The existing comparison did not expose enough request-level detail to identify why those totals differ. The next run adds top-resource and image/cache-audit diagnostics and blocks Analytics endpoints during all Lighthouse runs. No image-quality tradeoff or performance gain is claimed until those findings are reviewed.
+The paired source/Astro runs used identical local responses with no compression or caching. Production scores were higher (75 home, 78 DVO, 99 ISS, 99 affiliate, 99 review, 97 desktop home), with lower measured LCP and bytes. That comparison also includes GitHub Pages delivery and CDN differences and is not an Astro gain. Request-level diagnostics identified the local DWARF Mini review video as a 14.1 MB transfer on both local hosts, while the production Lighthouse run transferred only about 1.38 MB total. The source HTML uses `preload="metadata"`; the Python static test/preview server did not honor byte-range requests, so a metadata read downloaded the full video. This is a test-server fidelity issue rather than a demonstrated Astro regression. A follow-up change adds protected-server Range support, an isolated test for 206/416 behavior, and a read-only production Range probe before the next comparison. Analytics endpoints were blocked in every Lighthouse run. Large shared assets include the 585 KB homepage hero, 304 KB logo and 107 KB stylesheet. Lighthouse did not produce optimization audit findings for the selected image, cache, responsive-image or render-blocking checks. No Astro speed gain or image-quality tradeoff is claimed.
 
 ## Content Control and protected preview
 
 - The isolated content-sync fixture edits a temporary HTML source, builds it through the extractor and confirms the change appears in generated output, then restores the source. It passed in the latest run.
 - No dashboard code, login/session correction, campaigns, MariaDB, PHP endpoint, server, secret or deployment workflow was changed. This verifies the website publishing input contract, not an end-to-end authenticated Content Control session.
-- The latest phone preview required HTTP Basic Auth and returned noindex headers. Its access credential is encrypted with a public key whose matching private key was in an earlier, now unavailable execution workspace, so that particular temporary URL cannot be handed over. The next migration run rotates the staging public key; the matching private key remains outside the repository for credential recovery. Do not share a preview URL until its credential has been recovered and the external 401/authorized 200 checks are confirmed.
+- Run 46413145025 produced a new protected phone-preview tunnel and an encrypted credential artifact using the current public key. GitHub Actions' local tunnel check passed before publishing. The preview artifact is noindex, analytics-free, and removes tracked outbound actions.
+- The environment's shell returned a 403 for the tunnel, and its cloud browser displayed “Your request was blocked” on both the first request and one reload. This prevents independent confirmation through this environment; it does not establish whether Android access is blocked. The preview URL and access remain withheld until the external review path is confirmed.
+- The fixture verifies source-HTML synchronization but not an authenticated end-to-end Content Control session. The live Content Control dashboard and its infrastructure remain unchanged.
 
 ## Open verification gates
 
-- Run CI against the structured Astro components and content renderer. Fix any build, parity, browser, accessibility or tool regressions it finds.
-- Retrieve the new sanitized build and encrypted staging credential, decrypt it in the isolated execution workspace, and verify the new preview URL from both unauthenticated and authenticated requests before sharing it for Android review.
-- Inspect Lighthouse request-level diagnostics and actual production response headers; then make only evidence-based image, caching or rendering changes. Preserve full-resolution astrophotography source files and avoid reducing image detail.
+- Run CI for byte-range support and the Lighthouse comparison with the corrected range-aware local host; verify whether production honors Range requests.
+- Resolve a user-accessible staging path that enforces authentication, noindex, no analytics and no tracked outbound actions. The current tunnel is blocked from the available cloud browser/network, so it is not ready to share for Android review.
+- Complete broader downloadable-resource/external-link review and verify the isolated publisher contract against available Content Control publishing documentation. The live dashboard remains out of scope.
+- Record final testing, cost and rollback evidence. Production backup/deployment/rollback steps remain unverified; deployment is prohibited until staging review and explicit approval.
 - Complete broader download/external-link review and verify the isolated publisher contract against available Content Control publishing documentation. The live dashboard remains out of scope.
 - Record final testing, cost and rollback evidence. Production backup/deployment/rollback steps remain unverified; deployment is prohibited until staging review and explicit approval.
 

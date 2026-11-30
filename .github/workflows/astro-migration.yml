@@ -70,6 +70,8 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright@1.65.1 lighthouse@13.6.0 @axe-core/playwright@4.10.2
           npx playwright install --with-deps chromium webkit
+      - name: Verify protected staging media byte ranges
+        run: python3 tests/staging-server-range.py
       - name: Run page, mobile, accessibility and tool smoke checks
         run: |
           python3 scripts/staging-server.py --directory . --host 127.0.0.1 --port 4173 > /tmp/oaj-source.log 2>&1 &
