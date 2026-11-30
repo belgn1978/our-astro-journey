@@ -113,7 +113,7 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
         localStorage.removeItem('oaj_cookie_consent_v1');
         sessionStorage.removeItem('oaj_analytics_test');
         document.addEventListener('click', event => {
-          if (event.target.closest('a[data-affiliate]')) event.preventDefault();
+          if (event.target.closest('a[data-affiliate], a[data-destination]')) event.preventDefault();
         }, true);
       });
       await accepted.route('https://www.googletagmanager.com/gtag/js**', route =>
@@ -127,6 +127,13 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
       const affiliateEventCount = await accepted.evaluate(() => Array.from(window.dataLayer || [])
         .filter(call => call[0] === 'event' && call[1] === 'affiliate_click').length);
       if (affiliateEventCount !== 1) failures.push(`Affiliate click generated ${affiliateEventCount} GA4 events; expected once`);
+      await accepted.goto(`${base}/scan.html?utm_source=qr-fixture`, { waitUntil: 'domcontentloaded' });
+      await accepted.locator('a[data-destination]').first().click();
+      const qrEvent = await accepted.evaluate(() => {
+        const events = Array.from(window.dataLayer || []).filter(call => call[0] === 'event' && call[1] === 'qr_landing_click');
+        return { count: events.length, source: events[0]?.[2]?.qr_source };
+      });
+      if (qrEvent.count !== 1 || qrEvent.source !== 'qr-fixture') failures.push('QR landing click tracking did not record its UTM source exactly once');
       await accepted.close();
     }
     if (pageErrors.length) failures.push(`${viewport.name} uncaught page errors: ${pageErrors.join(' | ')}`);
