@@ -1,6 +1,6 @@
 # Astro migration progress
 
-Updated: 30 November 2026 (12:30 UTC)
+Updated: 30 November 2026 (12:40 UTC)
 
 ## Safety boundary
 
@@ -41,13 +41,13 @@ The paired source/Astro runs used identical local responses with no compression 
 - The isolated content-sync fixture edits a temporary HTML source, builds it through the extractor and confirms the change appears in generated output, then restores the source. It passed in the latest run.
 - No dashboard code, login/session correction, campaigns, MariaDB, PHP endpoint, server, secret or deployment workflow was changed. This verifies the website publishing input contract, not an end-to-end authenticated Content Control session.
 - Run 46413145025 produced a new protected phone-preview tunnel and an encrypted credential artifact using the current public key. GitHub Actions' local tunnel check passed before publishing. The preview artifact is noindex, analytics-free, and removes tracked outbound actions.
-- The environment's shell returned a 403 for the tunnel, and its cloud browser displayed “Your request was blocked” on both the first request and one reload. This prevents independent confirmation through this environment; it does not establish whether Android access is blocked. The preview URL and access remain withheld until the external review path is confirmed.
+- The external cloud-browser request to the former tunnel was blocked, so it could not be used to verify the content. The range test exposed the more important issue: `NoIndexHandler` subclassed `SimpleHTTPRequestHandler` without forwarding the configured directory, so the tunnel served the Actions working directory rather than `preview-artifact/dist`. That preview was not fit for user review. The handler now explicitly binds to the requested directory; the isolated test verifies that the page returned at `/` is from the configured preview folder, and CI also compares the tunneled root response byte-for-byte to the sanitized build's `index.html`.
 - The fixture verifies source-HTML synchronization but not an authenticated end-to-end Content Control session. The live Content Control dashboard and its infrastructure remain unchanged.
 
 ## Open verification gates
 
-- Run CI for byte-range support and the Lighthouse comparison with the corrected range-aware local host; verify whether production honors Range requests.
-- Resolve a user-accessible staging path that enforces authentication, noindex, no analytics and no tracked outbound actions. The current tunnel is blocked from the available cloud browser/network, so it is not ready to share for Android review.
+- Run CI to confirm the corrected handler serves the requested directory, passes the Basic Auth/noindex/206/416 fixture, and serves the sanitized root through the phone tunnel.
+- Re-run controlled Lighthouse using the corrected range-aware host and inspect whether production honors Range requests. The previous run's performance comparison is not accepted as final because the local server delivered the wrong content root for the phone preview and did not support media ranges.
 - Complete broader downloadable-resource/external-link review and verify the isolated publisher contract against available Content Control publishing documentation. The live dashboard remains out of scope.
 - Record final testing, cost and rollback evidence. Production backup/deployment/rollback steps remain unverified; deployment is prohibited until staging review and explicit approval.
 - Complete broader download/external-link review and verify the isolated publisher contract against available Content Control publishing documentation. The live dashboard remains out of scope.

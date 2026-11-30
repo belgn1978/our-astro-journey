@@ -28,7 +28,7 @@ handler = partial(SimpleHTTPRequestHandler, directory=str(Path(args.directory).r
 class NoIndexHandler(handler.func):
     def __init__(self, *handler_args, **handler_kwargs):
         self._range_response = None
-        super().__init__(*handler_args, **handler_kwargs)
+        super().__init__(*handler_args, directory=str(Path(args.directory).resolve()), **handler_kwargs)
 
     def _authorize(self):
         if not credentials:

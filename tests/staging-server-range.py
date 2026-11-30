@@ -16,6 +16,7 @@ with tempfile.TemporaryDirectory(prefix='oaj-range-test-') as temporary:
     directory = Path(temporary)
     media = bytes(range(256)) * 512
     (directory / 'clip.mp4').write_bytes(media)
+    (directory / 'index.html').write_text('<!doctype html><title>Correct preview root</title>', encoding='utf-8')
     auth_file = directory / 'auth.txt'
     credentials = 'review:only-for-this-test'
     auth_file.write_text(credentials, encoding='utf-8')
@@ -46,6 +47,11 @@ with tempfile.TemporaryDirectory(prefix='oaj-range-test-') as temporary:
             assert error.code == 401, f'Expected 401, got {error.code}'
 
         authorization = 'Basic ' + base64.b64encode(credentials.encode()).decode()
+        root_request = urllib.request.Request(base + '/', headers={'Authorization': authorization})
+        with urllib.request.urlopen(root_request, timeout=2) as response:
+            assert response.status == 200
+            assert response.read().decode() == '<!doctype html><title>Correct preview root</title>'
+
         request = urllib.request.Request(
             base + '/clip.mp4', headers={'Authorization': authorization, 'Range': 'bytes=10-29'},
         )
@@ -75,7 +81,7 @@ with tempfile.TemporaryDirectory(prefix='oaj-range-test-') as temporary:
             assert error.code == 416, f'Expected 416, got {error.code}'
             assert error.headers.get('Content-Range') == f'bytes */{len(media)}'
 
-        print('PASS: staging preview enforces Basic Auth, noindex/no-store headers and valid 206/416 media range responses.')
+        print('PASS: staging preview serves the configured preview directory, enforces Basic Auth, marks responses noindex/no-store and returns valid 206/416 media ranges.')
     finally:
         process.terminate()
         try:
