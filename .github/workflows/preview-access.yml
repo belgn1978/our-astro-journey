@@ -2,7 +2,7 @@ name: Serve a verified Astro preview with a reviewable credential
 
 on:
   push:
-    branches: [astro-preview-access]
+    branches: [astro-preview-access-20261130]
 
 permissions:
   actions: read
