@@ -8,7 +8,7 @@ on:
 
 permissions:
   contents: read
-  actions: read
+  actions: write
 
 concurrency:
   group: astro-migration-${{ github.ref }}
@@ -23,6 +23,17 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Cancel obsolete migration preview runs
+        if: github.event_name == 'push' && github.ref == 'refs/heads/astro-migration'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "/repos/${GITHUB_REPOSITORY}/actions/runs?branch=astro-migration&per_page=100" \
+            --jq ".workflow_runs[] | select(.workflow_id == ${GITHUB_WORKFLOW_ID}) | select(.status == \"in_progress\") | select(.id != ${GITHUB_RUN_ID}) | .id" \
+            | while read -r run_id; do
+                echo "Cancelling obsolete Astro migration run ${run_id}"
+                gh api --method POST "/repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}/cancel"
+              done
       - name: Require the latest production commit in the migration branch
         run: |
           git fetch origin main
