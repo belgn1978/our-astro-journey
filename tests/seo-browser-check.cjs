@@ -105,6 +105,31 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
         if (await consent.evaluate(() => localStorage.getItem('oaj_cookie_consent_v1')) !== 'denied') failures.push('cookie rejection was not saved');
       }
       await consent.close();
+
+      // Accept consent in a clean browser context and verify that both the
+      // GA configuration and one affiliate click are recorded exactly once.
+      const accepted = await context.newPage();
+      await accepted.addInitScript(() => {
+        Object.defineProperty(navigator, 'webdriver', { get: () => false });
+        localStorage.removeItem('oaj_analytics_owner');
+        localStorage.removeItem('oaj_cookie_consent_v1');
+        sessionStorage.removeItem('oaj_analytics_test');
+        document.addEventListener('click', event => {
+          if (event.target.closest('a[data-affiliate]')) event.preventDefault();
+        }, true);
+      });
+      await accepted.route('https://www.googletagmanager.com/gtag/js**', route =>
+        route.fulfill({ status: 200, contentType: 'application/javascript', body: '' }));
+      await accepted.goto(`${base}/reviews/entries/`, { waitUntil: 'domcontentloaded' });
+      await accepted.locator('.cookie-accept').click();
+      const configureCount = await accepted.evaluate(() => Array.from(window.dataLayer || [])
+        .filter(call => call[0] === 'config' && call[1] === 'G-J4NC85BT9H').length);
+      if (configureCount !== 1) failures.push(`GA4 configuration ran ${configureCount} times after consent; expected once`);
+      await accepted.locator('a[data-affiliate="dwarflab"]').first().click();
+      const affiliateEventCount = await accepted.evaluate(() => Array.from(window.dataLayer || [])
+        .filter(call => call[0] === 'event' && call[1] === 'affiliate_click').length);
+      if (affiliateEventCount !== 1) failures.push(`Affiliate click generated ${affiliateEventCount} GA4 events; expected once`);
+      await accepted.close();
     }
     if (pageErrors.length) failures.push(`${viewport.name} uncaught page errors: ${pageErrors.join(' | ')}`);
     await context.close();
