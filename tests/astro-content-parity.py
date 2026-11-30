@@ -12,12 +12,13 @@ class AuditParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.attrs = {}
-        self.values = {'title': [], 'headings': [], 'links': [], 'images': [], 'scripts': [], 'jsonld': []}
+        self.values = {'title': [], 'meta': [], 'headings': [], 'links': [], 'images': [], 'scripts': [], 'jsonld': []}
         self.current = None
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == 'body': self.attrs['body'] = a
+        if tag == 'meta': self.values['meta'].append(a)
         if tag == 'link': self.values['links'].append(('link', a.get('rel'), a.get('href')))
         if tag == 'a': self.values['links'].append(('anchor', a.get('href'), a.get('data-affiliate')))
         if tag == 'img': self.values['images'].append((a.get('src'), a.get('alt')))
@@ -60,7 +61,7 @@ for entry_path in entries:
         failures.append(f"{source_route}: generated page missing")
         continue
     built = inspect(built_path)
-    for key in ['title', 'headings', 'links', 'images', 'scripts', 'jsonld']:
+    for key in ['title', 'meta', 'headings', 'links', 'images', 'scripts', 'jsonld']:
         if source.values[key] != built.values[key]:
             failures.append(f"{source_route}: {key} differ (source {len(source.values[key])}, build {len(built.values[key])})")
     if source.attrs.get('body', {}) != built.attrs.get('body', {}):
@@ -69,4 +70,4 @@ for entry_path in entries:
 if failures:
     print('\n'.join(f'FAIL {issue}' for issue in failures))
     sys.exit(1)
-print(f'PASS: headings, links, image sources and alt text, scripts, JSON-LD and body attributes match across {len(entries)} source pages.')
+print(f'PASS: titles, meta attributes, headings, links, images and alt text, scripts, JSON-LD and body attributes match across {len(entries)} source pages.')
