@@ -23,18 +23,25 @@ jobs:
           python-version: '3.x'
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-      - name: Validate metadata, links, structured data, robots, and sitemap
+          node-version: '24'
+      - name: Install SEO validation dependency
+        run: python3 -m pip install Pillow
+      - name: Install project dependencies and build Astro site
         run: |
-          python3 -m pip install Pillow
+          npm ci
+          npm run content:check
+          npm run build
+      - name: Validate source and generated metadata, links, structured data, robots, and sitemap
+        run: |
           python3 tests/seo-validation.py
+          python3 tests/seo-validation.py dist
       - name: Install browser audit tools
         run: |
-          npm install --no-save --package-lock=false playwright lighthouse
+          npm install --no-save --package-lock=false playwright@1.65.1 lighthouse@13.6.0
           npx playwright install --with-deps chromium
       - name: Run responsive and consent checks
         run: |
-          nohup python3 -m http.server 4173 > /tmp/oaj-static-server.log 2>&1 < /dev/null &
+          nohup python3 -m http.server 4173 --directory dist > /tmp/oaj-static-server.log 2>&1 < /dev/null &
           echo $! > /tmp/oaj-static-server.pid
           for attempt in $(seq 1 20); do
             if curl --fail --silent http://127.0.0.1:4173/reviews.html > /dev/null; then break; fi

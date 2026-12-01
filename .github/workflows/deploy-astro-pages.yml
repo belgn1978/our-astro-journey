@@ -70,24 +70,30 @@ jobs:
           node-version: '24'
           cache: npm
 
-      - name: Set up Python for rollback validation
-        if: ${{ inputs.operation == 'restore-snapshot' }}
+      - name: Set up Python for release and rollback validation
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Install SEO image-validation dependency
-        if: ${{ inputs.operation == 'restore-snapshot' }}
         run: python3 -m pip install Pillow
 
       - name: Build the Astro release
         if: ${{ inputs.operation == 'release' }}
         run: |
           npm ci
+          npm run content:check
           npm run build
+          python3 tests/astro-content-parity.py dist
+          python3 tests/seo-validation.py dist
           test "$(cat dist/CNAME)" = 'ourastrojourney.co.uk'
+          grep -q 'Allow: /' dist/robots.txt
           ! grep -qx 'Disallow: /' dist/robots.txt
           test -f dist/assets/js/analytics-control.js
+          grep -R -q -F --include='*.html' 'analytics-control.js' dist
+          ! grep -R -q -F --include='*.html' 'noindex,nofollow,noarchive' dist
+          ! grep -R -q -F --include='*.html' 'STAGING PREVIEW' dist
+          ! grep -R -q -F --include='*.html' '__OAJ_ANALYTICS_DISABLED__=true' dist
 
       - name: Check out the locked production snapshot
         if: ${{ inputs.operation == 'restore-snapshot' }}
