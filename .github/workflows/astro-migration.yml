@@ -91,11 +91,17 @@ jobs:
           path: /tmp/oaj-production-snapshot/
           if-no-files-found: error
           retention-days: 90
-      - name: Validate source, built-site SEO and live production baseline
+      - name: Validate source, candidate SEO and deployed-main live baseline
         run: |
+          set -euo pipefail
           python3 tests/seo-validation.py
           python3 tests/seo-validation.py dist
-          python3 tests/live-production-parity.py --root /tmp/oaj-production-snapshot
+          git fetch --no-tags origin main
+          rm -rf /tmp/oaj-deployed-main-source
+          mkdir -p /tmp/oaj-deployed-main-source
+          git archive origin/main | tar -x -C /tmp/oaj-deployed-main-source
+          (cd /tmp/oaj-deployed-main-source && npm ci && npm run build)
+          python3 tests/live-production-parity.py --root /tmp/oaj-deployed-main-source/dist
       - name: Cache preflight browser binaries for the full suite
         uses: actions/cache@v4
         with:
