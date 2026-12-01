@@ -99,6 +99,7 @@
         '<p>' + escapeHtml(site.region) + '</p>' +
         '<p><strong>Distance:</strong> ' + escapeHtml((site.distance / KM_PER_MILE).toFixed(1)) + ' miles</p>' +
         '<p class="darksky-known-quality"><strong>Estimated Bortle:</strong> Checking local sky model…</p>' +
+        '<p class="darksky-attribution">Modeled sky data: <a href="https://darkskysites.com" rel="noopener noreferrer">DarkSkySites.com</a>.</p>' +
         '<p><strong>Visiting:</strong> ' + escapeHtml(site.access) + '</p>' +
         (site.approximateCoordinates ? '<p>Map pin represents the general area, not a specific observing spot.</p>' : '') +
         '<p class="darksky-site-note">Known astronomy location, not a Bortle measurement or a guarantee of public access.</p>' +
@@ -180,6 +181,7 @@
             '<div class="darksky-result-details">' +
             '<span><strong>Distance from search centre</strong><b>' + escapeHtml((p.distance / KM_PER_MILE).toFixed(1)) + ' miles</b></span>' +
             '<span><strong>Sample coordinates</strong><b>' + escapeHtml(lat.toFixed(4)) + ', ' + escapeHtml(lon.toFixed(4)) + '</b></span></div>' +
+            '<p class="darksky-attribution">Modeled sky data: <a href="https://darkskysites.com" rel="noopener noreferrer">DarkSkySites.com</a>.</p>' +
             '<div class="darksky-card-actions"><button class="button darksky-preview-button" type="button" aria-expanded="false">Show mini map</button>' +
             '<a class="button darksky-map-button" href="' + mapUrl + '" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a></div>' +
             '<div class="darksky-mini-map" hidden></div>';
@@ -218,7 +220,7 @@
         });
       }
       status('Found ' + results.length + ' matching sampled estimates near ' + label +
-        '. These are approximate sky-brightness readings, not confirmed public observing sites.');
+        '. These are approximate modeled sky-brightness estimates, not confirmed public observing sites.');
     } catch (error) {
       if (summary()) summary().hidden = true;
       console.error('Dark sky lookup:', error);
