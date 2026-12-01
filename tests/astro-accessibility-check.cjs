@@ -41,6 +41,12 @@ const viewports = [{ name: 'mobile', width: 390, height: 844 }, { name: 'desktop
         if (url === '/target.html' || url.startsWith('/target.html?')) {
           await page.locator('#target-detail').waitFor({ state: 'attached' });
         }
+        // The news calendar is populated by a DOMContentLoaded listener. Playwright's
+        // domcontentloaded navigation can resolve before that handler finishes, so wait
+        // for the mobile list before auditing to avoid a race in the dynamic scroll region.
+        if (viewport.name === 'mobile' && url === '/news.html') {
+          await page.locator('#mobileUpcomingList .mobile-upcoming-days').waitFor({ state: 'attached' });
+        }
         const audit = await new AxeBuilder({ page })
           .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
           .analyze();
