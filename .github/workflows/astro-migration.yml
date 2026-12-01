@@ -1,0 +1,405 @@
+name: Astro migration build and preview
+
+on:
+  push:
+    branches: [astro-migration, astro-final-phase]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: write
+  pages: read
+
+concurrency:
+  group: astro-migration-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the migration branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Require the latest production commit in the migration branch
+        run: |
+          git fetch origin main
+          git merge-base --is-ancestor origin/main HEAD || { echo 'astro-migration is behind main; refresh the branch before continuing.'; exit 1; }
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install SEO image-validation dependency
+        run: python3 -m pip install Pillow
+      - name: Check clean-runner workflow prerequisites
+        run: |
+          set -euo pipefail
+          required_files=(
+            package.json package-lock.json
+            scripts/prepare-pages-site.mjs scripts/staging-server.py scripts/prepare-preview.mjs scripts/controlled-lighthouse.mjs
+            tests/astro-content-parity.py tests/seo-validation.py tests/live-production-parity.py tests/staging-server-range.py
+            tests/seo-browser-check.cjs tests/astro-functional-tools.cjs tests/hubble-download.test.cjs tests/astro-component-contract.cjs
+            tests/astro-accessibility-check.cjs tests/astro-visual-comparison.cjs tests/summarize-visual-comparison.py tests/image-quality.mjs
+            .github/preview-access-public.pem
+          )
+          for file in "${required_files[@]}"; do test -f "$file" || { echo "Missing workflow prerequisite: $file"; exit 1; }; done
+          git cat-file -e '1adff0e233cde9a27018bd8a84d9f959af378539^{commit}'
+          git cat-file -e 'd9e59b3b1a2df2a350dec8d00ecdd452d78a3924^{commit}'
+          for file in scripts/*.mjs tests/*.mjs tests/*.cjs; do node --check "$file"; done
+          python3 -m py_compile scripts/*.py tests/*.py
+          python3 -c 'from PIL import Image; print("Pillow", Image.__version__)'
+      - name: Install project dependencies
+        run: npm ci
+      - name: Build the complete Astro site
+        run: npm run build
+      - name: Verify content collection entries are current
+        run: npm run content:check
+      - name: Verify source and Astro content collection parity
+        run: python3 tests/astro-content-parity.py dist
+      - name: Prepare and validate the isolated current-production snapshot
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/oaj-production-source /tmp/oaj-production-snapshot
+          mkdir -p /tmp/oaj-production-source
+          git archive 1adff0e233cde9a27018bd8a84d9f959af378539 | tar -x -C /tmp/oaj-production-source
+          node scripts/prepare-pages-site.mjs /tmp/oaj-production-source /tmp/oaj-production-snapshot
+          python3 tests/seo-validation.py /tmp/oaj-production-snapshot
+          python3 scripts/staging-server.py --directory /tmp/oaj-production-snapshot --host 127.0.0.1 --port 4176 > /tmp/oaj-production-snapshot.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4176/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:4176/)" = 200
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:4176/reviews/entries/)" = 200
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:4176/assets/css/styles.css)" = 200
+          test "$(cat /tmp/oaj-production-snapshot/CNAME)" = 'ourastrojourney.co.uk'
+          OAJ_PRODUCTION_BASE=http://127.0.0.1:4176 python3 tests/live-production-parity.py --root /tmp/oaj-production-snapshot
+      - name: Store the recoverable current-production source snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: astro-production-source-snapshot
+          path: /tmp/oaj-production-snapshot/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Validate source, built-site SEO and live production baseline
+        run: |
+          python3 tests/seo-validation.py
+          python3 tests/seo-validation.py dist
+          python3 tests/live-production-parity.py --root /tmp/oaj-production-snapshot
+      - name: Cache preflight browser binaries for the full suite
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-oaj-playwright-1.65.1-chromium-webkit
+      - name: Install test tools and verify browser prerequisites
+        run: |
+          npm install --no-save --package-lock=false playwright@1.65.1 lighthouse@13.6.0 @axe-core/playwright@4.10.2
+          node -e "for (const name of ['playwright','lighthouse','@axe-core/playwright','sharp']) { require.resolve(name); console.log('Found', name); }"
+          npx lighthouse --version
+          npx playwright install --with-deps chromium webkit
+          node -e "const {chromium,webkit}=require('playwright'); (async()=>{ for (const browserType of [chromium,webkit]) { const browser=await browserType.launch({headless:true,...(browserType===chromium?{args:['--no-sandbox']}: {})}); await browser.close(); console.log('Browser launch passed:',browserType.name()); } })().catch(error=>{console.error(error);process.exit(1)})"
+      - name: Package validated build for the full suite
+        run: |
+          mkdir -p /tmp/oaj-preflight-package/dist
+          cp -a dist/. /tmp/oaj-preflight-package/dist/
+          printf '%s\n' "$GITHUB_SHA" > /tmp/oaj-preflight-package/release-commit.txt
+      - name: Store validated preflight build
+        uses: actions/upload-artifact@v4
+        with:
+          name: astro-preflight-build
+          path: |
+            /tmp/oaj-preflight-package/dist/
+            /tmp/oaj-preflight-package/release-commit.txt
+          if-no-files-found: error
+          retention-days: 1
+  verify:
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - name: Check out the migration branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Cancel obsolete migration preview runs
+        if: github.event_name == 'push' && github.ref == 'refs/heads/astro-migration'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run_ids="$(gh api "/repos/${GITHUB_REPOSITORY}/actions/runs?branch=astro-migration&per_page=100" \
+            | jq -r '.workflow_runs[] | select(.workflow_id == 435328079 and .status == "in_progress") | .id')"
+          echo "In-progress migration runs returned by GitHub: ${run_ids:-none}"
+          while read -r run_id; do
+            [[ -z "$run_id" || "$run_id" == "$GITHUB_RUN_ID" ]] && continue
+            echo "Cancelling obsolete Astro migration run ${run_id}"
+            gh api --method POST "/repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}/cancel"
+          done <<< "$run_ids"
+      - name: Read the existing GitHub Pages configuration without changing it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "/repos/${GITHUB_REPOSITORY}/pages" > /tmp/oaj-pages-config.json 2> /tmp/oaj-pages-error.txt; then
+            echo '## Read-only GitHub Pages configuration' >> "$GITHUB_STEP_SUMMARY"
+            jq '{html_url, source, build_type, cname, https_enforced}' /tmp/oaj-pages-config.json >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo '## GitHub Pages configuration read' >> "$GITHUB_STEP_SUMMARY"
+            echo 'The read-only API request was not authorized or available to this workflow token.' >> "$GITHUB_STEP_SUMMARY"
+            cat /tmp/oaj-pages-error.txt
+          fi
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install visual report dependency
+        run: python3 -m pip install Pillow
+      - name: Install project dependencies
+        run: npm ci
+      - name: Download the preflight-validated build
+        uses: actions/download-artifact@v4
+        with:
+          name: astro-preflight-build
+          path: preflight-artifact
+      - name: Confirm and restore the exact preflight build
+        run: |
+          test "$(cat preflight-artifact/release-commit.txt)" = "$GITHUB_SHA"
+          test -f preflight-artifact/dist/index.html
+          cp -a preflight-artifact/dist ./dist
+      - name: Restore cached Playwright browser binaries
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-oaj-playwright-1.65.1-chromium-webkit
+      - name: Confirm full-suite source and browser prerequisites
+        id: test-prerequisites
+        run: |
+          test -f dist/index.html
+          test -f tests/astro-functional-tools.cjs
+          test -f tests/astro-accessibility-check.cjs
+          test -f scripts/controlled-lighthouse.mjs
+          git cat-file -e 'd9e59b3b1a2df2a350dec8d00ecdd452d78a3924^{commit}'
+          npm install --no-save --package-lock=false playwright@1.65.1 lighthouse@13.6.0 @axe-core/playwright@4.10.2
+          npx playwright install-deps chromium webkit
+          npx playwright install chromium webkit
+          node -e "for (const name of ['playwright','lighthouse','@axe-core/playwright','sharp']) require.resolve(name)"
+          python3 -c 'from PIL import Image, ImageChops, ImageStat; print("Pillow", Image.__version__)'
+      - name: Compare optimized image quality with the pre-optimization source
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' }}
+        run: npm run images:quality
+      - name: Verify protected staging media byte ranges
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' }}
+        run: python3 tests/staging-server-range.py
+      - name: Start local source, Astro and pre-optimization servers
+        id: comparison-servers
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 scripts/staging-server.py --directory . --host 127.0.0.1 --port 4173 > /tmp/oaj-source.log 2>&1 &
+          echo $! > /tmp/oaj-source.pid
+          python3 scripts/staging-server.py --directory dist --host 127.0.0.1 --port 4174 > /tmp/oaj-astro.log 2>&1 &
+          echo $! > /tmp/oaj-astro.pid
+          mkdir -p /tmp/oaj-pre-optimization
+          git archive d9e59b3b1a2df2a350dec8d00ecdd452d78a3924 | tar -x -C /tmp/oaj-pre-optimization
+          python3 scripts/staging-server.py --directory /tmp/oaj-pre-optimization --host 127.0.0.1 --port 4175 > /tmp/oaj-baseline.log 2>&1 &
+          echo $! > /tmp/oaj-baseline.pid
+          ready=false
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null && curl --fail --silent http://127.0.0.1:4174/ > /dev/null && curl --fail --silent http://127.0.0.1:4175/ > /dev/null; then ready=true; break; fi
+            sleep 1
+          done
+          test "$ready" = true
+      - name: Run Chromium page and SEO checks
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' && steps.comparison-servers.outcome == 'success' }}
+        run: OAJ_TEST_BASE=http://127.0.0.1:4174 node tests/seo-browser-check.cjs
+      - name: Run WebKit page and SEO checks
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' && steps.comparison-servers.outcome == 'success' }}
+        run: OAJ_TEST_BASE=http://127.0.0.1:4174 OAJ_BROWSER_ENGINE=webkit node tests/seo-browser-check.cjs
+      - name: Verify interactive astronomy tools
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' && steps.comparison-servers.outcome == 'success' }}
+        run: OAJ_TEST_BASE=http://127.0.0.1:4174 node tests/astro-functional-tools.cjs
+      - name: Verify Hubble download regression checks
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' }}
+        run: node tests/hubble-download.test.cjs
+      - name: Verify native Astro component contracts
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' }}
+        run: node tests/astro-component-contract.cjs
+      - name: Compare source and Astro accessibility findings
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' && steps.comparison-servers.outcome == 'success' }}
+        run: |
+          CHROME_BIN="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")" \
+            OAJ_SOURCE_BASE=http://127.0.0.1:4173 OAJ_ASTRO_BASE=http://127.0.0.1:4174 node tests/astro-accessibility-check.cjs
+      - name: Capture visual regression screenshots
+        id: visual-capture
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' && steps.comparison-servers.outcome == 'success' }}
+        run: CHROME_BIN="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")" node tests/astro-visual-comparison.cjs
+      - name: Summarize visual comparison screenshots
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' && steps.visual-capture.outcome == 'success' }}
+        run: python3 tests/summarize-visual-comparison.py
+      - name: Run repeated controlled Lighthouse comparisons
+        if: ${{ !cancelled() && steps.test-prerequisites.outcome == 'success' && steps.comparison-servers.outcome == 'success' }}
+        run: |
+          CHROME_BIN="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")" node scripts/controlled-lighthouse.mjs
+          cat reports/lighthouse/controlled-comparison.md >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo
+            echo '## Production hosting response headers'
+            echo '```text'
+            headers="$(curl --silent --head --location --compressed https://ourastrojourney.co.uk/ | grep -Ei '^(HTTP/|content-encoding:|cache-control:|age:|x-proxy-cache:|vary:|via:)' || true)"
+            echo "$headers"
+            printf '%s\n' "$headers"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload unmodified production build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: astro-production-build
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Prepare noindex, analytics-free staging files
+        run: |
+          node scripts/prepare-preview.mjs
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path('dist')
+          pages = list(root.rglob('*.html'))
+          assert pages, 'No HTML pages were generated'
+          for page in pages:
+              text = page.read_text(encoding='utf-8')
+              assert 'noindex,nofollow,noarchive' in text, f'Missing noindex directive: {page}'
+              assert 'analytics-control.js' not in text, f'Analytics loader remains: {page}'
+              import re
+              assert not re.search(r"window\.location\.replace\(\s*['\"]https://ourastrojourney\.co\.uk/", text), f'Preview redirect leaves the protected staging site: {page}'
+          assert 'Disallow: /' in (root / 'robots.txt').read_text(encoding='utf-8')
+          print(f'PASS: {len(pages)} preview pages are noindex and omit the analytics loader.')
+          PY
+      - name: Upload diagnostics from this run
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: astro-migration-reports
+          path: |
+            reports/lighthouse/
+            reports/visual-comparison/
+            reports/image-quality/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Package sanitized staging build
+        run: |
+          mkdir -p /tmp/oaj-preview-package/dist
+          cp -a dist/. /tmp/oaj-preview-package/dist/
+          printf '%s\n' "$GITHUB_SHA" > /tmp/oaj-preview-package/release-commit.txt
+
+      - name: Upload sanitized staging build
+        uses: actions/upload-artifact@v4
+        with:
+          name: astro-migration-preview-build
+          path: |
+            /tmp/oaj-preview-package/dist/
+            /tmp/oaj-preview-package/release-commit.txt
+          if-no-files-found: error
+          retention-days: 14
+
+  phone-preview:
+    if: github.event_name == 'push'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 115
+    steps:
+      - name: Check out the migration branch
+        uses: actions/checkout@v4
+      - name: Download the verified staging build
+        uses: actions/download-artifact@v4
+        with:
+          name: astro-migration-preview-build
+          path: preview-artifact
+      - name: Confirm downloaded staging build layout
+        run: |
+          test "$(cat preview-artifact/release-commit.txt)" = "$GITHUB_SHA"
+          test -f preview-artifact/dist/index.html
+      - name: Serve the static preview with noindex headers
+        run: |
+          python3 - <<'PY'
+          import secrets
+          with open('/tmp/oaj-preview-auth', 'w', encoding='utf-8') as f:
+              f.write('oaj-review:' + secrets.token_urlsafe(24))
+          PY
+          chmod 600 /tmp/oaj-preview-auth
+          echo "::add-mask::$(cat /tmp/oaj-preview-auth)"
+          openssl pkeyutl -encrypt -pubin -inkey .github/preview-access-public.pem \
+            -in /tmp/oaj-preview-auth -out preview-access.enc \
+            -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256
+          python3 scripts/staging-server.py --directory preview-artifact/dist --host 127.0.0.1 --port 4173 --basic-auth-file /tmp/oaj-preview-auth > /tmp/oaj-preview.log 2>&1 &
+          echo $! > /tmp/oaj-preview.pid
+          for attempt in $(seq 1 30); do
+            if [ "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:4173/)" = 401 ]; then break; fi
+            sleep 1
+          done
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:4173/)" = 401
+          curl --fail --silent --user "$(cat /tmp/oaj-preview-auth)" -I http://127.0.0.1:4173/ | grep -qi 'X-Robots-Tag: noindex'
+          curl --fail --silent --user "$(cat /tmp/oaj-preview-auth)" http://127.0.0.1:4173/ | cmp - preview-artifact/dist/index.html
+      - name: Open a temporary phone-accessible preview
+        id: tunnel
+        run: |
+          curl --fail --location --retry 3 https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 --output /tmp/cloudflared
+          chmod +x /tmp/cloudflared
+          /tmp/cloudflared tunnel --url http://127.0.0.1:4173 --no-autoupdate --loglevel info > /tmp/cloudflared.log 2>&1 &
+          echo $! > /tmp/cloudflared.pid
+          for attempt in $(seq 1 60); do
+            url=$(grep -Eo 'https://[a-zA-Z0-9.-]+\.trycloudflare\.com' /tmp/cloudflared.log | head -1 || true)
+            if [ -n "$url" ]; then break; fi
+            sleep 2
+          done
+          if [ -z "$url" ]; then cat /tmp/cloudflared.log; exit 1; fi
+          # Verify the public tunnel reaches the authenticated server; the URL alone must not expose files.
+          for attempt in $(seq 1 30); do
+            code=$(curl --silent --output /dev/null --write-out '%{http_code}' "$url/" || true)
+            if [ "$code" = 401 ]; then break; fi
+            sleep 2
+          done
+          test "$code" = 401
+          curl --fail --silent --user "$(cat /tmp/oaj-preview-auth)" -I "$url/" | grep -qi 'X-Robots-Tag: noindex'
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          {
+            echo '## Astro migration phone preview'
+            echo
+            echo "**Preview URL:** $url"
+            echo
+            echo 'This temporary preview expires when this workflow run ends. It is marked noindex, does not load Google Analytics, and disables tracked affiliate, donation and campaign actions.'
+          } >> "$GITHUB_STEP_SUMMARY"
+          printf '%s\n' "$url" > preview-url.txt
+          echo "Temporary preview ready: $url"
+      - name: Publish the temporary preview address
+        uses: actions/upload-artifact@v4
+        with:
+          name: astro-phone-preview-url
+          path: preview-url.txt
+          retention-days: 1
+      - name: Publish protected preview access details
+        uses: actions/upload-artifact@v4
+        with:
+          name: astro-phone-preview-access
+          path: preview-access.enc
+          retention-days: 1
+      - name: Remove temporary plaintext credential
+        if: always()
+        run: rm -f /tmp/oaj-preview-auth preview-access.enc
+      - name: Keep the preview available for review
+        run: sleep 105m

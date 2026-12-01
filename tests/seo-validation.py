@@ -10,8 +10,9 @@ import sys
 import xml.etree.ElementTree as ET
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
 SITE = 'https://ourastrojourney.co.uk/'
+EXCLUDED_SOURCE_DIRS = {'.git', '.astro', 'dist', 'node_modules', 'src', 'tests', 'docs', 'backend-ionos'}
 DYNAMIC_CANONICAL = {'target.html', 'target-category.html'}
 DYNAMIC_H1 = {'target.html'}
 NOINDEX_CANONICAL_EXCEPTIONS = {'scan.html'}
@@ -31,6 +32,7 @@ class Page(HTMLParser):
         self.canonical = []
         self.robots = []
         self.meta_keys = []
+        self.invalid_meta_marker = False
         self.h1 = 0
         self.links = []
         self.images = []
@@ -47,6 +49,7 @@ class Page(HTMLParser):
         elif tag == 'meta' and a.get('name', '').lower() == 'robots':
             self.robots.append(a.get('content', '').lower())
         if tag == 'meta':
+            if 'meta' in a: self.invalid_meta_marker = True
             key = a.get('name', '').lower() or a.get('property', '').lower()
             if key: self.meta_keys.append(key)
         elif tag == 'link' and 'canonical' in a.get('rel', []):
@@ -69,10 +72,11 @@ class Page(HTMLParser):
 errors, warnings = [], []
 pages = {}
 for f in ROOT.rglob('*.html'):
-    if '.git' in f.parts: continue
+    if any(part in EXCLUDED_SOURCE_DIRS for part in f.relative_to(ROOT).parts): continue
     page = Page(); page.feed(f.read_text(encoding='utf-8', errors='replace'))
     rel = f.relative_to(ROOT).as_posix(); pages[rel] = page
     noindex = any('noindex' in x for x in page.robots)
+    if page.invalid_meta_marker: errors.append(f'{rel}: invalid meta= tag attribute')
     for field, vals in [('title', page.title), ('description', page.description)]:
         if len(vals) != 1 or not vals[0].strip(): errors.append(f'{rel}: expected exactly one non-empty {field}')
     if len(page.canonical) > 1: errors.append(f'{rel}: multiple canonical tags')

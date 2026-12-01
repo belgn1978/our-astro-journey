@@ -29,11 +29,16 @@
     <link rel="icon" type="image/png" sizes="16x16" href="../../assets/images/branding/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../../assets/images/branding/apple-touch-icon.png" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="stylesheet" href="../../assets/css/reset.css" />
     <link rel="stylesheet" href="../../assets/css/styles.css?v=20260917-nav4" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="../../assets/css/affiliate.css?v=20261006-1" />
-    <script src="/assets/js/analytics-control.js?v=20261123-fix2"></script>
+    <script src="/assets/js/analytics-control.js?v=20261123-fix2" defer></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -96,7 +101,7 @@
   <body class="review-entry-page">
     <a class="skip-link" href="#page-main">Skip to main content</a>
     <header id="header-main">
-      <div class="logo-container"><a href="../../" class="nav-link logo-link" id="logo"><img src="../../assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="1408" height="768"></a></div>
+      <div class="logo-container"><a href="../../" class="nav-link logo-link" id="logo"><img src="../../assets/images/branding/logo.png" alt="Our Astro Journey home" class="logo-img" width="312" height="170"></a></div>
       <button type="button" id="mobile-menu-button" class="mobile-menu-toggle" aria-label="Open navigation menu" aria-controls="mobile-navigation-main" aria-expanded="false">
         <i class="fas fa-bars" aria-hidden="true"></i>
       </button>
@@ -145,7 +150,11 @@
                 <p>The app itself includes a number of useful features, and it also gives you access to a community element that makes the experience more social and collaborative.</p>
             </div>
             <div class="rev-img">
-              <img src="../images/dwarfmini.jpg" alt="Dwarf Mini smart telescope" width="1200" height="1600" fetchpriority="high" />
+              <picture>
+                <source type="image/avif" srcset="../images/dwarfmini-640.avif 640w, ../images/dwarfmini-1040.avif 1040w" sizes="(max-width: 700px) 100vw, min(48vw, 42rem)">
+                <source type="image/webp" srcset="../images/dwarfmini-640.webp 640w, ../images/dwarfmini-1040.webp 1040w" sizes="(max-width: 700px) 100vw, min(48vw, 42rem)">
+                <img src="../images/dwarfmini.jpg" alt="Dwarf Mini smart telescope" width="1200" height="1600" loading="lazy" decoding="async" />
+              </picture>
             </div>
           </div>
         </div>

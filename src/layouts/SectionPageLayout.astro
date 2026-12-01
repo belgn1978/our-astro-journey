@@ -1,0 +1,23 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  page: any;
+  Content: any;
+}
+const { page, Content } = Astro.props;
+const nativePage = Boolean(page.data.pageHeading);
+---
+<BaseLayout page={page}>
+  {nativePage ? (
+    <main id="page-main" role="main" class={`content-page content-${page.data.kind}`}>
+      <section class="page-hero">
+        <div class="content-wrapper">
+          <h1 class="section-heading">{page.data.pageHeading}</h1>
+          {page.data.pageIntro && <p class="section-intro">{page.data.pageIntro}</p>}
+        </div>
+      </section>
+      <Content />
+    </main>
+  ) : <Content />}
+</BaseLayout>

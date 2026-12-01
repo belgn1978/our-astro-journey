@@ -1,0 +1,71 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import PageMetadata from '../components/PageMetadata.astro';
+
+interface Props {
+  page: {
+    data: {
+      lang: string;
+      title: string;
+      meta: Record<string, unknown>[];
+      canonical?: string;
+      description?: string;
+      kind: string;
+      source?: string;
+      heroImage?: string;
+      heroAlt?: string;
+      headExtrasHtml: string;
+      headerData: Record<string, unknown> | null;
+      beforeHeaderData: Record<string, unknown>;
+      footerData: Record<string, unknown> | null;
+      bodyEndHtml: string;
+      bodyAttributes: Record<string, string | boolean>;
+    };
+  };
+}
+const { page } = Astro.props;
+const canonicalInLegacyHead = /<link\b[^>]*\brel=["']canonical["']/i.test(page.data.headExtrasHtml);
+const nativeArticleData = !page.data.source && page.data.kind === 'article' && page.data.headline ? {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: page.data.headline,
+  description: page.data.description,
+  url: page.data.canonical,
+  image: page.data.heroImage ? new URL(page.data.heroImage, Astro.site).href : undefined,
+  datePublished: page.data.datePublished?.toISOString(),
+  dateModified: page.data.dateModified?.toISOString(),
+  author: { '@type': 'Person', name: page.data.author ?? 'Our Astro Journey' },
+  publisher: { '@type': 'Organization', name: 'Our Astro Journey', url: 'https://ourastrojourney.co.uk/' },
+} : null;
+---
+<!doctype html>
+<html lang={page.data.lang}>
+  <head>
+    <PageMetadata title={page.data.title} meta={page.data.meta} canonical={canonicalInLegacyHead ? undefined : page.data.canonical} description={page.data.description} kind={page.data.kind} image={page.data.heroImage} imageAlt={page.data.heroAlt} native={!page.data.source} />
+    {!page.data.source && (
+      <>
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/branding/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/branding/favicon-16x16.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+        <link rel="stylesheet" href="/assets/css/reset.css" />
+        <link rel="stylesheet" href="/assets/css/styles.css?v=20260917-nav4" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+        <script src="/assets/js/analytics-control.js?v=20261123-fix2" defer></script>
+      </>
+    )}
+    <Fragment set:html={page.data.headExtrasHtml} />
+    {nativeArticleData && <script type="application/ld+json" set:html={JSON.stringify(nativeArticleData).replace(/</g, '\\u003c')} />}
+  </head>
+  <body {...page.data.bodyAttributes}>
+    <SiteHeader header={page.data.headerData} leading={page.data.beforeHeaderData} useDefaultChrome={!page.data.source} />
+    <slot />
+    <SiteFooter footer={page.data.footerData} useDefaultChrome={!page.data.source} />
+    <Fragment set:html={page.data.bodyEndHtml} />
+    {!page.data.source && <script src="/assets/js/main.js?v=20261123-legalfix" defer></script>}
+    {!page.data.source && <script src="/assets/js/affiliate-tracking.js?v=20261006-1" defer></script>}
+  </body>
+</html>

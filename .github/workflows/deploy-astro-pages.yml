@@ -1,0 +1,155 @@
+name: Manually deploy Astro Pages release or restore snapshot
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Select the release or the locked pre-migration production snapshot.
+        type: choice
+        options:
+          - release
+          - restore-snapshot
+        required: true
+        default: release
+      confirm_production_action:
+        description: Set true only after Matt approves this exact release or rollback.
+        type: boolean
+        required: true
+        default: false
+      release_commit:
+        description: Full main commit SHA of the approved release candidate (required for release).
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages-production
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: ${{ inputs.confirm_production_action == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: write
+      pages: write
+    steps:
+      - name: Require the default production branch
+        run: |
+          test "$GITHUB_REF" = "refs/heads/main" || {
+            echo 'Run this workflow from main after the candidate has been approved and integrated.'
+            exit 1
+          }
+
+      - name: Configure the approved GitHub Pages workflow source
+        uses: actions/configure-pages@v5
+
+      - name: Check out the approved release source
+        if: ${{ inputs.operation == 'release' }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_commit }}
+          fetch-depth: 0
+
+      - name: Confirm the release is the selected main commit
+        if: ${{ inputs.operation == 'release' }}
+        env:
+          RELEASE_COMMIT: ${{ inputs.release_commit }}
+        run: |
+          test "$GITHUB_REF" = "refs/heads/main"
+          test "$(git rev-parse HEAD)" = "$RELEASE_COMMIT"
+          git merge-base --is-ancestor 1adff0e233cde9a27018bd8a84d9f959af378539 HEAD
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Set up Python for release and rollback validation
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install SEO image-validation dependency
+        run: python3 -m pip install Pillow
+
+      - name: Build the Astro release
+        if: ${{ inputs.operation == 'release' }}
+        run: |
+          npm ci
+          npm run content:check
+          npm run build
+          python3 tests/astro-content-parity.py dist
+          python3 tests/seo-validation.py dist
+          test "$(cat dist/CNAME)" = 'ourastrojourney.co.uk'
+          grep -q 'Allow: /' dist/robots.txt
+          ! grep -qx 'Disallow: /' dist/robots.txt
+          test -f dist/assets/js/analytics-control.js
+          grep -R -q -F --include='*.html' 'analytics-control.js' dist
+          ! grep -R -q -F --include='*.html' 'noindex,nofollow,noarchive' dist
+          ! grep -R -q -F --include='*.html' 'STAGING PREVIEW' dist
+          ! grep -R -q -F --include='*.html' '__OAJ_ANALYTICS_DISABLED__=true' dist
+
+      - name: Check out the locked production snapshot
+        if: ${{ inputs.operation == 'restore-snapshot' }}
+        uses: actions/checkout@v4
+        with:
+          ref: 1adff0e233cde9a27018bd8a84d9f959af378539
+          path: production-snapshot
+          fetch-depth: 0
+
+      - name: Prepare the previous public website in an isolated directory
+        if: ${{ inputs.operation == 'restore-snapshot' }}
+        run: node scripts/prepare-pages-site.mjs production-snapshot pages-site
+
+      - name: Validate the isolated rollback tree
+        if: ${{ inputs.operation == 'restore-snapshot' }}
+        run: |
+          python3 tests/seo-validation.py pages-site
+          python3 scripts/staging-server.py --directory pages-site --host 127.0.0.1 --port 4175 > /tmp/oaj-rollback.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4175/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:4175/)" = 200
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:4175/reviews/entries/)" = 200
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:4175/assets/css/styles.css)" = 200
+          test "$(cat pages-site/CNAME)" = 'ourastrojourney.co.uk'
+
+      - name: Upload the selected site artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ inputs.operation == 'release' && 'dist' || 'pages-site' }}
+
+      - name: Record source and recovery reference
+        run: |
+          {
+            echo '## Prepared production Pages artifact'
+            echo
+            echo "Operation: ${{ inputs.operation }}"
+            echo "Workflow source commit: $GITHUB_SHA"
+            echo 'Recovery snapshot: main commit 1adff0e233cde9a27018bd8a84d9f959af378539'
+            echo 'CNAME retained: ourastrojourney.co.uk'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    if: ${{ inputs.confirm_production_action == true }}
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the selected artifact to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
