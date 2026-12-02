@@ -110,7 +110,8 @@ async function runViewport(viewport) {
     assert.equal(calls.length, 0, 'page load must not call the Worker');
 
     await advanced.locator('summary').first().click();
-    await page.waitForFunction(() => document.querySelector('#darksky-advanced-tools')?.dataset.loaded === 'true');
+    await page.waitForFunction(() => ['true', 'false'].includes(document.querySelector('#darksky-advanced-tools')?.dataset.loaded), undefined, { timeout: 6000 });
+    assert.equal(await advanced.getAttribute('data-loaded'), 'true', 'Advanced Tools must initialise: ' + await advanced.getAttribute('data-load-error'));
     assert.equal(calls.length, 0, 'opening Advanced Tools must not call the Worker');
     for (const id of ['history', 'directions', 'comparison', 'skytrack', 'planner']) {
       await page.locator('#feature-' + id).check();
