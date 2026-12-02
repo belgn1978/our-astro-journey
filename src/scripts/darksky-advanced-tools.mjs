@@ -339,6 +339,9 @@ export function initDarkSkyAdvancedTools() {
     const enabled = prefs.features[key] === true;
     if (checkbox) checkbox.checked = enabled;
     if (panel) panel.hidden = !enabled;
+    document.querySelectorAll('[data-feature-control="' + key + '"]').forEach(control => {
+      control.hidden = !enabled;
+    });
     syncSharedTargets();
   };
   const persist = () => safeSave(prefs);
