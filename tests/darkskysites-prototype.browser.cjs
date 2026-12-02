@@ -48,6 +48,7 @@ function serve() {
         finderDisabled: document.querySelector('#finder-form button').disabled,
         everyFinderCardCredited: [...document.querySelectorAll('#finder-results .result-card .attribution a')].length === 2,
         historyAndDirectionCharts: document.querySelectorAll('svg[role="img"]').length === 2,
+        chartRegionsFocusable: [...document.querySelectorAll('.chart-wrap')].every(node => node.tabIndex === 0 && node.getAttribute('aria-label')),
         historyGapNamed: [...document.querySelectorAll('#history-chart svg text')].some(node => node.textContent === 'Unavailable'),
         equivalentTables: document.querySelectorAll('.chart-table').length === 3,
         plannerDisabled: document.querySelector('#planner-form button').disabled,
@@ -55,7 +56,9 @@ function serve() {
       }));
       const accessibility = await new AxeBuilder({ page }).analyze();
       if (Object.values(checks).some(value => !value)) failures.push(name + ': failed layout/fixture checks ' + JSON.stringify(checks));
-      if (accessibility.violations.length) failures.push(name + ': axe violations ' + JSON.stringify(accessibility.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.length }))));
+      if (accessibility.violations.length) failures.push(name + ': axe violations ' + JSON.stringify(accessibility.violations.map(v => ({
+        id: v.id, impact: v.impact, nodes: v.nodes.map(node => ({ target: node.target, summary: node.failureSummary }))
+      }))));
       if (pageErrors.length) failures.push(name + ': browser errors ' + JSON.stringify(pageErrors));
       if (externalRequests.length) failures.push(name + ': unexpected network requests ' + JSON.stringify(externalRequests));
       console.log(JSON.stringify({ viewport: name, checks, axeViolations: accessibility.violations.length, consoleErrors: pageErrors.length, externalRequests: externalRequests.length }));

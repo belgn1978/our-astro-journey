@@ -11,6 +11,7 @@ h2 { line-height: 1.2; }
 a { color: #9fc9ff; text-underline-offset: .2em; }
 a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #ffcc66; outline-offset: 3px; }
 .chart-wrap { width: 100%; overflow-x: auto; }
+.chart-wrap:focus-visible { outline: 3px solid #ffcc66; outline-offset: 3px; }
 svg { display: block; width: min(100%, 48rem); height: auto; margin: .5rem auto; }
 .chart-table { border-collapse: collapse; width: 100%; margin: .75rem 0; }
 .chart-table th, .chart-table td { text-align: left; padding: .55rem; border-bottom: 1px solid #44516a; }
