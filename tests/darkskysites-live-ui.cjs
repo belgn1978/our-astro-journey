@@ -2,6 +2,22 @@
 const { chromium } = require('playwright');
 const AxeBuilder = require('@axe-core/playwright').default;
 const assert = require('node:assert/strict');
+const collectFailures = process.env.DARKSKY_COLLECT_FAILURES === '1';
+const diagnosticFailures = [];
+let activeViewport = 'unknown';
+if (collectFailures) {
+  for (const name of ['deepEqual', 'equal', 'match', 'ok']) {
+    const strictCheck = assert[name].bind(assert);
+    assert[name] = (...args) => {
+      try { return strictCheck(...args); }
+      catch (error) {
+        const failure = { viewport: activeViewport, assertion: name, message: error.message };
+        diagnosticFailures.push(failure);
+        console.error('DARKSKY_FEATURE_ASSERTION ' + JSON.stringify(failure));
+      }
+    };
+  }
+}
 
 const API_HOST = 'oaj-darksky-proxy.matt-f77.workers.dev';
 const basePoints = [
@@ -14,6 +30,7 @@ const envelope = data => ({
 });
 
 async function runViewport(viewport) {
+  activeViewport = viewport.width + 'x' + viewport.height;
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   const context = await browser.newContext({ viewport });
   const page = await context.newPage();
@@ -226,7 +243,8 @@ async function runViewport(viewport) {
       failedRequests: failedRequests.slice(0, 10),
       workerRoutes: calls.slice(0, 30)
     }));
-    throw error;
+    if (!collectFailures) throw error;
+    diagnosticFailures.push({ viewport: activeViewport, assertion: 'runtime', message: error.message });
   } finally {
     await context.close();
     await browser.close();
@@ -236,4 +254,10 @@ async function runViewport(viewport) {
 (async () => {
   await runViewport({ width: 390, height: 844 });
   await runViewport({ width: 1280, height: 900 });
+  if (collectFailures) {
+    console.log('DARKSKY_FEATURE_DIAGNOSTIC_SUMMARY ' + JSON.stringify({
+      viewports: ['390x844', '1280x900'], failureCount: diagnosticFailures.length, failures: diagnosticFailures
+    }));
+    if (diagnosticFailures.length) process.exitCode = 1;
+  }
 })().catch(error => { console.error(error); process.exitCode = 1; });
