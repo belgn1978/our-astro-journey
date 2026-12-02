@@ -365,10 +365,10 @@ export function initDarkSkyAdvancedTools() {
       if (!details.hidden) { prefs.help[key] = details.open; persist(); }
     };
     details.addEventListener('toggle', saveHelpPreference);
-    // The native toggle event is queued by the browser. Save after the summary's
-    // default action too, so an immediate navigation cannot lose the preference.
+    // Persist the predicted state during click dispatch; native <details> toggle
+    // events are queued, so an immediate reload can otherwise race the save.
     details.querySelector('summary')?.addEventListener('click', () => {
-      queueMicrotask(saveHelpPreference);
+      if (!details.hidden) { prefs.help[key] = !details.open; persist(); }
     });
   });
   const updateExplanations = () => {
