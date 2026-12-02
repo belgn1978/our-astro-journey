@@ -12,6 +12,7 @@ on:
       - 'src/scripts/darksky-advanced-tools.mjs'
       - 'assets/js/darksky-finder.js'
       - 'tests/darkskysites-live-ui.cjs'
+      - 'tests/darkskysites-loader-diagnostic.cjs'
       - 'experiments/darkskysites-prototype/**'
       - 'tests/darkskysites-preparation.test.mjs'
       - 'tests/darkskysites-prototype.browser.cjs'
@@ -52,6 +53,8 @@ jobs:
           done
           cat /tmp/darksky-site-http.log
           exit 1
+      - name: Diagnose advanced-tools lazy loading at mobile and desktop
+        run: node tests/darkskysites-loader-diagnostic.cjs
       - name: Check live-client integration on mobile and desktop with mocked upstream
         run: node tests/darkskysites-live-ui.cjs
       - name: Audit built Dark Sky page on mobile
