@@ -69,6 +69,7 @@ async function diagnose(viewport) {
         open: advanced?.open ?? null,
         loaded: advanced?.dataset.loaded ?? null,
         loadingMessage: status?.textContent?.trim() ?? null,
+        loadError: advanced?.dataset.loadError || null,
         scripts: [...document.scripts].map(script => ({
           src: script.src || null,
           type: script.type || null,
@@ -85,7 +86,7 @@ async function diagnose(viewport) {
     if (!diagnostic.ready || diagnostic.pageErrors.length || diagnostic.requestFailures.some(item => item.url.includes('.js') || item.url.includes('.mjs'))) {
       console.error('DARKSKYSITES_LOADER_DIAGNOSTIC ' + JSON.stringify(diagnostic));
     }
-    assert.equal(diagnostic.ready, true, 'Advanced Tools loader must reach ready state');
+    assert.equal(diagnostic.ready, true, 'Advanced Tools loader must reach ready state; state=' + diagnostic.dom.loaded + '; error=' + (diagnostic.dom.loadError || 'none'));
     assert.deepEqual(diagnostic.pageErrors, [], 'page must have no uncaught JavaScript errors');
     assert.deepEqual(diagnostic.apiCallsBeforeFinder, [], 'opening Advanced Tools must not call the Worker');
     return diagnostic;
