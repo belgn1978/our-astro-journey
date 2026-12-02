@@ -45,7 +45,16 @@ const viewports = [{ name: 'mobile', width: 390, height: 844 }, { name: 'desktop
         // domcontentloaded navigation can resolve before that handler finishes, so wait
         // for the mobile list before auditing to avoid a race in the dynamic scroll region.
         if (viewport.name === 'mobile' && url === '/news.html') {
-          await page.locator('#mobileUpcomingList .mobile-upcoming-days').waitFor({ state: 'attached' });
+          await page.waitForFunction(() => {
+            const list = document.querySelector('#mobileUpcomingList');
+            return list?.querySelectorAll('.mobile-upcoming-day').length === 7 &&
+              list.querySelectorAll('button').length === 1;
+          });
+          // The list is populated by a DOMContentLoaded listener. Wait for the
+          // rendered calendar layout to settle before Axe inspects scroll regions.
+          await page.evaluate(() => new Promise(resolve => {
+            requestAnimationFrame(() => requestAnimationFrame(resolve));
+          }));
         }
         const audit = await new AxeBuilder({ page })
           .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])

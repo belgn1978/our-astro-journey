@@ -1,0 +1,14 @@
+# TEMPLATE ONLY. This is not the existing live Worker configuration.
+# Do not rename this file to wrangler.toml or deploy until the current
+# Worker source, bindings, routes, compatibility settings and rollback version
+# have been obtained and reviewed.
+name = "oaj-darksky-proxy"
+main = "src/index.ts"
+compatibility_date = "2026-12-02"
+
+# Add only after checking the current Worker:
+# - preserve every existing binding and route
+# - keep DARKSKYSITES_API_KEY as an encrypted Worker secret
+# - add stateful global quota protection only after confirming the free
+#   allowance and the binding/storage design
+# - keep all new API-dependent feature flags false by default
