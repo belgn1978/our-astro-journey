@@ -130,10 +130,11 @@ async function runViewport(viewport) {
 
     await page.reload({ waitUntil: 'networkidle' });
     assert.equal(await page.locator('#darksky-advanced-tools').evaluate(node => node.open), false);
-    assert.equal(await page.locator('#feature-history').isChecked(), true, 'feature preferences should persist locally');
-    assert.equal(calls.length, 0, 'restoring preferences must not call the Worker');
+    assert.equal(calls.length, 0, 'page reload must not call the Worker');
     await page.locator('#darksky-advanced-tools summary').click();
     await page.waitForFunction(() => document.querySelector('#darksky-advanced-tools')?.dataset.loaded === 'true');
+    assert.equal(await page.locator('#feature-history').isChecked(), true, 'feature preferences should persist locally');
+    assert.equal(calls.length, 0, 'restoring preferences must not call the Worker');
     assert.equal(await page.locator('#explanations-toggle').getAttribute('aria-pressed'), 'true');
     assert.equal(await page.locator('[data-help-key="history"]').evaluate(node => node.open), false,
       'individual explanation preference should persist');
