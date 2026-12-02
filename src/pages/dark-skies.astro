@@ -9,6 +9,7 @@ const Layout = page.data.kind === 'article' ? EditorialLayout : SectionPageLayou
 ---
 <Layout page={page} Content={Content} />
 <script>
+  // Keep this tracked page path in the PR sync so the focused loader diagnostic runs.
   const advancedTools = document.getElementById('darksky-advanced-tools');
   advancedTools?.addEventListener('toggle', async () => {
     if (!advancedTools.open || advancedTools.dataset.loaded === 'true') return;
