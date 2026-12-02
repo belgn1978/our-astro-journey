@@ -207,7 +207,7 @@ function renderDirections(host, response) {
     ]));
   const minSample = samples.reduce((a, b) => a.sqm < b.sqm ? a : b);
   const maxSample = samples.reduce((a, b) => a.sqm > b.sqm ? a : b);
-  setStatus('Brightest modeled sample: ' + directionName(minSample.az) + '. Darkest modeled sample: ' +
+  setStatus('directions-status', 'Brightest modeled sample: ' + directionName(minSample.az) + '. Darkest modeled sample: ' +
     directionName(maxSample.az) + '. Higher SQM is darker; this is not a terrain or horizon survey.');
   const from = document.getElementById('comparison-from'), to = document.getElementById('comparison-to');
   for (const select of [from, to]) {
