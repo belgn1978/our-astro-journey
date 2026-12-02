@@ -61,10 +61,8 @@ for entry_path in entries:
         failures.append(f"{source_route}: generated page missing")
         continue
     built = inspect(built_path)
-    # Dark Skies is an intentional feature enhancement in PR #20. Its source
-    # snapshot predates the Advanced Tools interface, so preserve every source
-    # heading/link/script in order while permitting only the measured additions.
-    # All other pages continue to require exact parity.
+    # Dark Skies is intentionally enhanced by PR #20. Preserve the legacy
+    # headings, links and scripts in order; permit only the measured UI additions.
     enhanced_dark_sky = source_route == 'dark-skies.html'
     for key in ['title', 'meta', 'images', 'jsonld']:
         if source.values[key] != built.values[key]:
@@ -81,7 +79,18 @@ for entry_path in entries:
         extra_scripts = [item for item in built.values['scripts'] if item not in source.values['scripts']]
         if extra_headings != 7 or extra_links != 5:
             failures.append(f"{source_route}: unexpected enhancement size (extra headings {extra_headings}, links {extra_links})")
-        if len(extra_scripts) != 1 or not re.search(r'/_astro/DarkSkyAdvancedLoader\\.astro_astro_type_script_[^/]+\\.js
+        loader_prefix = '/_astro/DarkSkyAdvancedLoader.astro_astro_type_script_'
+        if len(extra_scripts) != 1 or not extra_scripts[0].startswith(loader_prefix) or not extra_scripts[0].endswith('.js'):
+            failures.append(f"{source_route}: expected exactly the dedicated lazy-loader bundle, got {extra_scripts}")
+        built_html = built_path.read_text(encoding='utf-8')
+        for required in ['Advanced Tools (optional)', 'darksky-advanced-tools', 'DarkSkySites.com', 'feature-history', 'feature-directions', 'feature-skytrack', 'feature-planner']:
+            if required not in built_html:
+                failures.append(f"{source_route}: required enhanced Finder content missing: {required}")
+    else:
+        for key in ['headings', 'links', 'scripts']:
+            if source.values[key] != built.values[key]:
+                failures.append(f"{source_route}: {key} differ (source {len(source.values[key])}, build {len(built.values[key])})")
+    if source.attrs.get('body', {}) != built.attrs.get('body', {}):
         failures.append(f"{source_route}: body attributes differ")
 
 if failures:
