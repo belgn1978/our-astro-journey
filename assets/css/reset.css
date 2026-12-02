@@ -129,3 +129,8 @@ table {
   border-collapse: collapse;
   border-spacing: 0;
 }
+
+/* Preserve the HTML hidden attribute after the broad display-role reset above. */
+details[hidden] {
+  display: none;
+}
