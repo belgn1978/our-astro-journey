@@ -258,6 +258,7 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
         <div class="content-wrapper">
           <h1 class="section-heading">Nearby Dark Sky Sites</h1>
           <p class="section-intro">Search for a place and discover dark sky sites that might be suitable for future observing sessions.</p>
+          <p class="section-intro">Bortle is an approximate scale from 1 (darkest) to 9 (brightest); each result includes a plain-English description.</p>
         </div>
       </section>
         <div class="content-wrapper">
