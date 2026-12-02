@@ -27,11 +27,29 @@ async function createPage(browser, viewport) {
   const pageErrors = [];
   const failedRequests = [];
   const badResponses = [];
+  const apiEvents = [];
+  const routeErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
   page.on('console', message => {
     if (message.type() === 'error' && !message.text().startsWith('Failed to load resource:')) {
       pageErrors.push(message.text().slice(0, 300));
     }
+  });
+  page.on('request', request => {
+    try {
+      const url = new URL(request.url());
+      if (url.hostname === API_HOST) {
+        let bodyKeys = [];
+        try { bodyKeys = Object.keys(request.postDataJSON() || {}); } catch { /* No JSON body, such as OPTIONS. */ }
+        apiEvents.push({ stage: 'request', method: request.method(), path: url.pathname, bodyKeys });
+      }
+    } catch { /* Ignore malformed non-test URLs. */ }
+  });
+  page.on('response', response => {
+    try {
+      const url = new URL(response.url());
+      if (url.hostname === API_HOST) apiEvents.push({ stage: 'response', method: response.request().method(), path: url.pathname, status: response.status() });
+    } catch { /* Ignore malformed non-test URLs. */ }
   });
   page.on('requestfailed', request => {
     try {
@@ -99,6 +117,12 @@ async function createPage(browser, viewport) {
           ]
         };
       } else if (url.pathname === '/directions') {
+        if (!Array.isArray(body.profile?.altitudes) || !Number.isFinite(body.profile?.azimuthStep)) {
+          const detail = { path: url.pathname, bodyKeys: Object.keys(body), profileKeys: Object.keys(body.profile || {}) };
+          routeErrors.push(detail);
+          return route.fulfill({ status: 400, contentType: 'application/json', headers: cors,
+            body: JSON.stringify({ success: false, error: { code: 'INVALID_FIXTURE_REQUEST', detail } }) });
+        }
         const directions = body.directions || body.profile.altitudes.flatMap(alt =>
           Array.from({ length: 360 / body.profile.azimuthStep }, (_, index) => ({ alt, az: index * body.profile.azimuthStep })));
         data = {
@@ -134,7 +158,7 @@ async function createPage(browser, viewport) {
     return route.abort();
   });
   await page.goto(ORIGIN + '/dark-skies.html', { waitUntil: 'networkidle' });
-  return { context, page, calls, pageErrors, failedRequests, badResponses };
+  return { context, page, calls, pageErrors, failedRequests, badResponses, apiEvents, routeErrors };
 }
 
 async function openAdvanced(page) {
@@ -195,6 +219,7 @@ async function phase(browser, viewport, name, check) {
       !['fonts.googleapis.com', 'cdnjs.cloudflare.com'].includes(request.host));
     assert.deepEqual(unexpected, [], name + ': no unexpected failed requests');
     assert.deepEqual(env.badResponses, [], name + ': target catalogue assets load successfully');
+    assert.deepEqual(env.routeErrors, [], name + ': mocked API request matches its documented fixture contract');
     results.push({ viewport: viewport.width + 'x' + viewport.height, phase: name, result: 'passed', evidence });
   } catch (error) {
     const failure = {
@@ -204,6 +229,8 @@ async function phase(browser, viewport, name, check) {
       pageErrors: env?.pageErrors.slice(0, 10) || [],
       failedRequests: env?.failedRequests.slice(0, 10) || [],
       badResponses: env?.badResponses.slice(0, 10) || [],
+      apiEvents: env?.apiEvents.slice(-20) || [],
+      routeErrors: env?.routeErrors.slice(0, 10) || [],
       workerRoutes: env?.calls.slice(0, 30) || []
     };
     failures.push(failure);
