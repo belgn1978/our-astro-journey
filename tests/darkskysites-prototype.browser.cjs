@@ -34,7 +34,8 @@ function serve() {
       ['mobile', { width: 390, height: 844 }, true],
       ['desktop', { width: 1280, height: 900 }, false]
     ]) {
-      const page = await browser.newPage({ viewport, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: 1 });
+      const context = await browser.newContext({ viewport, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: 1 });
+      const page = await context.newPage();
       const pageErrors = [], externalRequests = [];
       page.on('pageerror', error => pageErrors.push(error.message));
       page.on('request', request => { if (!request.url().startsWith('http://127.0.0.1:')) externalRequests.push(request.url()); });
@@ -58,7 +59,7 @@ function serve() {
       if (pageErrors.length) failures.push(name + ': browser errors ' + JSON.stringify(pageErrors));
       if (externalRequests.length) failures.push(name + ': unexpected network requests ' + JSON.stringify(externalRequests));
       console.log(JSON.stringify({ viewport: name, checks, axeViolations: accessibility.violations.length, consoleErrors: pageErrors.length, externalRequests: externalRequests.length }));
-      await page.close();
+      await context.close();
     }
   } finally {
     await browser.close();
