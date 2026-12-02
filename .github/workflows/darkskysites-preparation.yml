@@ -1,0 +1,47 @@
+name: DarkSkySites preparation tests
+
+on:
+  pull_request:
+    paths:
+      - 'src/lib/darkskysites/**'
+      - 'experiments/darkskysites-prototype/**'
+      - 'tests/darkskysites-preparation.test.mjs'
+      - 'workers/darksky-proxy/**'
+      - 'docs/darkskysites-secure-integration-plan.md'
+      - '.github/workflows/darkskysites-preparation.yml'
+  push:
+    branches:
+      - 'prepare/darkskysites-secure-integration-20261202'
+    paths:
+      - 'src/lib/darkskysites/**'
+      - 'experiments/darkskysites-prototype/**'
+      - 'tests/darkskysites-preparation.test.mjs'
+      - 'workers/darksky-proxy/**'
+      - 'docs/darkskysites-secure-integration-plan.md'
+      - '.github/workflows/darkskysites-preparation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  offline-contract-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Run offline fixture and scientific contract tests
+        run: node --test tests/darkskysites-preparation.test.mjs
+      - name: Check prototype files do not enter Astro routes
+        run: |
+          test ! -d src/pages/experiments
+          test ! -d public/experiments
+          test -f experiments/darkskysites-prototype/index.html
+          grep -q 'SYNTHETIC TEST FIXTURE — NOT LIVE DATA' experiments/darkskysites-prototype/index.html
+          ! grep -R --include='*.html' -E 'href="[^"]*darkskysites-prototype' src public
+
+# This workflow has no deployment action, Cloudflare secret use, or API calls.

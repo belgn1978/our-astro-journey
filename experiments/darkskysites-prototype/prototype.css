@@ -1,0 +1,32 @@
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #050812; color: #f5f7ff; }
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.55; }
+main { width: min(100% - 2rem, 68rem); margin: 0 auto; padding: 1rem 0 3rem; }
+.hero { padding: 2rem 0 1rem; }
+h1 { line-height: 1.1; font-size: clamp(2rem, 6vw, 3.25rem); margin: .2rem 0 .6rem; }
+h2 { line-height: 1.2; }
+.eyebrow { color: #9fc9ff; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; font-weight: 700; }
+.fixture-banner { padding: 1rem; border: 2px solid #ffcc66; background: #33260d; color: #fff5df; border-radius: .6rem; }
+.panel { background: #101827; border: 1px solid #32425c; border-radius: .8rem; margin: 1rem 0; padding: clamp(1rem, 4vw, 1.5rem); }
+a { color: #9fc9ff; text-underline-offset: .2em; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #ffcc66; outline-offset: 3px; }
+.chart-wrap { width: 100%; overflow-x: auto; }
+svg { display: block; width: min(100%, 48rem); height: auto; margin: .5rem auto; }
+.chart-table { border-collapse: collapse; width: 100%; margin: .75rem 0; }
+.chart-table th, .chart-table td { text-align: left; padding: .55rem; border-bottom: 1px solid #44516a; }
+.chart-table caption { text-align: left; font-weight: 700; padding: .5rem 0; }
+.gap { color: #ffdf9a; }
+.attribution { border-left: 3px solid #9fc9ff; padding-left: .75rem; }
+form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+label { display: grid; gap: .3rem; }
+input, select, button { font: inherit; min-height: 2.75rem; padding: .45rem .6rem; border: 1px solid #61728f; border-radius: .35rem; }
+button { background: #26354c; color: #d6dfef; cursor: not-allowed; }
+.disabled-note { padding: .75rem; background: #202a39; border-radius: .4rem; }
+footer { padding-top: 1rem; }
+@media (max-width: 640px) {
+  main { width: min(100% - 1.25rem, 40rem); }
+  form { grid-template-columns: 1fr; }
+  .panel { padding: 1rem; }
+  .chart-table th, .chart-table td { padding: .4rem .25rem; font-size: .92rem; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
