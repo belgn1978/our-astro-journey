@@ -47,6 +47,70 @@ const viewports = [{ name: 'mobile', width: 390, height: 844 }, { name: 'desktop
         if (viewport.name === 'mobile' && url === '/news.html') {
           await page.locator('#mobileUpcomingList .mobile-upcoming-days').waitFor({ state: 'attached' });
         }
+        if (viewport.name === 'mobile' && url === '/news.html') {
+          const diagnostics = await page.evaluate(() => {
+            const root = document.documentElement;
+            const body = document.body;
+            const focusable = [...document.querySelectorAll('a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])')]
+              .filter((element) => {
+                const style = getComputedStyle(element);
+                return element.getClientRects().length > 0 && style.display !== 'none' &&
+                  style.visibility !== 'hidden' && !element.closest('[aria-hidden="true"],[hidden]');
+              })
+              .slice(0, 60)
+              .map((element) => ({
+                tag: element.tagName.toLowerCase(),
+                id: element.id || null,
+                className: typeof element.className === 'string' ? element.className : null,
+                tabindex: element.getAttribute('tabindex'),
+                disabled: Boolean(element.disabled),
+              }));
+            const scrollRegions = [...document.querySelectorAll('html,body,*')]
+              .filter((element) => {
+                const style = getComputedStyle(element);
+                return (/(auto|scroll|overlay)/.test(style.overflowX) && element.scrollWidth > element.clientWidth + 1) ||
+                  (/(auto|scroll|overlay)/.test(style.overflowY) && element.scrollHeight > element.clientHeight + 1);
+              })
+              .slice(0, 30)
+              .map((element) => ({
+                tag: element.tagName.toLowerCase(),
+                id: element.id || null,
+                className: typeof element.className === 'string' ? element.className : null,
+                clientWidth: element.clientWidth,
+                scrollWidth: element.scrollWidth,
+                clientHeight: element.clientHeight,
+                scrollHeight: element.scrollHeight,
+                overflowX: getComputedStyle(element).overflowX,
+                overflowY: getComputedStyle(element).overflowY,
+                tabindex: element.getAttribute('tabindex'),
+              }));
+            return {
+              viewport: { width: innerWidth, height: innerHeight },
+              root: {
+                clientWidth: root.clientWidth, scrollWidth: root.scrollWidth,
+                clientHeight: root.clientHeight, scrollHeight: root.scrollHeight,
+                overflowX: getComputedStyle(root).overflowX,
+                overflowY: getComputedStyle(root).overflowY,
+              },
+              body: {
+                clientWidth: body.clientWidth, scrollWidth: body.scrollWidth,
+                clientHeight: body.clientHeight, scrollHeight: body.scrollHeight,
+                overflowX: getComputedStyle(body).overflowX,
+                overflowY: getComputedStyle(body).overflowY,
+              },
+              mobileUpcoming: {
+                childCount: document.querySelector('#mobileUpcomingList')?.children.length ?? 0,
+                toggleCount: document.querySelectorAll('#mobileUpcomingList button').length,
+                dayCount: document.querySelectorAll('#mobileUpcomingList .mobile-upcoming-day').length,
+              },
+              scrollRegions,
+              focusable,
+            };
+          });
+          report.runtime ??= {};
+          report.runtime[`${variant}-news-mobile`] = diagnostics;
+          console.log(`News mobile runtime diagnostic (${variant}): ${JSON.stringify(diagnostics)}`);
+        }
         const audit = await new AxeBuilder({ page })
           .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
           .analyze();
