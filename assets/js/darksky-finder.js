@@ -116,6 +116,19 @@
     });
   }
   let busy = false;
+  function bortleDescription(level) {
+    return ({
+      1: 'Excellent dark-sky conditions',
+      2: 'Very dark rural sky',
+      3: 'Rural sky',
+      4: 'Rural-to-suburban transition',
+      5: 'Suburban sky',
+      6: 'Bright suburban sky',
+      7: 'Suburban-to-urban transition',
+      8: 'City sky',
+      9: 'Inner-city sky'
+    })[level] || 'Approximate modeled sky class';
+  }
   async function searchAt(latitude, longitude, label) {
     if (busy) return;
     const radiusMiles = Number(document.getElementById('darksky-radius')?.value || 25);
@@ -150,6 +163,10 @@
         .map(p => ({ ...p, distance: distanceKm(latitude, longitude, Number(p.latitude), Number(p.longitude)) }))
         .filter(p => bortle === 'any' || Math.round(Number(p.bortleClass)) === Number(bortle))
         .sort((a, b) => Number(b.sqm) - Number(a.sqm) || a.distance - b.distance);
+      // Advanced tools reuse this completed Finder response; no second location call is needed.
+      window.dispatchEvent(new CustomEvent('oaj:darksky-search-results', {
+        detail: { latitude, longitude, label, points: results }
+      }));
       const overview = summary();
       if (overview) {
         overview.hidden = false;
@@ -174,13 +191,13 @@
             '<div class="darksky-result-heading"><div class="darksky-result-title">' +
             '<span class="darksky-result-eyebrow">Estimated sky quality</span>' +
             '<h3>Bortle ' + escapeHtml(bortleLabel) + '</h3>' +
-            '<span class="darksky-result-subtitle">Modeled light pollution level</span></div>' +
-            '<div class="darksky-sqm-display"><strong>' + escapeHtml(sqm) + '</strong>' +
-            '<span>mag/arcsec² · SQM</span><small>Higher = darker</small></div></div>' +
+            '<span class="darksky-result-subtitle">' + escapeHtml(bortleDescription(bortleLabel)) + ' · modeled estimate</span></div></div>' +
+            '<details class="darksky-model-details"><summary>View technical model details</summary>' +
+            '<p>Modeled sky brightness: ' + escapeHtml(sqm) + ' mag/arcsec² (SQM). A higher SQM value means a darker modeled sky.</p>' +
+            '<p>Sample coordinates: ' + escapeHtml(lat.toFixed(4)) + ', ' + escapeHtml(lon.toFixed(4)) + '.</p></details>' +
             '<div class="darksky-nearby-place"><span>Nearby named area</span><strong class="darksky-place-name">Looking up nearby place…</strong><small>Approximate place name, not the exact sampling point</small></div>' +
             '<div class="darksky-result-details">' +
-            '<span><strong>Distance from search centre</strong><b>' + escapeHtml((p.distance / KM_PER_MILE).toFixed(1)) + ' miles</b></span>' +
-            '<span><strong>Sample coordinates</strong><b>' + escapeHtml(lat.toFixed(4)) + ', ' + escapeHtml(lon.toFixed(4)) + '</b></span></div>' +
+            '<span><strong>Distance from search centre</strong><b>' + escapeHtml((p.distance / KM_PER_MILE).toFixed(1)) + ' miles</b></span></div>' +
             '<p class="darksky-attribution">Modeled sky data: <a href="https://darkskysites.com" rel="noopener noreferrer">DarkSkySites.com</a>.</p>' +
             '<div class="darksky-card-actions"><button class="button darksky-preview-button" type="button" aria-expanded="false">Show mini map</button>' +
             '<a class="button darksky-map-button" href="' + mapUrl + '" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a></div>' +
