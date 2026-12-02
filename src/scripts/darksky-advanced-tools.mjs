@@ -8,6 +8,7 @@ import {
 
 const PREF_KEY = 'oaj-darksky-advanced-v1';
 const FEATURES = ['history', 'directions', 'comparison', 'skytrack', 'planner'];
+const HELP_KEYS = [...FEATURES, 'catalogue', 'directioncomparison'];
 const CATALOGUE_SCRIPTS = [
   '/assets/js/target-data.js?v=20260918-1',
   '/assets/js/target-data-messier.js?v=20260918-1',
@@ -27,6 +28,8 @@ function readPrefs() {
     if (stored && typeof stored.explanations === 'boolean') result.explanations = stored.explanations;
     for (const key of FEATURES) {
       if (typeof stored?.features?.[key] === 'boolean') result.features[key] = stored.features[key];
+    }
+    for (const key of HELP_KEYS) {
       if (typeof stored?.help?.[key] === 'boolean') result.help[key] = stored.help[key];
     }
     return result;
