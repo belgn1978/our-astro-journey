@@ -19,7 +19,7 @@ const nativePage = Boolean(page.data.pageHeading);
         </div>
       </section>
       <Content />
-      {page.data.source === 'dark-skies.html' && <DarkSkyAdvancedLoader />}
     </main>
   ) : <Content />}
+  {page.data.source === 'dark-skies.html' && <DarkSkyAdvancedLoader />}
 </BaseLayout>
