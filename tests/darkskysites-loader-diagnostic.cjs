@@ -1,3 +1,4 @@
+// Diagnostic only: records generated script paths and loader readiness without live API requests.
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 
