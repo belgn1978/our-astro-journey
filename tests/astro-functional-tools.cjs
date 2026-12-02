@@ -63,11 +63,18 @@ let browser;
 
   // Dark Skies: geocoding, model query, filtering, nearby place and mini-map interaction.
   await page.goto(`${base}/dark-skies.html`, { waitUntil: 'domcontentloaded' });
+  assert.equal(await page.locator('.darksky-attribution a[href="https://darkskysites.com"]').count(), 2);
   await page.locator('#darksky-location-input').fill('Stoke-on-Trent');
   await page.locator('#darksky-search-btn').click();
   await page.locator('#darksky-list .darksky-site').first().waitFor({ timeout: 10000 });
   assert.match(await page.locator('#darksky-summary').innerText(), /2 of 2 sampled points/);
-  assert.match(await page.locator('#darksky-status').innerText(), /approximate sky-brightness readings/);
+  assert.match(await page.locator('#darksky-status').innerText(), /approximate modeled sky-brightness estimates/);
+  assert.equal(await page.locator('#darksky-list .darksky-attribution a[href="https://darkskysites.com"]').count(), 2);
+  assert.equal(await page.locator('#darksky-known-sites .darksky-attribution a[href="https://darkskysites.com"]').count(), 1);
+  assert.equal(await page.locator('#darksky-list .darksky-attribution a').first().isVisible(), true);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  assert.equal(await page.locator('#darksky-list .darksky-attribution a').first().isVisible(), true);
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('#darksky-list .darksky-site').first().locator('.darksky-preview-button').click();
   assert.equal(await page.locator('#darksky-list iframe[title^="Map showing sampled location"]').count(), 1);
   await page.locator('#darksky-bortle').selectOption('4');
