@@ -74,14 +74,14 @@ async function diagnose(viewport) {
           inlineStart: script.src ? null : script.textContent.trim().slice(0, 180)
         })),
         javascriptResources: performance.getEntriesByType('resource')
-          .filter(entry => /\\.m?js(?:$|[?#])/.test(entry.name))
+          .filter(entry => entry.name.includes('.js') || entry.name.includes('.mjs'))
           .map(entry => ({ name: entry.name, duration: Math.round(entry.duration), size: entry.transferSize }))
       };
     });
 
     diagnostic.apiCallsBeforeFinder = [...new Set(diagnostic.workerRequests)];
     diagnostic.ready = diagnostic.dom.loaded === 'true';
-    if (!diagnostic.ready || diagnostic.pageErrors.length || diagnostic.requestFailures.some(item => /\\.m?js(?:$|[?#])/.test(item.url))) {
+    if (!diagnostic.ready || diagnostic.pageErrors.length || diagnostic.requestFailures.some(item => item.url.includes('.js') || item.url.includes('.mjs'))) {
       console.error('DARKSKYSITES_LOADER_DIAGNOSTIC ' + JSON.stringify(diagnostic));
     }
     assert.equal(diagnostic.ready, true, 'Advanced Tools loader must reach ready state');
