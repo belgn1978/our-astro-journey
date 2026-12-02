@@ -1,7 +1,9 @@
 name: DarkSkySites preparation tests
 
 on:
+  workflow_dispatch:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'src/lib/darkskysites/**'
       - 'src/content/pages/dark-skies.md'
