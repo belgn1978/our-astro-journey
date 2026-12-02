@@ -16,9 +16,11 @@ const Layout = page.data.kind === 'article' ? EditorialLayout : SectionPageLayou
     try {
       const module = await import('../scripts/darksky-advanced-tools.mjs');
       module.initDarkSkyAdvancedTools();
+      advancedTools.dataset.loadError = '';
       advancedTools.dataset.loaded = 'true';
       document.getElementById('advanced-loading-status').textContent = 'Advanced tools are ready. No data is requested until you choose a load or planning action.';
-    } catch {
+    } catch (error) {
+      advancedTools.dataset.loadError = error instanceof Error ? error.message : String(error);
       advancedTools.dataset.loaded = 'false';
       const status = document.getElementById('advanced-loading-status');
       if (status) status.textContent = 'Advanced tools could not load. The basic Finder remains available.';
