@@ -1,3 +1,4 @@
+// Preserve this existing workflow path so the focused loader diagnostic is eligible on PR updates.
 const { chromium } = require('playwright');
 const AxeBuilder = require('@axe-core/playwright').default;
 const assert = require('node:assert/strict');
