@@ -19,7 +19,17 @@ async function runViewport(viewport) {
   const page = await context.newPage();
   const calls = [];
   const errors = [];
+  const failedRequests = [];
   page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => {
+    if (message.type() === 'error') errors.push(message.text().slice(0, 300));
+  });
+  page.on('requestfailed', request => {
+    try {
+      const url = new URL(request.url());
+      failedRequests.push({ path: url.pathname, error: request.failure()?.errorText || 'request failed' });
+    } catch { failedRequests.push({ path: 'unparseable URL', error: 'request failed' }); }
+  });
   await page.route('**/*', async route => {
     const url = new URL(route.request().url());
     if (url.origin === 'http://127.0.0.1:4178') return route.continue();
@@ -187,6 +197,36 @@ async function runViewport(viewport) {
       JSON.stringify(serious.map(item => ({ id: item.id, impact: item.impact, help: item.help }))));
     assert.deepEqual(errors, [], 'browser page must have no uncaught JavaScript errors');
     console.log(JSON.stringify({ viewport, calls: calls.length, routes: calls, axeViolations: axe.violations.length }));
+  } catch (error) {
+    let uiState = null;
+    try {
+      uiState = await page.evaluate(() => {
+        const help = document.querySelector('.darksky-advanced-explanation');
+        const toggle = document.getElementById('explanations-toggle');
+        const advanced = document.getElementById('darksky-advanced-tools');
+        return {
+          loaderState: advanced?.dataset.loaded || null,
+          loaderError: advanced?.dataset.loadError || null,
+          explanationsPressed: toggle?.getAttribute('aria-pressed') || null,
+          firstHelp: help ? {
+            hidden: help.hidden,
+            open: help.open,
+            display: getComputedStyle(help).display
+          } : null,
+          storedPreferences: localStorage.getItem('oaj-darksky-advanced-v1')
+        };
+      });
+    } catch { /* Keep the original assertion as the failure signal. */ }
+    console.error(JSON.stringify({
+      diagnostic: 'DarkSkySites mobile/desktop failure context',
+      viewport,
+      error: error.message,
+      uiState,
+      pageErrors: errors.slice(0, 10),
+      failedRequests: failedRequests.slice(0, 10),
+      workerRoutes: calls.slice(0, 30)
+    }));
+    throw error;
   } finally {
     await context.close();
     await browser.close();
