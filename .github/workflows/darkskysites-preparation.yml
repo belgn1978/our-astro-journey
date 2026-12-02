@@ -1,3 +1,4 @@
+# Keep the workflow path here so changes to release checks trigger PR verification.
 name: DarkSkySites preparation tests
 
 on:
