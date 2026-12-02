@@ -18,9 +18,9 @@ export class DarkSkyClientError extends Error {
 
 /**
  * Creates a no-credential browser client for the existing same-site Worker.
- * Disabled by default. Never sends the provider API key from the browser.
- * A caller must explicitly opt in; production pages currently do not import
- * this module or enable the API-dependent features.
+ * It never sends the provider API key from the browser. The advanced page loads
+ * this client only after a visitor enables a feature and requests its result.
+ * Restoring preferences or opening the Advanced Tools panel never calls it.
  */
 export function createDarkSkyClient({
   enabled = DARKSKY_FEATURES_ENABLED,
@@ -57,7 +57,25 @@ export function createDarkSkyClient({
         signal: controller.signal
       });
       if (!response.ok) {
-        throw new DarkSkyClientError('SERVICE_UNAVAILABLE', 'Dark-sky estimates are temporarily unavailable.');
+        let code = response.status === 429 ? 'RATE_LIMITED' : 'SERVICE_UNAVAILABLE';
+        try {
+          const problem = await response.json();
+          const safeCodes = new Set([
+            'RATE_LIMITED', 'QUOTA_LIMIT_REACHED', 'QUOTA_GUARD_UNAVAILABLE',
+            'FEATURE_DISABLED', 'INVALID_REQUEST'
+          ]);
+          const providerCode = problem?.error?.code ?? problem?.code;
+          if (safeCodes.has(providerCode)) code = providerCode;
+        } catch { /* Never expose or depend on a raw upstream error body. */ }
+        const messages = {
+          RATE_LIMITED: 'Please wait before requesting another modeled result.',
+          QUOTA_LIMIT_REACHED: 'The shared safe-usage limit has been reached. Please try again later.',
+          QUOTA_GUARD_UNAVAILABLE: 'The service is temporarily unavailable while its usage protection recovers.',
+          FEATURE_DISABLED: 'This feature is not currently available.',
+          INVALID_REQUEST: 'The request could not be completed. Check the selected location and date range.',
+          SERVICE_UNAVAILABLE: 'Dark-sky estimates are temporarily unavailable.'
+        };
+        throw new DarkSkyClientError(code, messages[code]);
       }
       const envelope = await response.json();
       if (!envelope || envelope.success !== true
