@@ -326,12 +326,20 @@ export function initDarkSkyAdvancedTools() {
   let finderPoints = [];
 
   const getClient = () => client ||= createDarkSkyClient({ enabled: true });
+  const syncSharedTargets = () => {
+    const active = prefs.features.skytrack || prefs.features.planner;
+    const panel = document.getElementById('target-tools-panel');
+    const shared = document.getElementById('shared-target-controls');
+    if (panel) panel.hidden = !active;
+    if (shared) shared.hidden = !active;
+  };
   const syncFeature = key => {
     const checkbox = document.getElementById('feature-' + key);
     const panel = document.querySelector('[data-feature-panel="' + key + '"]');
     const enabled = prefs.features[key] === true;
     if (checkbox) checkbox.checked = enabled;
     if (panel) panel.hidden = !enabled;
+    syncSharedTargets();
   };
   const persist = () => safeSave(prefs);
 
@@ -344,17 +352,24 @@ export function initDarkSkyAdvancedTools() {
     });
   }
 
+  const explanations = [...document.querySelectorAll('.darksky-advanced-explanation')];
+  explanations.forEach((details, index) => {
+    const key = details.dataset.helpKey || String(index);
+    details.addEventListener('toggle', () => {
+      if (!details.hidden) { prefs.help[key] = details.open; persist(); }
+    });
+  });
   const updateExplanations = () => {
     const button = document.getElementById('explanations-toggle');
     if (button) {
       button.setAttribute('aria-pressed', String(prefs.explanations));
       button.textContent = prefs.explanations ? 'Hide explanations' : 'Show explanations';
     }
-    document.querySelectorAll('.darksky-advanced-explanation').forEach((details, index) => {
+    explanations.forEach((details, index) => {
       const key = details.dataset.helpKey || String(index);
       details.hidden = !prefs.explanations;
       if (prefs.help[key] !== undefined) details.open = prefs.help[key];
-      details.addEventListener('toggle', () => { prefs.help[key] = details.open; persist(); });
+      else if (prefs.explanations) details.open = true;
     });
   };
   updateExplanations();
@@ -405,6 +420,7 @@ export function initDarkSkyAdvancedTools() {
         ...finderLocation,
         profile: { type: 'horizon', azimuthStep: 30, altitudes: [altitude] }
       });
+      window.__oajDirectionResults = response.results;
       renderDirections(document.getElementById('directions-chart'), response);
       document.getElementById('direction-comparison').hidden = false;
     } catch (error) { setStatus('directions-status', apiErrorMessage(error), true); }
@@ -424,18 +440,6 @@ export function initDarkSkyAdvancedTools() {
     setStatus('direction-compare-status', directionName(a.az) + ' has ' + ratio.toFixed(2) +
       '× the modeled sky-background flux of ' + directionName(b.az) +
       ' at this altitude. This is a relative sky model comparison, not a guaranteed exposure-time change.');
-  });
-
-  // Store a copy of the returned validated APEX samples for comparison only; no extra call.
-  const originalRenderDirections = renderDirections;
-  const renderWithState = (host, response) => {
-    window.__oajDirectionResults = response.results;
-    originalRenderDirections(host, response);
-  };
-  document.getElementById('directions-load')?.addEventListener('click', () => {}, { once: true });
-  // Replace the first render callback through a small event hook without duplicating requests.
-  window.addEventListener('oaj:darksky-directions-render', event => {
-    window.__oajDirectionResults = event.detail?.results || [];
   });
 
   document.getElementById('site-compare')?.addEventListener('click', () => {
