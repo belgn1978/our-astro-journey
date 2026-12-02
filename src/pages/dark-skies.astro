@@ -8,23 +8,3 @@ const { Content } = await render(page);
 const Layout = page.data.kind === 'article' ? EditorialLayout : SectionPageLayout;
 ---
 <Layout page={page} Content={Content} />
-<script>
-  // Keep this tracked page path in the PR sync so the focused loader diagnostic runs.
-  const advancedTools = document.getElementById('darksky-advanced-tools');
-  advancedTools?.addEventListener('toggle', async () => {
-    if (!advancedTools.open || advancedTools.dataset.loaded === 'true') return;
-    advancedTools.dataset.loaded = 'loading';
-    try {
-      const module = await import('../scripts/darksky-advanced-tools.mjs');
-      module.initDarkSkyAdvancedTools();
-      advancedTools.dataset.loadError = '';
-      advancedTools.dataset.loaded = 'true';
-      document.getElementById('advanced-loading-status').textContent = 'Advanced tools are ready. No data is requested until you choose a load or planning action.';
-    } catch (error) {
-      advancedTools.dataset.loadError = error instanceof Error ? error.message : String(error);
-      advancedTools.dataset.loaded = 'false';
-      const status = document.getElementById('advanced-loading-status');
-      if (status) status.textContent = 'Advanced tools could not load. The basic Finder remains available.';
-    }
-  });
-</script>
