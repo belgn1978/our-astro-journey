@@ -348,7 +348,7 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
             <section data-feature-panel="history" hidden aria-labelledby="history-tool-heading">
               <h3 id="history-tool-heading">Historical modeled sky brightness</h3>
               <details class="darksky-advanced-explanation" data-help-key="history" open><summary>What it does and how to read it</summary>
-                <p>Shows monthly modeled zenith SQM for this location. Higher SQM means a darker modeled sky. Missing months are not zero: they remain blank gaps. These are not measurements from your observing site; clouds, moonlight and local lights affect real conditions.</p>
+                <p>Choose a date range and load the chart to review long-term changes in modeled zenith sky brightness at this location. This can help compare historical trends between observing sites. Higher SQM means a darker modeled sky. Missing months are not zero: they remain blank gaps. These are not measurements from your observing site; clouds, moonlight and local lights affect real conditions.</p>
               </details>
               <label>From <input id="history-from" type="month"></label><label>To <input id="history-to" type="month"></label>
               <button id="history-load" class="button darksky-needs-location" type="button" disabled>Load history</button>
@@ -368,6 +368,9 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
               <div id="directions-chart" class="darksky-advanced-chart"></div>
               <details><summary>View samples as a table</summary><div id="directions-table"></div></details>
               <div id="direction-comparison" hidden><h4>Compare sampled directions</h4>
+                <details class="darksky-advanced-explanation" data-help-key="directioncomparison" open><summary>How to interpret this comparison</summary>
+                  <p>The ratio converts the SQM difference to a relative modeled sky-background brightness ratio using the logarithmic magnitude scale. It compares only the selected samples at the same modeled altitude; it does not predict how much exposure time you need or guarantee an image improvement.</p>
+                </details>
                 <label>Direction A <select id="comparison-from"></select></label><label>Direction B <select id="comparison-to"></select></label>
                 <button id="direction-compare" class="button button-secondary" type="button">Compare modeled background</button>
                 <p id="direction-compare-status" role="status" aria-live="polite"></p>
@@ -388,6 +391,9 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
               <section id="shared-target-controls" hidden aria-label="Shared target and observing night">
                 <h3>Shared target and night</h3>
                 <p>SkyTrack and the planner use the same location, target and date.</p>
+                <details class="darksky-advanced-explanation" data-help-key="catalogue" open><summary>About the target catalogue</summary>
+                  <p>Loads the site's existing list of fixed deep-sky targets so SkyTrack and the planner can share one selection. Choose a target and local date; the catalogue is static site data and loading it makes no sky API request. Coordinates and catalogue IDs can be incomplete or approximate, so confirm important target details with a trusted star atlas.</p>
+                </details>
                 <label>Target from the astronomy catalogue <select id="target-select"><option value="">Load the catalogue to choose</option></select></label>
                 <label>Local observing date <input id="planner-date" type="date"></label>
                 <button id="catalogue-load" class="button button-secondary" type="button">Load target catalogue</button>
