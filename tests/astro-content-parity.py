@@ -61,9 +61,43 @@ for entry_path in entries:
         failures.append(f"{source_route}: generated page missing")
         continue
     built = inspect(built_path)
-    for key in ['title', 'meta', 'headings', 'links', 'images', 'scripts', 'jsonld']:
+    # Dark Skies is an intentional feature enhancement in PR #20. Its source
+    # snapshot predates the Advanced Tools interface, so preserve every source
+    # heading/link/script in order while permitting only the measured additions.
+    # All other pages continue to require exact parity.
+    enhanced_dark_sky = source_route == 'dark-skies.html'
+    for key in ['title', 'meta', 'images', 'jsonld']:
         if source.values[key] != built.values[key]:
             failures.append(f"{source_route}: {key} differ (source {len(source.values[key])}, build {len(built.values[key])})")
+    if enhanced_dark_sky:
+        def ordered_subset(original, generated):
+            cursor = iter(generated)
+            return all(any(item == candidate for candidate in cursor) for item in original)
+        for key in ['headings', 'links', 'scripts']:
+            if not ordered_subset(source.values[key], built.values[key]):
+                failures.append(f"{source_route}: original {key} are missing or reordered")
+        extra_headings = len(built.values['headings']) - len(source.values['headings'])
+        extra_links = len(built.values['links']) - len(source.values['links'])
+        extra_scripts = [item for item in built.values['scripts'] if item not in source.values['scripts']]
+        if extra_headings != 7 or extra_links != 5:
+            failures.append(f"{source_route}: unexpected enhancement size (extra headings {extra_headings}, links {extra_links})")
+        if len(extra_scripts) != 1 or not re.search(r'/_astro/DarkSkyAdvancedLoader\\.astro_astro_type_script_[^/]+\\.js
+        failures.append(f"{source_route}: body attributes differ")
+
+if failures:
+    print('\n'.join(f'FAIL {issue}' for issue in failures))
+    sys.exit(1)
+print(f'PASS: titles, meta attributes, headings, links, images and alt text, scripts, JSON-LD and body attributes match across {len(entries)} source pages.')
+, extra_scripts[0]):
+            failures.append(f"{source_route}: expected exactly the dedicated lazy-loader bundle, got {extra_scripts}")
+        built_html = built_path.read_text(encoding='utf-8')
+        for required in ['Advanced Tools (optional)', 'darksky-advanced-tools', 'DarkSkySites.com', 'feature-history', 'feature-directions', 'feature-skytrack', 'feature-planner']:
+            if required not in built_html:
+                failures.append(f"{source_route}: required enhanced Finder content missing: {required}")
+    else:
+        for key in ['headings', 'links', 'scripts']:
+            if source.values[key] != built.values[key]:
+                failures.append(f"{source_route}: {key} differ (source {len(source.values[key])}, build {len(built.values[key])})")
     if source.attrs.get('body', {}) != built.attrs.get('body', {}):
         failures.append(f"{source_route}: body attributes differ")
 
