@@ -108,7 +108,7 @@ async function runViewport(viewport) {
     assert.equal(await page.locator('#feature-history').isChecked(), false, 'Advanced features must start disabled');
     assert.equal(calls.length, 0, 'page load must not call the Worker');
 
-    await advanced.locator('summary').click();
+    await advanced.locator('summary').first().click();
     await page.waitForFunction(() => document.querySelector('#darksky-advanced-tools')?.dataset.loaded === 'true');
     assert.equal(calls.length, 0, 'opening Advanced Tools must not call the Worker');
     for (const id of ['history', 'directions', 'comparison', 'skytrack', 'planner']) {
@@ -131,7 +131,7 @@ async function runViewport(viewport) {
     await page.reload({ waitUntil: 'networkidle' });
     assert.equal(await page.locator('#darksky-advanced-tools').evaluate(node => node.open), false);
     assert.equal(calls.length, 0, 'page reload must not call the Worker');
-    await page.locator('#darksky-advanced-tools summary').click();
+    await page.locator('#darksky-advanced-tools > summary').click();
     await page.waitForFunction(() => document.querySelector('#darksky-advanced-tools')?.dataset.loaded === 'true');
     assert.equal(await page.locator('#feature-history').isChecked(), true, 'feature preferences should persist locally');
     assert.equal(calls.length, 0, 'restoring preferences must not call the Worker');
@@ -146,8 +146,8 @@ async function runViewport(viewport) {
     const afterFinder = calls.length;
     assert.ok(afterFinder >= 1, 'the user action should run the beginner Finder');
     const beforeOpenAgain = calls.length;
-    await page.locator('#darksky-advanced-tools summary').click();
-    await page.locator('#darksky-advanced-tools summary').click();
+    await page.locator('#darksky-advanced-tools > summary').click();
+    await page.locator('#darksky-advanced-tools > summary').click();
     assert.equal(calls.length, beforeOpenAgain, 'opening or closing Advanced Tools must not add API calls');
 
     await page.locator('#history-load').click();
