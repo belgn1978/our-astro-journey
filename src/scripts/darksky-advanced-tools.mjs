@@ -361,8 +361,14 @@ export function initDarkSkyAdvancedTools() {
   const explanations = [...document.querySelectorAll('.darksky-advanced-explanation')];
   explanations.forEach((details, index) => {
     const key = details.dataset.helpKey || String(index);
-    details.addEventListener('toggle', () => {
+    const saveHelpPreference = () => {
       if (!details.hidden) { prefs.help[key] = details.open; persist(); }
+    };
+    details.addEventListener('toggle', saveHelpPreference);
+    // The native toggle event is queued by the browser. Save after the summary's
+    // default action too, so an immediate navigation cannot lose the preference.
+    details.querySelector('summary')?.addEventListener('click', () => {
+      queueMicrotask(saveHelpPreference);
     });
   });
   const updateExplanations = () => {
