@@ -97,20 +97,3 @@ if failures:
     print('\n'.join(f'FAIL {issue}' for issue in failures))
     sys.exit(1)
 print(f'PASS: titles, meta attributes, headings, links, images and alt text, scripts, JSON-LD and body attributes match across {len(entries)} source pages.')
-, extra_scripts[0]):
-            failures.append(f"{source_route}: expected exactly the dedicated lazy-loader bundle, got {extra_scripts}")
-        built_html = built_path.read_text(encoding='utf-8')
-        for required in ['Advanced Tools (optional)', 'darksky-advanced-tools', 'DarkSkySites.com', 'feature-history', 'feature-directions', 'feature-skytrack', 'feature-planner']:
-            if required not in built_html:
-                failures.append(f"{source_route}: required enhanced Finder content missing: {required}")
-    else:
-        for key in ['headings', 'links', 'scripts']:
-            if source.values[key] != built.values[key]:
-                failures.append(f"{source_route}: {key} differ (source {len(source.values[key])}, build {len(built.values[key])})")
-    if source.attrs.get('body', {}) != built.attrs.get('body', {}):
-        failures.append(f"{source_route}: body attributes differ")
-
-if failures:
-    print('\n'.join(f'FAIL {issue}' for issue in failures))
-    sys.exit(1)
-print(f'PASS: titles, meta attributes, headings, links, images and alt text, scripts, JSON-LD and body attributes match across {len(entries)} source pages.')
