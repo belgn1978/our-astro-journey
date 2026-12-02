@@ -29,14 +29,14 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
+      - name: Install locked Astro site dependencies
+        run: npm ci
       - name: Install pinned browser audit tools
         run: npm install --no-save --package-lock=false playwright@1.65.1 @axe-core/playwright@4.10.2 lighthouse@13.6.0
       - name: Install Chromium for the isolated workbench
         run: npx playwright install --with-deps chromium
       - name: Run offline fixture and scientific contract tests
         run: node --test tests/darkskysites-preparation.test.mjs
-      - name: Install locked Astro site dependencies
-        run: npm ci
       - name: Build the candidate public site
         run: npm run build
       - name: Serve the built site for isolated browser tests
