@@ -117,13 +117,24 @@ async function createPage(browser, viewport) {
           ]
         };
       } else if (url.pathname === '/directions') {
-        if (!Array.isArray(body.profile?.altitudes) || !Number.isFinite(body.profile?.azimuthStep)) {
-          const detail = { path: url.pathname, bodyKeys: Object.keys(body), profileKeys: Object.keys(body.profile || {}) };
+        const validProfile = Array.isArray(body.profile?.altitudes)
+          && body.profile.altitudes.length > 0
+          && body.profile.altitudes.every(alt => Number.isFinite(alt) && alt >= 0 && alt <= 90)
+          && Number.isInteger(body.profile?.azimuthStep)
+          && body.profile.azimuthStep > 0 && 360 % body.profile.azimuthStep === 0;
+        const validBatch = Array.isArray(body.directions)
+          && body.directions.length > 0 && body.directions.length <= 72
+          && body.directions.every(point => point
+            && Number.isFinite(point.alt) && point.alt >= 0 && point.alt <= 90
+            && Number.isFinite(point.az) && point.az >= 0 && point.az < 360);
+        if (!validProfile && !validBatch) {
+          const detail = { path: url.pathname, bodyKeys: Object.keys(body), profileKeys: Object.keys(body.profile || {}),
+            hasDirections: Array.isArray(body.directions), directionCount: Array.isArray(body.directions) ? body.directions.length : null };
           routeErrors.push(detail);
           return route.fulfill({ status: 400, contentType: 'application/json', headers: cors,
             body: JSON.stringify({ success: false, error: { code: 'INVALID_FIXTURE_REQUEST', detail } }) });
         }
-        const directions = body.directions || body.profile.altitudes.flatMap(alt =>
+        const directions = validBatch ? body.directions : body.profile.altitudes.flatMap(alt =>
           Array.from({ length: 360 / body.profile.azimuthStep }, (_, index) => ({ alt, az: index * body.profile.azimuthStep })));
         data = {
           latitude: body.latitude, longitude: body.longitude,
