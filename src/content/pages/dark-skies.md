@@ -298,6 +298,7 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
                 <button id="darksky-search-btn" class="button" type="button">Search</button>
                 <button id="darksky-location-btn" class="button button-secondary" type="button">Use my location</button>
               </div>
+              <details class="darksky-refine-search"><summary>Refine search (optional)</summary>
               <div class="darksky-filters">
                 <label for="darksky-radius">Search radius
                   <select id="darksky-radius">
@@ -323,6 +324,7 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
                   </select>
                 </label>
               </div>
+              </details>
               <p class="form-note">Results are sampled, modeled sky-brightness estimates, not a complete map of dark areas or confirmed accessible observing sites. Check public access, safety and local conditions before travelling.</p>
               <p id="darksky-status" class="darksky-status" role="status" aria-live="polite">Search for a location to see modeled sky-quality estimates.</p>
               <p id="darksky-summary" class="darksky-summary" hidden></p>
@@ -391,8 +393,8 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
                 <button id="catalogue-load" class="button button-secondary" type="button">Load target catalogue</button>
                 <p id="target-status" role="status" aria-live="polite">The catalogue loads only when requested; it does not call the sky-data API.</p>
                 <div id="planner-actions" hidden>
-                  <button id="skytrack-load" class="button darksky-needs-location" type="button" disabled>Show target path</button>
-                  <button id="planner-build" class="button darksky-needs-location" type="button" disabled>Find a modeled imaging window</button>
+                  <button id="skytrack-load" class="button darksky-needs-location" data-feature-control="skytrack" type="button" disabled>Show target path</button>
+                  <button id="planner-build" class="button darksky-needs-location" data-feature-control="planner" type="button" disabled>Find a modeled imaging window</button>
                 </div>
               </section>
               <section data-feature-panel="skytrack" hidden aria-labelledby="skytrack-heading">
