@@ -39,17 +39,33 @@ async function runViewport(viewport) {
   const failedRequests = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => {
-    if (message.type() === 'error') errors.push(message.text().slice(0, 300));
+    // Failed-resource console messages are network diagnostics, not JavaScript exceptions.
+    if (message.type() === 'error' && !message.text().startsWith('Failed to load resource:')) {
+      errors.push(message.text().slice(0, 300));
+    }
   });
   page.on('requestfailed', request => {
     try {
       const url = new URL(request.url());
-      failedRequests.push({ path: url.pathname, error: request.failure()?.errorText || 'request failed' });
-    } catch { failedRequests.push({ path: 'unparseable URL', error: 'request failed' }); }
+      failedRequests.push({ host: url.hostname, path: url.pathname, error: request.failure()?.errorText || 'request failed' });
+    } catch { failedRequests.push({ host: 'unparseable URL', path: '/', error: 'request failed' }); }
   });
   await page.route('**/*', async route => {
     const url = new URL(route.request().url());
     if (url.origin === 'http://127.0.0.1:4178') return route.continue();
+    if (url.hostname === 'api.zippopotam.us' || url.hostname === 'api.postcodes.io') {
+      return route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ status: 404, result: null }) });
+    }
+    if (url.hostname === 'geocoding-api.open-meteo.com') {
+      const results = url.pathname.endsWith('/search') ? [{
+        name: 'London', admin1: 'Greater London', country: 'United Kingdom',
+        latitude: 51.5074, longitude: -0.1278, country_code: 'GB', timezone: 'Europe/London'
+      }] : [{
+        name: 'London', admin1: 'Greater London', country: 'United Kingdom',
+        latitude: 51.5074, longitude: -0.1278, country_code: 'GB', timezone: 'Europe/London'
+      }];
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ results }) });
+    }
     if (url.hostname === 'nominatim.openstreetmap.org') {
       if (url.pathname.endsWith('/reverse')) {
         return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
@@ -213,6 +229,9 @@ async function runViewport(viewport) {
     assert.deepEqual(serious.map(item => ({ id: item.id, impact: item.impact, nodes: item.nodes.length })), [],
       JSON.stringify(serious.map(item => ({ id: item.id, impact: item.impact, help: item.help }))));
     assert.deepEqual(errors, [], 'browser page must have no uncaught JavaScript errors');
+    const unexpectedFailures = failedRequests.filter(request =>
+      !['fonts.googleapis.com', 'cdnjs.cloudflare.com'].includes(request.host));
+    assert.deepEqual(unexpectedFailures, [], 'geocoders and other required resources must not fail');
     console.log(JSON.stringify({ viewport, calls: calls.length, routes: calls, axeViolations: axe.violations.length }));
   } catch (error) {
     let uiState = null;
