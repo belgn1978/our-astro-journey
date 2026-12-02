@@ -15,6 +15,10 @@ svg { display: block; width: min(100%, 48rem); height: auto; margin: .5rem auto;
 .chart-table { border-collapse: collapse; width: 100%; margin: .75rem 0; }
 .chart-table th, .chart-table td { text-align: left; padding: .55rem; border-bottom: 1px solid #44516a; }
 .chart-table caption { text-align: left; font-weight: 700; padding: .5rem 0; }
+.result-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.result-card { padding: .9rem; border: 1px solid #53627c; border-radius: .55rem; }
+.result-card h3 { margin: .2rem 0; }
+.result-card p { margin: .45rem 0; }
 .gap { color: #ffdf9a; }
 .attribution { border-left: 3px solid #9fc9ff; padding-left: .75rem; }
 form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
@@ -26,7 +30,9 @@ footer { padding-top: 1rem; }
 @media (max-width: 640px) {
   main { width: min(100% - 1.25rem, 40rem); }
   form { grid-template-columns: 1fr; }
+  .result-list { grid-template-columns: 1fr; }
   .panel { padding: 1rem; }
   .chart-table th, .chart-table td { padding: .4rem .25rem; font-size: .92rem; }
+  #history-chart svg { min-width: 34rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }

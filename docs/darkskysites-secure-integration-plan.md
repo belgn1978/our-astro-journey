@@ -64,8 +64,9 @@ No GitHub or Cloudflare secret has been created by this preparation. Do not disp
 ## Workbench and verification status
 
 - Pure JavaScript contract guards cover Zenith, history, APEX direction/batch provenance, missing-month semantics, catalog target conversion, target count limits and flux-ratio math.
-- Isolated prototype creates a history line that breaks at a missing month, an accessible compass chart with data table, and a deliberately disabled planner. Its data are marked synthetic in the page and module.
+- Isolated prototype creates a disabled enhanced finder with credited, explicitly synthetic fixture cards, a history line that breaks at a missing month, an accessible compass chart with data table, a synthetic linear-flux location comparison, and a deliberately disabled planner. Its data are marked synthetic in the page and module.
 - Automated unit tests are runnable with `node --test tests/darkskysites-preparation.test.mjs`; they do not contact the API.
 - The prototype is outside Astro's page and public directories. It is not integrated, linked, indexed, or deployed.
 - Live API, existing Worker authentication/cache/rate/quota controls, actual Cloudflare limits and usage dashboard remain unverified.
-- Desktop/mobile visual, keyboard, screen-reader and performance checks remain to be run after the branch files are in a checkout with the project's browser test dependencies. The current tests establish only pure-function behavior; do not claim UI accessibility/performance certification yet.
+- A Chromium browser test uses 390×844 mobile emulation and 1280×900 desktop viewport, checks overflow/fixture isolation/credits/disabled controls/no external requests, and runs axe-core. Lighthouse mobile and desktop audits require at least 0.90 performance score. These run only on the review PR; they do not run against live API data.
+- This execution runtime has no local Chromium binary, so the browser and Lighthouse checks are prepared in GitHub Actions but have not yet run locally. Report only completed CI outcomes after checking their run.

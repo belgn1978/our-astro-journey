@@ -87,6 +87,27 @@ function renderHistory() {
     ['Month', 'Status', 'SQM'], history.map(p => [p.month, p.status === 'available' ? 'Available' : 'Unavailable', p.sqm == null ? '—' : p.sqm.toFixed(2)]));
 }
 
+function renderFinder() {
+  const host = document.getElementById('finder-results');
+  const fragment = document.createDocumentFragment();
+  fixture.finderResults.forEach(result => {
+    const card = document.createElement('article'); card.className = 'result-card';
+    const heading = document.createElement('h3'); heading.textContent = result.label;
+    const quality = document.createElement('p');
+    quality.textContent = 'Bortle ' + result.bortleClass + ' · ' + result.sqm.toFixed(1) + ' mag/arcsec²';
+    const provenance = document.createElement('p');
+    provenance.textContent = 'Synthetic fixture · dataset ' + result.dataset + ' · quality ' + result.quality;
+    const distance = document.createElement('p'); distance.textContent = result.distanceKm.toFixed(1) + ' km from example centre';
+    const credit = document.createElement('p'); credit.className = 'attribution';
+    credit.append(document.createTextNode('Modeled sky source: '));
+    const link = document.createElement('a'); link.href = 'https://darkskysites.com/'; link.textContent = 'DarkSkySites.com';
+    credit.append(link);
+    card.append(heading, quality, provenance, distance, credit);
+    fragment.append(card);
+  });
+  host.replaceChildren(fragment);
+}
+
 function renderDirections() {
   const host = document.getElementById('direction-chart'), samples = fixture.directions;
   const size = 360, center = size / 2, min = Math.min(...samples.map(p => p.sqm));
@@ -129,6 +150,7 @@ function renderComparison() {
     pair.map(site => [site.label, site.sqm.toFixed(1), backgroundFluxRatio(site.sqm, pair[1].sqm).toFixed(3) + '×']));
 }
 
+renderFinder();
 renderHistory();
 renderDirections();
 renderComparison();
