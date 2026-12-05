@@ -269,6 +269,9 @@ async function runViewport(viewport) {
       assert.equal(await page.locator('.darksky-attribution').first().isVisible(), true, 'mandatory attribution remains visible');
       await page.locator('#explanations-toggle').click();
       const help = page.locator('[data-help-key="history"]');
+      assert.equal(await help.evaluate(node => node.open), false, 'help starts collapsed');
+      await help.locator('summary').click();
+      assert.equal(await help.evaluate(node => node.open), true, 'help opens on request');
       await help.locator('summary').click();
       assert.equal(await help.evaluate(node => node.open), false, 'individual help disclosure closes');
       assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('oaj-darksky-advanced-v1')).help.history), false,

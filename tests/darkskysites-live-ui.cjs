@@ -169,6 +169,9 @@ async function runViewport(viewport) {
       'mandatory attribution must remain visible when explanations are hidden');
     await page.locator('#explanations-toggle').click();
     const historyHelp = page.locator('[data-help-key="history"]');
+    assert.equal(await historyHelp.evaluate(node => node.open), false, 'help starts collapsed');
+    await historyHelp.locator('summary').click();
+    assert.equal(await historyHelp.evaluate(node => node.open), true, 'help opens on request');
     await historyHelp.locator('summary').click();
     assert.equal(await historyHelp.evaluate(node => node.open), false);
     assert.equal(calls.length, 0, 'explanation controls must not request data');
@@ -220,7 +223,7 @@ async function runViewport(viewport) {
     assert.ok(calls.includes('/skytrack'));
     await page.locator('#planner-build').click();
     await page.waitForFunction(() => document.querySelector('#planner-status')?.textContent.includes('Ranked windows'));
-    assert.equal(calls.filter(path => path === '/skytrack').length, 2, 'planner performs SkyTrack only after explicit planning action');
+    assert.equal(calls.filter(path => path === '/skytrack').length, 1, 'planner reuses the matching explicit SkyTrack request');
     assert.equal(calls.filter(path => path === '/directions').length, 2, 'planner uses one bounded directional batch');
     assert.equal(await page.locator('#planner-windows li').count(), 1);
 
@@ -273,6 +276,9 @@ async function runViewport(viewport) {
 (async () => {
   await runViewport({ width: 390, height: 844 });
   await runViewport({ width: 1280, height: 900 });
+  if (!collectFailures) {
+    await require('./darkskysites-mobile-acceptance.cjs').runMobileAcceptance();
+  }
   if (collectFailures) {
     console.log('DARKSKY_FEATURE_DIAGNOSTIC_SUMMARY ' + JSON.stringify({
       viewports: ['390x844', '1280x900'], failureCount: diagnosticFailures.length, failures: diagnosticFailures

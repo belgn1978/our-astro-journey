@@ -1,0 +1,333 @@
+// Populated responsive review with deterministic, attributed fixtures and no production requests.
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+const AxeBuilder = require('@axe-core/playwright').default;
+const fs = require('node:fs');
+const path = require('node:path');
+const root = process.env.OAJ_TEST_BASE || 'http://127.0.0.1:4178';
+const evidence = process.env.OAJ_MOBILE_EVIDENCE;
+const api = 'oaj-darksky-proxy.matt-f77.workers.dev';
+const site = { latitude: 52.99, longitude: -2.18, label: 'Stoke-on-Trent', timezone: 'Europe/London' };
+const points = [
+  { latitude: 52.991, longitude: -2.184, sqm: 21.66, bortleClass: 3 },
+  { latitude: 53.001, longitude: -2.145, sqm: 21.01, bortleClass: 4 }
+];
+const pause = () => {
+  let resolve;
+  const promise = new Promise((done) => {
+    resolve = done;
+  });
+  return { promise, resolve };
+};
+const ready = (page, id, state) =>
+  page.locator('#' + id + '[data-state="' + state + '"]').waitFor({ state: 'attached' });
+function fixture(route, body, state) {
+  const base = { latitude: body.latitude, longitude: body.longitude, attribution: 'darkskysites.com' };
+  if (route === '/history')
+    return {
+      ...base,
+      data: Array.from({ length: 12 }, (_, i) => {
+        const month = '2026-' + String(i + 1).padStart(2, '0');
+        return i === 5 || i === 10 || state.emptyHistory
+          ? { month, status: 'unavailable', sqm: null }
+          : {
+              month,
+              status: 'available',
+              sqm: i === 7 ? 21.85 : 19 + i / 10,
+              baseSqm: 19,
+              dataset: { id: 'fixture-month' },
+              quality: { flags: [] }
+            };
+      })
+    };
+  if (route === '/directions') {
+    const dirs =
+      body.directions ||
+      Array.from({ length: 12 }, (_, i) => ({ az: i * 30, alt: body.profile.altitudes[0] }));
+    return {
+      ...base,
+      valueType: 'modeled-sky-brightness',
+      dataset: { id: 'fixture' },
+      model: { version: 'fixture' },
+      sampleCount: dirs.length,
+      results: dirs.map((p, i) => ({ ...p, sqm: 19 + 0.04 * i, bortleClass: 5 }))
+    };
+  }
+  const times = Array.from({ length: 29 }, (_, i) =>
+    new Date(Date.UTC(2026, 9, 24, 17) + i * 1800000).toISOString()
+  );
+  return {
+    ...base,
+    schema: 'skytrack.v1',
+    requestId: 'fixture',
+    period: { time_zone: 'Europe/London' },
+    timeline: times.map((utc) => ({ utc })),
+    targets: body.targets.map((t) => ({
+      client_id: t.client_id,
+      samples: times.map((_, i) => ({
+        time_index: i,
+        geometry: {
+          altitude_deg: Math.round(60 * Math.sin((i * Math.PI) / 34) - 8),
+          azimuth_deg: 25 + 7 * i,
+          above_horizon: i > 1,
+          astronomical_darkness: !state.noDark && i >= 4 && i <= 24
+        }
+      }))
+    }))
+  };
+}
+async function exercise(browser, width) {
+  const context = await browser.newContext({
+    viewport: { width, height: width < 700 ? 850 : 960 },
+    hasTouch: width < 700,
+    isMobile: width < 700,
+    timezoneId: 'America/Los_Angeles',
+    geolocation: { latitude: site.latitude, longitude: site.longitude },
+    permissions: ['geolocation']
+  });
+  const page = await context.newPage(),
+    calls = [],
+    errors = [],
+    violations = [];
+  const state = {};
+  page.setDefaultTimeout(8000);
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.route('**/*', async (route) => {
+    const url = new URL(route.request().url());
+    if (url.origin === new URL(root).origin) return route.continue();
+    if (url.hostname === api) {
+      const headers = {
+        'Access-Control-Allow-Origin': root,
+        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'content-type'
+      };
+      if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+      const body = route.request().postDataJSON();
+      calls.push({ route: url.pathname, body });
+      if (url.pathname === '/') return route.fulfill({ json: { success: true, points }, headers });
+      if (state.gate && state.gate.path === url.pathname) {
+        const gate = state.gate;
+        delete state.gate;
+        gate.started.resolve();
+        await gate.release.promise;
+      }
+      if (state.fail) {
+        state.fail = false;
+        return route.fulfill({ status: 503, json: { error: { code: 'SERVICE_UNAVAILABLE' } }, headers });
+      }
+      return route.fulfill({
+        headers,
+        json: {
+          success: true,
+          estimateType: 'modeled',
+          attribution: 'darkskysites.com',
+          data: fixture(url.pathname, body, state)
+        }
+      });
+    }
+    if (url.hostname.includes('nominatim'))
+      return route.fulfill({ json: { address: { town: 'Fixture area' } } });
+    return route.fulfill({ status: 200, body: '', contentType: 'text/plain' });
+  });
+  const shot = async (label, selector) => {
+    if (!evidence) return;
+    fs.mkdirSync(evidence, { recursive: true });
+    await page.locator(selector).scrollIntoViewIfNeeded();
+    await page.screenshot({
+      path: path.join(evidence, width + '-' + label + '.png'),
+      animations: 'disabled'
+    });
+  };
+  const overflow = async (label) => {
+    const dims = await page.evaluate(() => [
+      document.documentElement.clientWidth,
+      document.documentElement.scrollWidth
+    ]);
+    assert.ok(dims[1] <= dims[0] + 1, label + ' document overflow ' + dims);
+    const fields = await page
+      .locator('#darksky-advanced-tools :is(select,input,button,summary)')
+      .evaluateAll((nodes) =>
+        nodes
+          .filter((n) => n.checkVisibility() && n.getBoundingClientRect().width > 0)
+          .map((n) => ({
+            id: n.id || n.tagName,
+            x: n.getBoundingClientRect().x,
+            r: n.getBoundingClientRect().right,
+            h: n.getBoundingClientRect().height,
+            tag: n.type
+          }))
+      );
+    for (const f of fields) {
+      assert.ok(f.x >= -1 && f.r <= dims[0] + 1, label + ' clipped ' + f.id);
+      if (f.tag !== 'checkbox') assert.ok(f.h >= 43, label + ' short touch target ' + f.id + ' ' + f.h);
+    }
+  };
+  await page.goto(root + '/dark-skies.html', { waitUntil: 'networkidle' });
+  const adv = page.locator('#darksky-advanced-tools'),
+    summary = adv.locator(':scope > summary');
+  assert.equal(await adv.evaluate((n) => n.open), false);
+  assert.equal(calls.length, 0);
+  assert.equal(
+    await page
+      .locator('#page-main')
+      .innerText()
+      .then((t) => t.includes('\\n')),
+    false
+  );
+  await shot('finder', '#darksky-location-btn');
+  await overflow('initial');
+  await page.locator('#darksky-location-btn').click();
+  await page.waitForFunction(() => document.getElementById('darksky-status').textContent.includes('Found'));
+  const baseline = calls.length;
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(
+    () => document.getElementById('darksky-advanced-tools').dataset.loaded === 'true'
+  );
+  assert.match(await page.locator('#advanced-location-status').innerText(), /52\.990/);
+  for (const key of ['history', 'directions', 'comparison', 'skytrack', 'planner'])
+    await page.locator('#feature-' + key).check();
+  assert.equal(calls.length, baseline);
+  await page.locator('#history-from').fill('2026-01');
+  await page.locator('#history-to').fill('2026-12');
+  await page.locator('#history-load').click();
+  await ready(page, 'history-status', 'success');
+  assert.ok(await page.locator('#history-table').isHidden());
+  await shot('history', '#history-chart');
+  await page.locator('#history-table').locator('..').locator('summary').click();
+  assert.equal(await page.locator('#history-table tbody tr').count(), 12);
+  assert.match(await page.locator('#history-table').innerText(), /Aug 2026\s+21.85/);
+  await shot('months', '#history-table');
+  await overflow('history');
+  await page.locator('#directions-load').click();
+  await ready(page, 'directions-status', 'success');
+  await shot('compass', '#directions-chart');
+  await page.locator('#directions-table').locator('..').locator('summary').click();
+  await overflow('APEX');
+  await page.locator('#direction-compare').click();
+  await page.locator('#site-compare').click();
+  assert.match(await page.locator('#site-comparison-status').innerText(), /45% less.*0\.55×/);
+  await shot('locations', '#site-comparison-status');
+  await page.locator('#catalogue-load').click();
+  await page.waitForFunction(() => document.querySelector('#target-select').options.length > 4);
+  const id = await page
+    .locator('#target-select option')
+    .filter({ hasText: /Andromeda Galaxy/i })
+    .first()
+    .getAttribute('value');
+  await page.locator('#target-select').selectOption(id);
+  await page.locator('#planner-date').fill('2026-10-24');
+  await shot('forms', '#planner-date');
+  await page.locator('#skytrack-load').click();
+  await ready(page, 'skytrack-status', 'success');
+  assert.match(await page.locator('#skytrack-status').innerText(), /Andromeda.*Europe\/London/);
+  await shot('path', '#skytrack-chart');
+  await page.locator('#skytrack-table').locator('..').locator('summary').click();
+  assert.match(await page.locator('#skytrack-table').innerText(), /25 Oct · 01:00 GMT\+1/);
+  assert.match(await page.locator('#skytrack-table').innerText(), /25 Oct · 01:00 GMT(?:\+0)?\s/);
+  await shot('positions', '#skytrack-table');
+  await overflow('track');
+  await page.locator('#planner-build').click();
+  await ready(page, 'planner-status', 'success');
+  const pos = await page.locator('#planner-status').boundingBox();
+  assert.ok(pos.y > 0 && pos.y < 750, 'Planner result shown immediately');
+  assert.equal(await page.locator('#planner-windows li').count(), 3);
+  assert.match(await page.locator('#planner-windows').innerText(), /overlap/);
+  assert.equal(calls.filter((c) => c.route === '/skytrack').length, 1);
+  await shot('windows', '#planner-windows');
+  await page.locator('#planner-table').locator('..').locator('summary').click();
+  await overflow('planner records');
+  await shot('samples', '#planner-table');
+  const scroll = page.locator('#planner-table .ds-table-scroll');
+  if (await scroll.evaluate((n) => n.scrollWidth > n.clientWidth)) {
+    await scroll.focus();
+    await page.keyboard.press('End');
+    await page.keyboard.press('ArrowRight');
+    await page.waitForFunction(
+      () => document.querySelector('#planner-table .ds-table-scroll').scrollLeft > 0
+    );
+    const finalVisible = await scroll.evaluate((n) => {
+      n.scrollLeft = n.scrollWidth;
+      return (
+        n.querySelector('thead th:last-child').getBoundingClientRect().right <=
+        n.getBoundingClientRect().right + 1
+      );
+    });
+    assert.ok(finalVisible, 'The last column can be reached inside the scroll region');
+  }
+  const axe = await new AxeBuilder({ page }).include('#darksky-advanced-tools').analyze();
+  violations.push(
+    ...axe.violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => v.id)
+  );
+  assert.deepEqual(violations, []);
+  if (width === 412) {
+    const location = async (lat) =>
+      page.evaluate(
+        ({ lat, site, points }) =>
+          window.dispatchEvent(
+            new CustomEvent('oaj:darksky-search-results', { detail: { ...site, latitude: lat, points } })
+          ),
+        { lat, site, points }
+      );
+    const gate = { path: '/history', started: pause(), release: pause() };
+    state.gate = gate;
+    await page.locator('#history-load').click();
+    await gate.started.promise;
+    await ready(page, 'history-status', 'loading');
+    await location(54);
+    await page.locator('#history-load').click();
+    await ready(page, 'history-status', 'success');
+    gate.release.resolve();
+    await page.waitForFunction(() =>
+      document.getElementById('history-status').textContent.includes('54.000')
+    );
+    assert.equal(await page.locator('#planner-windows li').count(), 0);
+    await page.locator('#directions-load').click();
+    await ready(page, 'directions-status', 'success');
+    await page.locator('#directions-altitude').selectOption('45');
+    assert.equal(await page.locator('#directions-chart svg').count(), 0);
+    state.emptyHistory = true;
+    await page.locator('#history-load').click();
+    await ready(page, 'history-status', 'empty');
+    await shot('empty', '#history-status');
+    await page.locator('#planner-date').fill('2026-10-25');
+    state.noDark = true;
+    await page.locator('#planner-build').click();
+    await ready(page, 'planner-status', 'empty');
+    await page.locator('#target-select').selectOption({ index: 2 });
+    assert.equal(await page.locator('#skytrack-chart svg').count(), 0);
+    state.fail = true;
+    await page.locator('#skytrack-load').click();
+    await ready(page, 'skytrack-status', 'error');
+    await shot('error', '#skytrack-status');
+    const before = calls.length;
+    await page.locator('[data-feature-panel="history"] > summary').click();
+    await page.locator('#feature-directions').uncheck();
+    await page.reload({ waitUntil: 'networkidle' });
+    await summary.click();
+    await page.waitForFunction(
+      () => document.getElementById('darksky-advanced-tools').dataset.loaded === 'true'
+    );
+    assert.equal(await page.locator('#feature-history').isChecked(), true);
+    assert.equal(await page.locator('[data-feature-panel="history"]').evaluate((n) => n.open), false);
+    assert.equal(await page.locator('#feature-directions').isChecked(), false);
+    assert.equal(calls.length, before);
+  }
+  assert.deepEqual(errors, []);
+  await context.close();
+  console.log('PASS populated responsive review at ' + width + ' CSS pixels');
+}
+async function runMobileAcceptance() {
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  try {
+    for (const w of [320, 360, 412, 768, 1280]) await exercise(browser, w);
+  } finally {
+    await browser.close();
+  }
+}
+module.exports = { runMobileAcceptance };
+if (require.main === module)
+  runMobileAcceptance().catch((e) => {
+    console.error(e);
+    process.exitCode = 1;
+  });

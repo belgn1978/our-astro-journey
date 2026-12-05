@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compare extracted Astro page output to each tracked public document."""
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -77,7 +78,10 @@ for entry_path in entries:
         extra_headings = len(built.values['headings']) - len(source.values['headings'])
         extra_links = len(built.values['links']) - len(source.values['links'])
         extra_scripts = [item for item in built.values['scripts'] if item not in source.values['scripts']]
-        if extra_headings != 7 or extra_links != 5:
+        additions = Counter(built.values['links']) - Counter(source.values['links'])
+        allowed = Counter({('anchor', 'https://darkskysites.com/', None): 5,
+                           ('link', 'stylesheet', './assets/css/darksky-tools.css?v=20261205'): 1})
+        if extra_headings != 7 or additions != allowed:
             failures.append(f"{source_route}: unexpected enhancement size (extra headings {extra_headings}, links {extra_links})")
         loader_prefix = '/_astro/DarkSkyAdvancedLoader.astro_astro_type_script_'
         if len(extra_scripts) != 1 or not extra_scripts[0].startswith(loader_prefix) or not extra_scripts[0].endswith('.js'):
