@@ -115,7 +115,19 @@
       });
     });
   }
-  let busy = false;
+  let searchVersion = 0;
+  let lastResult = null;
+  window.oajGetDarkSkyResult = () => lastResult;
+  function beginSearch() {
+    searchVersion += 1;
+    lastResult = null;
+    for (const id of ['darksky-search-btn', 'darksky-location-btn']) {
+      const button = document.getElementById(id);
+      if (button) button.disabled = false;
+    }
+    window.dispatchEvent(new CustomEvent('oaj:darksky-search-start'));
+    return searchVersion;
+  }
   function bortleDescription(level) {
     return ({
       1: 'Excellent dark-sky conditions',
@@ -129,8 +141,8 @@
       9: 'Inner-city sky'
     })[level] || 'Approximate modeled sky class';
   }
-  async function searchAt(latitude, longitude, label) {
-    if (busy) return;
+  async function searchAt(latitude, longitude, label, timezone, version) {
+    if (version !== searchVersion) return;
     const radiusMiles = Number(document.getElementById('darksky-radius')?.value || 25);
     const bortle = document.getElementById('darksky-bortle')?.value || 'any';
     const radiusKm = radiusMiles * KM_PER_MILE;
@@ -139,7 +151,6 @@
       return;
     }
     showKnownSites(latitude, longitude, radiusKm);
-    busy = true;
     const button = document.getElementById('darksky-search-btn');
     const locationButton = document.getElementById('darksky-location-btn');
     if (button) button.disabled = true;
@@ -154,6 +165,7 @@
         body: JSON.stringify({ latitude, longitude, radiusKm })
       });
       const data = await response.json();
+      if (version !== searchVersion) return;
       if (!response.ok || !data.success || !Array.isArray(data.points)) {
         throw new Error(data?.error?.message || 'Sky quality lookup failed.');
       }
@@ -164,9 +176,8 @@
         .filter(p => bortle === 'any' || Math.round(Number(p.bortleClass)) === Number(bortle))
         .sort((a, b) => Number(b.sqm) - Number(a.sqm) || a.distance - b.distance);
       // Advanced tools reuse this completed Finder response; no second location call is needed.
-      window.dispatchEvent(new CustomEvent('oaj:darksky-search-results', {
-        detail: { latitude, longitude, label, points: results }
-      }));
+      lastResult = { latitude, longitude, label, timezone, points: results };
+      window.dispatchEvent(new CustomEvent('oaj:darksky-search-results', { detail: lastResult }));
       const overview = summary();
       if (overview) {
         overview.hidden = false;
@@ -239,13 +250,15 @@
       status('Found ' + results.length + ' matching sampled estimates near ' + label +
         '. These are approximate modeled sky-brightness estimates, not confirmed public observing sites.');
     } catch (error) {
+      if (version !== searchVersion) return;
       if (summary()) summary().hidden = true;
       console.error('Dark sky lookup:', error);
       status(error.message || 'Unable to retrieve sky-quality estimates right now.', true);
     } finally {
-      busy = false;
-      if (button) button.disabled = false;
-      if (locationButton) locationButton.disabled = false;
+      if (version === searchVersion) {
+        if (button) button.disabled = false;
+        if (locationButton) locationButton.disabled = false;
+      }
     }
   }
   window.oajDarkSkySearch = async function () {
@@ -253,12 +266,15 @@
     const country = document.getElementById('darksky-country-select');
     const query = input?.value.trim() || '';
     if (!query) return status('Please enter a town, city, or postcode, or use device location.', true);
+    const version = beginSearch();
     status('Finding location…');
     try {
       const place = await geocodePlaceByCountry(query, country?.value || '');
+      if (version !== searchVersion) return;
       if (!place) return status('Location not found. Try another town or postcode.', true);
-      await searchAt(Number(place.latitude), Number(place.longitude), formatLocationName(place));
+      await searchAt(Number(place.latitude), Number(place.longitude), formatLocationName(place), place.timezone, version);
     } catch (error) {
+      if (version !== searchVersion) return;
       console.error(error);
       status('Unable to find that location right now.', true);
     }
@@ -267,10 +283,11 @@
     const btn = document.getElementById('darksky-location-btn');
     btn?.addEventListener('click', () => {
       if (!navigator.geolocation) return status('Device location is not available in this browser.', true);
+      const version = beginSearch();
       status('Requesting location permission…');
       navigator.geolocation.getCurrentPosition(
-        position => searchAt(position.coords.latitude, position.coords.longitude, 'your device location'),
-        () => status('Location permission was denied or unavailable. Use a town or postcode instead.', true),
+        position => searchAt(position.coords.latitude, position.coords.longitude, 'Device location', undefined, version),
+        () => version === searchVersion && status('Location permission was denied or unavailable. Use a town or postcode instead.', true),
         { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 }
       );
     });
