@@ -166,3 +166,28 @@ test('Worker client rejects unprovenanced responses and does not retry provider 
   });
   await assert.rejects(malformed.history({}), error => error.code === 'INVALID_RESPONSE');
 });
+
+test('site clock follows local midnight and both London clock changes, independently of the viewer', async () => {
+  const { nightClock } = await import('../src/lib/darkskysites/night.mjs');
+  const london = nightClock('Europe/London', 'America/Los_Angeles');
+  assert.match(london.range('2026-03-29T00:30:00Z', '2026-03-29T01:30:00Z'), /29 Mar · 00:30 GMT(?:\+0)? – 02:30 GMT\+1/);
+  assert.match(london.range('2026-10-25T00:30:00Z', '2026-10-25T01:30:00Z'), /25 Oct · 01:30 GMT\+1 – 01:30 GMT(?:\+0)?$/);
+  assert.match(london.range('2026-06-05T22:30:00Z', '2026-06-05T23:30:00Z'), /5 Jun · 23:30 .*6 Jun · 00:30/);
+  assert.equal(nightClock('bad/zone','America/New_York').zone, 'America/New_York');
+  assert.equal(nightClock(undefined, undefined).zone, 'UTC');
+});
+
+test('window ranking uses trapezoidal linear flux, preserves overlaps and excludes missing half-hours', async () => {
+  const { rankWindows, sampledPeriods } = await import('../src/lib/darkskysites/night.mjs');
+  const row = (index, sqm, dark = true) => ({ utc: new Date(Date.UTC(2026,11,5,19,30*index)).toISOString(), sqm, dark });
+  const samples = [row(0,20),row(1,21),row(2,20),row(3,21),row(5,21),row(6,21)];
+  const windows = rankWindows(samples);
+  assert.equal(windows.length,2);
+  assert.equal(windows[0].duration,60);
+  assert.ok(Math.abs(windows[0].ratio-(1+10**0.4)/2)<1e-12);
+  assert.equal(windows[1].start,samples[1].utc);
+  assert.equal(windows[0].end,samples[2].utc);
+  assert.deepEqual(sampledPeriods([samples[0],row(1,21,false),...samples.slice(2)],'dark'),[
+    {start:samples[0].utc,end:samples[0].utc},{start:samples[2].utc,end:samples[3].utc},{start:samples[4].utc,end:samples[5].utc}
+  ]);
+});
