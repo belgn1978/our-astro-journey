@@ -53,9 +53,8 @@ function fixture(route, body, state) {
       results: dirs.map((p, i) => ({ ...p, sqm: 19 + 0.04 * i, bortleClass: 5 }))
     };
   }
-  const times = Array.from({ length: 29 }, (_, i) =>
-    new Date(Date.UTC(2026, 9, 24, 17) + i * 1800000).toISOString()
-  );
+  const start = Date.parse(body.period.date + 'T17:00:00Z');
+  const times = Array.from({ length: 29 }, (_, i) => new Date(start + i * 1800000).toISOString());
   return {
     ...base,
     schema: 'skytrack.v1',
@@ -104,7 +103,16 @@ async function exercise(browser, width) {
       if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
       const body = route.request().postDataJSON();
       calls.push({ route: url.pathname, body });
-      if (url.pathname === '/') return route.fulfill({ json: { success: true, points }, headers });
+      if (url.pathname === '/') {
+        if (body.radiusKm > 1 && state.finderGate) {
+          const gate = state.finderGate;
+          delete state.finderGate;
+          gate.started.resolve();
+          await gate.release.promise;
+          if (gate.fail) return route.fulfill({ status: 429, json: { success: false }, headers });
+        }
+        return route.fulfill({ json: { success: true, points }, headers });
+      }
       if (state.gate && state.gate.path === url.pathname) {
         const gate = state.gate;
         delete state.gate;
@@ -325,10 +333,83 @@ async function exercise(browser, width) {
     const locationHistory = calls.findLast(c => c.route === '/history').body;
     assert.equal(locationHistory.latitude, 52.2694);
     assert.equal(locationHistory.longitude, -3.5724);
+    await checkNightControls(page, calls, state);
   }
   assert.deepEqual(errors, []);
   await context.close();
   console.log('PASS populated responsive review at ' + width + ' CSS pixels');
+}
+
+async function checkNightControls(page, calls, state) {
+  state.noDark = false;
+  const path = page.locator('#skytrack-load'), planner = page.locator('#planner-build');
+  const target = page.locator('#target-select'), date = page.locator('#planner-date');
+  async function actionsDisabled(expected) {
+    assert.deepEqual([await path.isDisabled(), await planner.isDisabled()], [expected, expected]);
+  }
+  async function nativeCommit(field, value, events) {
+    await field.evaluate((node, [value, events]) => {
+      node.value = value;
+      for (const type of events) node.dispatchEvent(new Event(type, { bubbles: true }));
+    }, [value, events]);
+  }
+  await page.locator('#catalogue-load').click();
+  await page.waitForFunction(() => !!document.querySelector('#target-select option[value="m82"]'));
+  await actionsDisabled(true);
+  await nativeCommit(date, '2026-12-06', ['change']);
+  await actionsDisabled(true);
+  const before = calls.length;
+  await nativeCommit(target, 'm82', ['change']);
+  await actionsDisabled(false);
+  assert.equal(calls.length, before, 'Picker commits do not request modeled data');
+  const gate = { path: '/skytrack', started: pause(), release: pause() };
+  state.gate = gate;
+  await path.tap();
+  await gate.started.promise;
+  await target.dispatchEvent('change');
+  await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
+  assert.equal(await path.isDisabled(), true, 'A second event for the same value preserves the pending request');
+  assert.equal(await planner.isEnabled(), true);
+  gate.release.resolve();
+  await ready(page, 'skytrack-status', 'success');
+  await planner.tap();
+  await ready(page, 'planner-status', 'success');
+  for (const key of ['skytrack', 'planner'])
+    assert.match(await page.locator('#' + key + '-status').innerText(), /Cigar Galaxy.*Elan Valley Visitor Centre.*6 Dec 2026/);
+  const requests = calls.slice(before).filter(c => c.route === '/skytrack');
+  assert.equal(requests.length, 1, 'Both results reuse M82 geometry');
+  const input = requests[0].body;
+  assert.equal(input.targets[0].catalog_id, 'M82');
+  assert.equal(input.period.date, '2026-12-06');
+  assert.deepEqual([input.site.latitude_deg, input.site.longitude_deg], [52.2694, -3.5724]);
+  await nativeCommit(date, '', ['change']);
+  await actionsDisabled(true);
+  assert.equal(await page.locator('#skytrack-chart svg, #planner-windows li').count(), 0);
+  assert.match(await page.locator('#planner-status').innerText(), /Choose an observing date/);
+  await nativeCommit(date, '2026-12-06', ['input', 'change']);
+  await actionsDisabled(false);
+  await page.locator('#feature-planner').uncheck();
+  assert.equal(await planner.isHidden(), true);
+  assert.equal(await path.isEnabled(), true);
+  await page.locator('#feature-planner').check();
+  await actionsDisabled(false);
+  // Nearby brightness sampling is optional for computing a path at a resolved observing site.
+  for (const fail of [true, false]) {
+    const finder = { started: pause(), release: pause(), fail };
+    state.finderGate = finder;
+    await page.locator('#darksky-search-btn').tap();
+    await finder.started.promise;
+    try {
+      await actionsDisabled(false);
+      await path.tap();
+      await ready(page, 'skytrack-status', 'success');
+    } finally {
+      finder.release.resolve();
+    }
+    await page.waitForFunction(() => !document.getElementById('darksky-search-btn').disabled);
+    assert.equal(await page.locator('#skytrack-chart svg').count(), 1);
+    await actionsDisabled(false);
+  }
 }
 async function runMobileAcceptance() {
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });

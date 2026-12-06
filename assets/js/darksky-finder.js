@@ -116,10 +116,13 @@
     });
   }
   let searchVersion = 0;
+  let observingSite = null;
   let lastResult = null;
+  window.oajGetDarkSkyLocation = () => observingSite;
   window.oajGetDarkSkyResult = () => lastResult;
   function beginSearch() {
     searchVersion += 1;
+    observingSite = null;
     lastResult = null;
     for (const id of ['darksky-search-btn', 'darksky-location-btn']) {
       const button = document.getElementById(id);
@@ -150,6 +153,9 @@
       status('Invalid search location or radius.', true);
       return;
     }
+    // The chosen coordinates are usable even if the nearby sky samples are delayed or unavailable.
+    observingSite = { latitude, longitude, label, timezone };
+    window.dispatchEvent(new CustomEvent('oaj:darksky-location', { detail: observingSite }));
     showKnownSites(latitude, longitude, radiusKm);
     const button = document.getElementById('darksky-search-btn');
     const locationButton = document.getElementById('darksky-location-btn');
@@ -176,7 +182,7 @@
         .filter(p => bortle === 'any' || Math.round(Number(p.bortleClass)) === Number(bortle))
         .sort((a, b) => Number(b.sqm) - Number(a.sqm) || a.distance - b.distance);
       // Advanced tools reuse this completed Finder response; no second location call is needed.
-      lastResult = { latitude, longitude, label, timezone, points: results };
+      lastResult = { ...observingSite, points: results };
       window.dispatchEvent(new CustomEvent('oaj:darksky-search-results', { detail: lastResult }));
       const overview = summary();
       if (overview) {

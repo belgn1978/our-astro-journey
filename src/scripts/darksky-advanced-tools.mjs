@@ -185,10 +185,33 @@ export function initDarkSkyAdvancedTools() {
     revisions = Object.fromEntries(FEATURES.map((key) => [key, 0]));
   const client = createDarkSkyClient({ enabled: true });
   const active = new Map();
+  const nightKeys = ['skytrack', 'planner'];
+  const targetSelect = byId('target-select');
+  const dateInput = byId('planner-date');
+  let previousTarget = targetSelect.value, previousDate = dateInput.value;
   let site = null,
     points = [],
     directions = [],
     geometryCache = null;
+  function missingNightInput() {
+    if (!site) return 'Search in the Finder to choose an observing location.';
+    if (!targetSelect.value) return targetSelect.options.length > 1
+      ? 'Choose a catalogue target.' : 'Load the target catalogue and choose a target.';
+    if (!dateInput.value || !dateInput.validity.valid) return 'Choose an observing date.';
+    return '';
+  }
+  function syncAction(key) {
+    if (!action[key]) return;
+    const isNight = nightKeys.includes(key);
+    const missing = isNight ? missingNightInput() : '';
+    const ready = Boolean(site && prefs.features[key] && !active.has(key) && !missing);
+    byId(action[key]).disabled = !ready;
+    if (isNight && byId(statusId(key)).dataset.state === 'idle') {
+      const prompt = key === 'skytrack' ? 'Ready to show the target path.' : 'Ready to find a modeled imaging window.';
+      status(statusId(key), missing || prompt, 'idle');
+    }
+    return ready;
+  }
   const reset = (key, message = '') => {
     revisions[key]++;
     active.delete(key);
@@ -206,7 +229,7 @@ export function initDarkSkyAdvancedTools() {
       byId('direction-comparison').hidden = true;
     }
     status(statusId(key), message, 'idle');
-    if (action[key]) byId(action[key]).disabled = !site;
+    syncAction(key);
   };
   const sync = (key) => {
     const enabled = prefs.features[key],
@@ -219,6 +242,7 @@ export function initDarkSkyAdvancedTools() {
     const targets = prefs.features.skytrack || prefs.features.planner;
     byId('target-tools-panel').hidden = !targets;
     byId('shared-target-controls').hidden = !targets;
+    syncAction(key);
   };
   for (const key of FEATURES) {
     sync(key);
@@ -257,7 +281,10 @@ export function initDarkSkyAdvancedTools() {
   });
   syncHelp();
   function useSite(detail) {
-    site = detail && Number.isFinite(detail.latitude) && Number.isFinite(detail.longitude) ? detail : null;
+    const next = detail && Number.isFinite(detail.latitude) && Number.isFinite(detail.longitude) ? detail : null;
+    const changed = !site || !next || next.latitude !== site.latitude || next.longitude !== site.longitude ||
+      next.label !== site.label || next.timezone !== site.timezone;
+    site = next;
     points = site
       ? (site.points || []).filter(
           (p) =>
@@ -267,8 +294,13 @@ export function initDarkSkyAdvancedTools() {
             Number.isFinite(Number(p.longitude))
         )
       : [];
-    geometryCache = null;
-    for (const key of FEATURES) reset(key);
+    if (changed) {
+      geometryCache = null;
+      for (const key of FEATURES) reset(key);
+    } else {
+      // Sampling a location can finish while its target path is already on screen.
+      reset('comparison');
+    }
     const labels = points.map((p) => pointName(p) + ' · ' + Number(p.sqm).toFixed(2) + ' SQM');
     selectOptions(byId('site-comparison-from'), labels);
     selectOptions(byId('site-comparison-to'), labels);
@@ -280,12 +312,21 @@ export function initDarkSkyAdvancedTools() {
     );
   }
   window.addEventListener('oaj:darksky-search-start', () => useSite(null));
+  window.addEventListener('oaj:darksky-location', (e) => useSite(e.detail));
   window.addEventListener('oaj:darksky-search-results', (e) => useSite(e.detail));
-  useSite(window.oajGetDarkSkyResult?.());
-  function invalidateNight() {
-    geometryCache = null;
-    for (const key of ['skytrack', 'planner'])
-      reset(key, 'Selection changed. Run this tool for the new target and night.');
+  const finderSite = () => window.oajGetDarkSkyResult?.() || window.oajGetDarkSkyLocation?.();
+  useSite(finderSite());
+  function syncNightSelection() {
+    const restored = !site && finderSite();
+    if (restored) useSite(restored);
+    if (targetSelect.value !== previousTarget || dateInput.value !== previousDate) {
+      previousTarget = targetSelect.value;
+      previousDate = dateInput.value;
+      geometryCache = null;
+      for (const key of nightKeys) reset(key);
+    } else {
+      for (const key of nightKeys) syncAction(key);
+    }
   }
   for (const id of ['history-from', 'history-to'])
     byId(id).addEventListener('input', () =>
@@ -294,22 +335,30 @@ export function initDarkSkyAdvancedTools() {
   byId('directions-altitude').addEventListener('change', () =>
     reset('directions', 'Altitude changed. Load the compass for this altitude.')
   );
-  for (const id of ['target-select', 'planner-date']) byId(id).addEventListener('input', invalidateNight);
+  for (const field of [targetSelect, dateInput]) {
+    field.addEventListener('input', syncNightSelection);
+    field.addEventListener('change', syncNightSelection);
+  }
+  window.addEventListener('pageshow', syncNightSelection);
+  window.addEventListener('focus', syncNightSelection);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncNightSelection();
+  });
   for (const id of ['comparison-from', 'comparison-to'])
     byId(id).addEventListener('change', () => status('direction-compare-status', ''));
   for (const id of ['site-comparison-from', 'site-comparison-to'])
     byId(id).addEventListener('change', () => status('site-comparison-status', ''));
   async function run(key, loading, work) {
-    if (!site || !prefs.features[key] || active.has(key)) return;
+    if (nightKeys.includes(key)) syncNightSelection();
+    if (!syncAction(key)) return;
     reset(key);
     const revision = revisions[key],
       current = () => revisions[key] === revision;
     active.set(key, revision);
-    const button = byId(action[key]),
-      id = statusId(key);
-    const guide = key === 'skytrack' || key === 'planner';
+    const id = statusId(key);
+    const guide = nightKeys.includes(key);
     panel(key).open = true;
-    button.disabled = true;
+    syncAction(key);
     status(id, loading, 'loading');
     if (guide) bringIntoView(id);
     try {
@@ -321,7 +370,7 @@ export function initDarkSkyAdvancedTools() {
     } finally {
       if (current()) {
         active.delete(key);
-        button.disabled = !site;
+        syncAction(key);
       }
     }
   }
@@ -399,7 +448,8 @@ export function initDarkSkyAdvancedTools() {
     button.disabled = true;
     status('target-status', 'Loading the target catalogue…', 'loading');
     try {
-      await ensureCatalogue(byId('target-select'));
+      await ensureCatalogue(targetSelect);
+      syncNightSelection();
       byId('planner-actions').hidden = false;
       status(
         'target-status',
