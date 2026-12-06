@@ -312,6 +312,19 @@ async function exercise(browser, width) {
     assert.equal(await page.locator('[data-feature-panel="history"]').evaluate((n) => n.open), false);
     assert.equal(await page.locator('#feature-directions').isChecked(), false);
     assert.equal(calls.length, before);
+    // A UK place search must use the public Welsh site even if a general geocoder ranks a namesake first.
+    state.emptyHistory = false;
+    await page.locator('#darksky-location-input').fill('Elan Valley, Wales');
+    await page.locator('#darksky-search-btn').click();
+    await page.waitForFunction(() => window.oajGetDarkSkyResult?.()?.label.includes('Elan Valley Visitor Centre'));
+    assert.match(await page.locator('#advanced-location-status').innerText(), /Elan Valley Visitor Centre.*Powys, Wales/);
+    assert.equal(calls.findLast(c => c.route === '/' && c.body.radiusKm > 1).body.latitude, 52.2694);
+    await page.locator('[data-feature-panel="history"] > summary').click();
+    await page.locator('#history-load').click();
+    await ready(page, 'history-status', 'success');
+    const locationHistory = calls.findLast(c => c.route === '/history').body;
+    assert.equal(locationHistory.latitude, 52.2694);
+    assert.equal(locationHistory.longitude, -3.5724);
   }
   assert.deepEqual(errors, []);
   await context.close();

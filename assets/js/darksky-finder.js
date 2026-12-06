@@ -261,6 +261,17 @@
       }
     }
   }
+  function curatedSearchPlace(query, countryCode) {
+    const normalize = text => text.toLocaleLowerCase('en-GB').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    const name = normalize(query);
+    const site = (window.OAJ_KNOWN_ASTRONOMY_SITES || []).find(site =>
+      (!countryCode || countryCode === site.countryCode) &&
+      [site.name, ...(site.aliases || [])].some(alias => normalize(alias) === name)
+    );
+    if (!site) return null;
+    return { name: site.name + ', ' + site.region, latitude: site.latitude, longitude: site.longitude,
+      timezone: site.countryCode === 'GB' ? 'Europe/London' : undefined };
+  }
   window.oajDarkSkySearch = async function () {
     const input = document.getElementById('darksky-location-input');
     const country = document.getElementById('darksky-country-select');
@@ -269,7 +280,8 @@
     const version = beginSearch();
     status('Finding location…');
     try {
-      const place = await geocodePlaceByCountry(query, country?.value || '');
+      const countryCode = country?.value || '';
+      const place = curatedSearchPlace(query, countryCode) || await geocodePlaceByCountry(query, countryCode);
       if (version !== searchVersion) return;
       if (!place) return status('Location not found. Try another town or postcode.', true);
       await searchAt(Number(place.latitude), Number(place.longitude), formatLocationName(place), place.timezone, version);
