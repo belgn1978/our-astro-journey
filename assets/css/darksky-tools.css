@@ -79,9 +79,9 @@
   .darkskies-page .darksky-controls :is(select,input,.button) { min-width:0; max-width:100%; min-height:44px; }
   .darkskies-page .darksky-panel .darksky-site { padding:.8rem; }
   .darkskies-page .darksky-advanced-tools { padding-inline:.65rem; }
-  .darksky-advanced-tools .ds-fields:has(#history-from) { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:.5rem; }
   .darksky-advanced-tools .ds-switches { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
-@media (max-width:350px) {
-  .darksky-advanced-tools .ds-fields:has(#history-from) { grid-template-columns:1fr; }
+/* Reserve room for full month names, the year and the native picker icon at larger text sizes. */
+.darksky-advanced-tools .ds-fields:has(#history-from) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 }

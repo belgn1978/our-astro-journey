@@ -201,6 +201,19 @@ async function exercise(browser, width) {
   await page.locator('#history-load').click();
   await ready(page, 'history-status', 'success');
   assert.ok(await page.locator('#history-table').isHidden());
+  const range = page.locator('.ds-fields:has(#history-from)');
+  for (const size of [100, 125]) {
+    await page.evaluate(size => { document.documentElement.style.fontSize = size + '%'; }, size);
+    const fields = await range.locator('input').evaluateAll(nodes => nodes.map(n => ({
+      width: n.getBoundingClientRect().width,
+      font: parseFloat(getComputedStyle(n).fontSize)
+    })));
+    assert.equal(fields.length, 2);
+    for (const f of fields) assert.ok(f.width >= 10 * f.font, 'Room for December 2026 and picker icon');
+    if (evidence) await range.screenshot({ path: path.join(evidence, width + '-range-' + size + '.png') });
+  }
+  await page.evaluate(() => document.documentElement.style.removeProperty('font-size'));
+  if (width === 412) await checkHistoryRange(page, calls, state);
   await shot('history', '#history-chart');
   await page.locator('#history-table').locator('..').locator('summary').click();
   assert.equal(await page.locator('#history-table tbody tr').count(), 12);
@@ -338,6 +351,66 @@ async function exercise(browser, width) {
   assert.deepEqual(errors, []);
   await context.close();
   console.log('PASS populated responsive review at ' + width + ' CSS pixels');
+}
+
+async function checkHistoryRange(page, calls, state) {
+  const button = page.locator('#history-load');
+  const records = page.locator('#history-table tbody tr');
+  const commit = (field, value, events = ['change']) =>
+    field.evaluate((node, [next, types]) => {
+      node.value = next;
+      for (const type of types) node.dispatchEvent(new Event(type, { bubbles: true }));
+    }, [value, events]);
+  const checkCleared = async () => {
+    await ready(page, 'history-status', 'idle');
+    assert.equal(await records.count(), 0);
+    assert.equal(await page.locator('#history-chart svg').count(), 0);
+    assert.ok(await button.isEnabled());
+  };
+  for (const [id, initial, changed] of [['from', '2026-01', '2026-02'], ['to', '2026-12', '2026-11']]) {
+    const field = page.locator('#history-' + id);
+    await commit(field, initial, ['input', 'change']);
+    assert.equal(await records.count(), 12, 'Same-value events preserve the completed result');
+    const before = calls.length;
+    await commit(field, changed);
+    await checkCleared();
+    await commit(field, initial);
+    assert.equal(calls.length, before, 'Editing a range must not start a lookup');
+    for (const events of [['change'], []]) {
+      const gate = { path: '/history', started: pause(), release: pause() };
+      state.gate = gate;
+      await button.click();
+      await gate.started.promise;
+      const response = page.waitForResponse(r => new URL(r.url()).pathname === '/history' &&
+        r.request().method() === 'POST');
+      try {
+        await commit(field, initial);
+        assert.ok(await button.isDisabled(), 'Duplicate picker event preserves pending request');
+        await commit(field, changed, events);
+      } finally {
+        gate.release.resolve();
+      }
+      await (await response).finished();
+      await checkCleared();
+      await commit(field, initial, ['input', 'change']);
+    }
+    await button.click();
+    await ready(page, 'history-status', 'success');
+  }
+  const to = page.locator('#history-to');
+  const before = calls.length;
+  await commit(to, '2026-11', []);
+  await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
+  await checkCleared();
+  for (const invalid of ['', '2025-12']) {
+    await commit(to, invalid);
+    await button.click();
+    await ready(page, 'history-status', 'error');
+    assert.equal(calls.length, before);
+  }
+  await commit(to, '2026-12');
+  await button.click();
+  await ready(page, 'history-status', 'success');
 }
 
 async function checkNightControls(page, calls, state) {

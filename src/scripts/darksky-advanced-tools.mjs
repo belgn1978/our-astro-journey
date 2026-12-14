@@ -328,10 +328,24 @@ export function initDarkSkyAdvancedTools() {
       for (const key of nightKeys) syncAction(key);
     }
   }
-  for (const id of ['history-from', 'history-to'])
-    byId(id).addEventListener('input', () =>
-      reset('history', 'Date range changed. Load the selected months.')
-    );
+  const historyFrom = byId('history-from');
+  const historyTo = byId('history-to');
+  const now = new Date();
+  historyTo.value = now.toISOString().slice(0, 7);
+  historyFrom.value = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 11, 1))
+    .toISOString()
+    .slice(0, 7);
+  let previousFrom = historyFrom.value, previousTo = historyTo.value;
+  function syncHistoryRange() {
+    if (historyFrom.value === previousFrom && historyTo.value === previousTo) return;
+    previousFrom = historyFrom.value;
+    previousTo = historyTo.value;
+    reset('history', 'Date range changed. Load the selected months.');
+  }
+  for (const field of [historyFrom, historyTo]) {
+    field.addEventListener('input', syncHistoryRange);
+    field.addEventListener('change', syncHistoryRange);
+  }
   byId('directions-altitude').addEventListener('change', () =>
     reset('directions', 'Altitude changed. Load the compass for this altitude.')
   );
@@ -339,10 +353,14 @@ export function initDarkSkyAdvancedTools() {
     field.addEventListener('input', syncNightSelection);
     field.addEventListener('change', syncNightSelection);
   }
-  window.addEventListener('pageshow', syncNightSelection);
-  window.addEventListener('focus', syncNightSelection);
+  function syncPickers() {
+    syncNightSelection();
+    syncHistoryRange();
+  }
+  window.addEventListener('pageshow', syncPickers);
+  window.addEventListener('focus', syncPickers);
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) syncNightSelection();
+    if (!document.hidden) syncPickers();
   });
   for (const id of ['comparison-from', 'comparison-to'])
     byId(id).addEventListener('change', () => status('direction-compare-status', ''));
@@ -350,10 +368,15 @@ export function initDarkSkyAdvancedTools() {
     byId(id).addEventListener('change', () => status('site-comparison-status', ''));
   async function run(key, loading, work) {
     if (nightKeys.includes(key)) syncNightSelection();
+    if (key === 'history') syncHistoryRange();
     if (!syncAction(key)) return;
     reset(key);
     const revision = revisions[key],
-      current = () => revisions[key] === revision;
+      current = () => {
+        // A picker can update its value before delivering an event or returning focus.
+        if (key === 'history' && revisions[key] === revision) syncHistoryRange();
+        return revisions[key] === revision;
+      };
     active.set(key, revision);
     const id = statusId(key);
     const guide = nightKeys.includes(key);
@@ -376,8 +399,7 @@ export function initDarkSkyAdvancedTools() {
   }
   byId('history-load').onclick = () =>
     run('history', 'Loading monthly records…', async (current) => {
-      const from = byId('history-from').value,
-        to = byId('history-to').value;
+      const from = historyFrom.value, to = historyTo.value;
       if (!from || !to || from > to) throw new Error('Choose a start month on or before the end month.');
       const loc = site,
         data = await client.history({ latitude: loc.latitude, longitude: loc.longitude, from, to });
@@ -558,9 +580,4 @@ export function initDarkSkyAdvancedTools() {
         state: windows.length ? 'success' : 'empty'
       };
     });
-  const now = new Date();
-  byId('history-to').value = now.toISOString().slice(0, 7);
-  byId('history-from').value = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 11, 1))
-    .toISOString()
-    .slice(0, 7);
 }
