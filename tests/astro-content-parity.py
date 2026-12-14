@@ -80,7 +80,7 @@ for entry_path in entries:
         extra_scripts = [item for item in built.values['scripts'] if item not in source.values['scripts']]
         additions = Counter(built.values['links']) - Counter(source.values['links'])
         allowed = Counter({('anchor', 'https://darkskysites.com/', None): 5,
-                           ('link', 'stylesheet', './assets/css/darksky-tools.css?v=20261205'): 1})
+                           ('link', 'stylesheet', './assets/css/darksky-tools.css?v=20261214'): 1})
         if extra_headings != 7 or additions != allowed:
             failures.append(f"{source_route}: unexpected enhancement size (extra headings {extra_headings}, links {extra_links})")
         loader_prefix = '/_astro/DarkSkyAdvancedLoader.astro_astro_type_script_'
