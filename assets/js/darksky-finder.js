@@ -58,26 +58,7 @@
     lookupQueue = task.catch(() => {});
     return task;
   }
-  const knownQualityCache = new Map();
-  async function getKnownSiteQuality(site) {
-    const key = site.latitude + ',' + site.longitude;
-    if (knownQualityCache.has(key)) return knownQualityCache.get(key);
-    const response = await fetch(API, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ latitude: site.latitude, longitude: site.longitude, radiusKm: 1 })
-    });
-    if (!response.ok) throw new Error('Sky model unavailable');
-    const data = await response.json();
-    if (!data.success || !Array.isArray(data.points)) throw new Error('No model estimate');
-    const nearest = data.points.filter(p => Number.isFinite(Number(p.sqm)) && Number.isFinite(Number(p.bortleClass)))
-      .map(p => ({ ...p, d: distanceKm(site.latitude, site.longitude, Number(p.latitude), Number(p.longitude)) }))
-      .sort((a, b) => a.d - b.d)[0];
-    if (!nearest || nearest.d > 1.5) throw new Error('No close model sample');
-    const result = { bortle: Math.round(Number(nearest.bortleClass)), sqm: Number(nearest.sqm).toFixed(2), distance: nearest.d };
-    knownQualityCache.set(key, result);
-    return result;
-  }
-  function showKnownSites(latitude, longitude, radiusKm) {
+  function showKnownSites(latitude, longitude, radiusKm, points = null) {
     const host = document.getElementById('darksky-known-sites');
     const summary = document.getElementById('darksky-known-summary');
     if (!host) return;
@@ -102,22 +83,72 @@
         '<p class="darksky-attribution">Modeled sky data: <a href="https://darkskysites.com" rel="noopener noreferrer">DarkSkySites.com</a>.</p>' +
         '<p><strong>Visiting:</strong> ' + escapeHtml(site.access) + '</p>' +
         (site.approximateCoordinates ? '<p>Map pin represents the general area, not a specific observing spot.</p>' : '') +
-        '<p class="darksky-site-note">Known astronomy location, not a Bortle measurement or a guarantee of public access.</p>' +
+
         '<div class="darksky-card-actions"><a class="button darksky-map-button" target="_blank" rel="noopener noreferrer" href="' + map + '">View location on map ↗</a>' +
         (site.website ? '<a class="button darksky-map-button" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(site.website) + '">Official website ↗</a>' : '') + '</div>';
       host.appendChild(card);
       const qualityNode = card.querySelector('.darksky-known-quality');
-      getKnownSiteQuality(site).then(q => {
-        if (card.isConnected) qualityNode.textContent = 'Estimated Bortle ' + q.bortle +
-          ' · SQM ' + q.sqm + ' mag/arcsec² (modeled estimate at this location)';
-      }).catch(() => {
-        if (card.isConnected) qualityNode.textContent = 'Estimated Bortle unavailable for this location';
-      });
+      if (!points) return;
+      // Reuse the unfiltered Finder samples. A parallel radius query can consume
+      // the per-client cooldown before the requested search reaches the Worker.
+      const nearest = points
+        .filter(p => p.sqm != null && p.bortleClass != null &&
+          Number.isFinite(Number(p.sqm)) && Number.isFinite(Number(p.bortleClass)))
+        .map(p => ({ ...p, km: distanceKm(site.latitude, site.longitude, Number(p.latitude), Number(p.longitude)) }))
+        .filter(p => p.km <= 1.5)
+        .sort((a, b) => a.km - b.km)[0];
+      if (nearest) {
+        qualityNode.textContent = 'Estimated Bortle ' + Math.round(Number(nearest.bortleClass)) +
+          ' · SQM ' + Number(nearest.sqm).toFixed(2) + ' mag/arcsec² (modeled sample ' +
+          (nearest.km < 0.05 ? 'at this location' : nearest.km.toFixed(1) + ' km away') + ')';
+      } else {
+        qualityNode.textContent = 'No modeled sample within 1.5 km of this location.';
+        if (site.distance > 0.05) {
+          const centre = document.createElement('button');
+          centre.type = 'button';
+          centre.className = 'button darksky-map-button';
+          centre.textContent = 'Search around ' + site.name;
+          centre.addEventListener('click', () => {
+            document.getElementById('darksky-location-input').value = site.name;
+            searchAt(site.latitude, site.longitude, site.name + ', ' + site.region,
+              site.countryCode === 'GB' ? 'Europe/London' : undefined, beginSearch());
+          });
+          card.querySelector('.darksky-card-actions').appendChild(centre);
+        }
+      }
     });
   }
-  let busy = false;
-  async function searchAt(latitude, longitude, label) {
-    if (busy) return;
+  let searchVersion = 0;
+  let observingSite = null;
+  let lastResult = null;
+  window.oajGetDarkSkyLocation = () => observingSite;
+  window.oajGetDarkSkyResult = () => lastResult;
+  function beginSearch() {
+    searchVersion += 1;
+    observingSite = null;
+    lastResult = null;
+    for (const id of ['darksky-search-btn', 'darksky-location-btn']) {
+      const button = document.getElementById(id);
+      if (button) button.disabled = false;
+    }
+    window.dispatchEvent(new CustomEvent('oaj:darksky-search-start'));
+    return searchVersion;
+  }
+  function bortleDescription(level) {
+    return ({
+      1: 'Excellent dark-sky conditions',
+      2: 'Very dark rural sky',
+      3: 'Rural sky',
+      4: 'Rural-to-suburban transition',
+      5: 'Suburban sky',
+      6: 'Bright suburban sky',
+      7: 'Suburban-to-urban transition',
+      8: 'City sky',
+      9: 'Inner-city sky'
+    })[level] || 'Approximate modeled sky class';
+  }
+  async function searchAt(latitude, longitude, label, timezone, version) {
+    if (version !== searchVersion) return;
     const radiusMiles = Number(document.getElementById('darksky-radius')?.value || 25);
     const bortle = document.getElementById('darksky-bortle')?.value || 'any';
     const radiusKm = radiusMiles * KM_PER_MILE;
@@ -125,8 +156,10 @@
       status('Invalid search location or radius.', true);
       return;
     }
+    // The chosen coordinates are usable even if the nearby sky samples are delayed or unavailable.
+    observingSite = { latitude, longitude, label, timezone };
+    window.dispatchEvent(new CustomEvent('oaj:darksky-location', { detail: observingSite }));
     showKnownSites(latitude, longitude, radiusKm);
-    busy = true;
     const button = document.getElementById('darksky-search-btn');
     const locationButton = document.getElementById('darksky-location-btn');
     if (button) button.disabled = true;
@@ -141,15 +174,20 @@
         body: JSON.stringify({ latitude, longitude, radiusKm })
       });
       const data = await response.json();
+      if (version !== searchVersion) return;
       if (!response.ok || !data.success || !Array.isArray(data.points)) {
         throw new Error(data?.error?.message || 'Sky quality lookup failed.');
       }
+      showKnownSites(latitude, longitude, radiusKm, data.points);
       const results = data.points
         .filter(p => Number.isFinite(Number(p.latitude)) && Number.isFinite(Number(p.longitude))
           && Number.isFinite(Number(p.bortleClass)) && Number.isFinite(Number(p.sqm)))
         .map(p => ({ ...p, distance: distanceKm(latitude, longitude, Number(p.latitude), Number(p.longitude)) }))
         .filter(p => bortle === 'any' || Math.round(Number(p.bortleClass)) === Number(bortle))
         .sort((a, b) => Number(b.sqm) - Number(a.sqm) || a.distance - b.distance);
+      // Advanced tools reuse this completed Finder response; no second location call is needed.
+      lastResult = { ...observingSite, points: results };
+      window.dispatchEvent(new CustomEvent('oaj:darksky-search-results', { detail: lastResult }));
       const overview = summary();
       if (overview) {
         overview.hidden = false;
@@ -174,13 +212,13 @@
             '<div class="darksky-result-heading"><div class="darksky-result-title">' +
             '<span class="darksky-result-eyebrow">Estimated sky quality</span>' +
             '<h3>Bortle ' + escapeHtml(bortleLabel) + '</h3>' +
-            '<span class="darksky-result-subtitle">Modeled light pollution level</span></div>' +
-            '<div class="darksky-sqm-display"><strong>' + escapeHtml(sqm) + '</strong>' +
-            '<span>mag/arcsec² · SQM</span><small>Higher = darker</small></div></div>' +
+            '<span class="darksky-result-subtitle">' + escapeHtml(bortleDescription(bortleLabel)) + ' · modeled estimate</span></div></div>' +
+            '<details class="darksky-model-details"><summary>View technical model details</summary>' +
+            '<p>Modeled sky brightness: ' + escapeHtml(sqm) + ' mag/arcsec² (SQM). A higher SQM value means a darker modeled sky.</p>' +
+            '<p>Sample coordinates: ' + escapeHtml(lat.toFixed(4)) + ', ' + escapeHtml(lon.toFixed(4)) + '.</p></details>' +
             '<div class="darksky-nearby-place"><span>Nearby named area</span><strong class="darksky-place-name">Looking up nearby place…</strong><small>Approximate place name, not the exact sampling point</small></div>' +
             '<div class="darksky-result-details">' +
-            '<span><strong>Distance from search centre</strong><b>' + escapeHtml((p.distance / KM_PER_MILE).toFixed(1)) + ' miles</b></span>' +
-            '<span><strong>Sample coordinates</strong><b>' + escapeHtml(lat.toFixed(4)) + ', ' + escapeHtml(lon.toFixed(4)) + '</b></span></div>' +
+            '<span><strong>Distance from search centre</strong><b>' + escapeHtml((p.distance / KM_PER_MILE).toFixed(1)) + ' miles</b></span></div>' +
             '<p class="darksky-attribution">Modeled sky data: <a href="https://darkskysites.com" rel="noopener noreferrer">DarkSkySites.com</a>.</p>' +
             '<div class="darksky-card-actions"><button class="button darksky-preview-button" type="button" aria-expanded="false">Show mini map</button>' +
             '<a class="button darksky-map-button" href="' + mapUrl + '" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a></div>' +
@@ -205,7 +243,7 @@
               preview.appendChild(iframe);
               const credit = document.createElement('p');
               credit.className = 'darksky-map-credit';
-              credit.textContent = 'Map © OpenStreetMap contributors. A marker is not confirmation of public access.';
+              credit.textContent = 'Map © OpenStreetMap contributors.';
               preview.appendChild(credit);
             }
           });
@@ -219,29 +257,46 @@
           loadName();
         });
       }
-      status('Found ' + results.length + ' matching sampled estimates near ' + label +
-        '. These are approximate modeled sky-brightness estimates, not confirmed public observing sites.');
+      status('Found ' + results.length + ' approximate modeled sky-brightness estimates near ' + label + '.');
     } catch (error) {
+      if (version !== searchVersion) return;
       if (summary()) summary().hidden = true;
+      showKnownSites(latitude, longitude, radiusKm, []);
       console.error('Dark sky lookup:', error);
       status(error.message || 'Unable to retrieve sky-quality estimates right now.', true);
     } finally {
-      busy = false;
-      if (button) button.disabled = false;
-      if (locationButton) locationButton.disabled = false;
+      if (version === searchVersion) {
+        if (button) button.disabled = false;
+        if (locationButton) locationButton.disabled = false;
+      }
     }
+  }
+  function curatedSearchPlace(query, countryCode) {
+    const normalize = text => text.toLocaleLowerCase('en-GB').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    const name = normalize(query);
+    const site = (window.OAJ_KNOWN_ASTRONOMY_SITES || []).find(site =>
+      (!countryCode || countryCode === site.countryCode) &&
+      [site.name, ...(site.aliases || [])].some(alias => normalize(alias) === name)
+    );
+    if (!site) return null;
+    return { name: site.name + ', ' + site.region, latitude: site.latitude, longitude: site.longitude,
+      timezone: site.countryCode === 'GB' ? 'Europe/London' : undefined };
   }
   window.oajDarkSkySearch = async function () {
     const input = document.getElementById('darksky-location-input');
     const country = document.getElementById('darksky-country-select');
     const query = input?.value.trim() || '';
     if (!query) return status('Please enter a town, city, or postcode, or use device location.', true);
+    const version = beginSearch();
     status('Finding location…');
     try {
-      const place = await geocodePlaceByCountry(query, country?.value || '');
+      const countryCode = country?.value || '';
+      const place = curatedSearchPlace(query, countryCode) || await geocodePlaceByCountry(query, countryCode);
+      if (version !== searchVersion) return;
       if (!place) return status('Location not found. Try another town or postcode.', true);
-      await searchAt(Number(place.latitude), Number(place.longitude), formatLocationName(place));
+      await searchAt(Number(place.latitude), Number(place.longitude), formatLocationName(place), place.timezone, version);
     } catch (error) {
+      if (version !== searchVersion) return;
       console.error(error);
       status('Unable to find that location right now.', true);
     }
@@ -250,10 +305,11 @@
     const btn = document.getElementById('darksky-location-btn');
     btn?.addEventListener('click', () => {
       if (!navigator.geolocation) return status('Device location is not available in this browser.', true);
+      const version = beginSearch();
       status('Requesting location permission…');
       navigator.geolocation.getCurrentPosition(
-        position => searchAt(position.coords.latitude, position.coords.longitude, 'your device location'),
-        () => status('Location permission was denied or unavailable. Use a town or postcode instead.', true),
+        position => searchAt(position.coords.latitude, position.coords.longitude, 'Device location', undefined, version),
+        () => version === searchVersion && status('Location permission was denied or unavailable. Use a town or postcode instead.', true),
         { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 }
       );
     });

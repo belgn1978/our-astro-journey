@@ -13,7 +13,7 @@ async function collect(directory) {
 
 await collect(root);
 const robotsTag = '<meta name="robots" content="noindex,nofollow,noarchive">';
-const previewBanner = '<aside style="position:sticky;top:0;z-index:2147483647;padding:10px 14px;background:#ffe27a;color:#111;text-align:center;font:600 14px/1.4 system-ui,sans-serif">STAGING PREVIEW — no indexing or analytics; tracked affiliate, donation and campaign actions are disabled.</aside>';
+const previewBanner = '<aside class="oaj-staging-notice" style="position:sticky;top:0;z-index:2147483647;padding:10px 14px;background:#ffe27a;color:#111;text-align:center;font:600 14px/1.4 system-ui,sans-serif">STAGING PREVIEW — no indexing or analytics; tracked affiliate, donation and campaign actions are disabled.</aside>';
 const stagingGuard = `<script>window.__OAJ_ANALYTICS_DISABLED__=true;document.addEventListener('click',function(event){var link=event.target.closest('a');if(!link)return;var href=(link.getAttribute('href')||'').toLowerCase();if(link.hasAttribute('data-affiliate')||link.hasAttribute('data-oaj-support')||link.hasAttribute('data-dvo-link')||/aff=|clickref=|referralcode=|awin1?\.com|tradedoubler|ko-fi\.com|control\.ourastrojourney/.test(href)){event.preventDefault();event.stopImmediatePropagation();}},true);</script>`;
 
 for (const file of htmlFiles) {

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Noindex internal workbench for preparing DarkSkySites astronomy planning features. Uses labelled synthetic fixtures only.">
+  <meta name="robots" content="noindex,nofollow">
+  <title>DarkSkySites feature workbench — prototype</title>
+  <link rel="stylesheet" href="prototype.css">
+  <script type="module" src="prototype.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <p class="eyebrow">Internal development prototype</p>
+      <h1>Plan with the sky model</h1>
+      <p>Explore the proposed finder, history, directional view and imaging planner.</p>
+    </header>
+    <p class="fixture-banner" role="status"><strong>SYNTHETIC TEST FIXTURE — NOT LIVE DATA.</strong> All chart values below are invented and must never be presented as observations.</p>
+
+    <section aria-labelledby="finder-title" class="panel">
+      <h2 id="finder-title">Enhanced Dark Sky Finder</h2>
+      <p>Search is disabled in this prototype. The example cards below exercise the planned provenance, quality and source-credit layout only.</p>
+      <form id="finder-form">
+        <label>Place or postcode <input type="search" value="Example location" disabled></label>
+        <label>Search radius <select disabled><option>25 miles</option></select></label>
+        <label>Bortle filter <select disabled><option>Any level</option></select></label>
+        <button type="button" disabled>Search for modeled sites</button>
+      </form>
+      <p class="disabled-note" role="status">Fixture data only. Live search stays disabled until the existing Worker is reviewed and tested.</p>
+      <div id="finder-results" class="result-list"></div>
+    </section>
+
+    <section aria-labelledby="history-title" class="panel">
+      <h2 id="history-title">Historical modeled zenith brightness</h2>
+      <p>Monthly modeled SQM. Missing months remain visible as gaps; the line does not bridge unavailable data.</p>
+      <div id="history-chart" class="chart-wrap" tabindex="0" aria-label="Scrollable history chart; move horizontally to inspect all months"></div>
+      <details><summary>View the values as a table</summary><div id="history-table"></div></details>
+      <p class="attribution">Example contract data only. Live DarkSkySites-derived results will require a linked <a href="https://darkskysites.com/">DarkSkySites.com</a> credit beside the result.</p>
+    </section>
+
+    <section aria-labelledby="direction-title" class="panel">
+      <h2 id="direction-title">Directional sky brightness</h2>
+      <p>Annual model sample at 25° altitude. Higher SQM means a darker modeled direction.</p>
+      <div id="direction-chart" class="chart-wrap" tabindex="0" aria-label="Directional sky-brightness compass chart"></div>
+      <details><summary>View directions as a table</summary><div id="direction-table"></div></details>
+      <p class="attribution">Synthetic compass samples, not a horizon or terrain survey. <a href="https://darkskysites.com/">DarkSkySites.com</a> attribution is shown here for the future data location.</p>
+    </section>
+
+    <section aria-labelledby="comparison-title" class="panel">
+      <h2 id="comparison-title">Compare modeled sky background</h2>
+      <p id="comparison-result"></p>
+      <div id="comparison-table"></div>
+      <p>This is a magnitude-to-linear-background calculation from synthetic values. It is not an exposure-time promise, camera result, or substitute for matched target and equipment testing.</p>
+    </section>
+
+    <section aria-labelledby="planner-title" class="panel">
+      <h2 id="planner-title">Intelligent Imaging Planner</h2>
+      <p>Choose a site, fixed deep-sky target and local observing date. The future planner will combine astronomical geometry with annual modeled sky brightness. It will not predict weather, Moonlight or seeing.</p>
+      <form id="planner-form">
+        <label>Location <input value="53.00, -2.00 · example site" readonly></label>
+        <label>Target <select disabled><option>Andromeda Galaxy (M31)</option></select></label>
+        <label>Observing date <input type="date" value="2026-12-02" disabled></label>
+        <button type="button" disabled>Build observing plan</button>
+      </form>
+      <p class="disabled-note" id="planner-status" role="status"></p>
+      <p class="attribution">Planner is disabled. No API request is made by this workbench.</p>
+    </section>
+    <footer><a href="https://ourastrojourney.co.uk/dark-skies.html">Return to the live Dark Sky Finder</a></footer>
+  </main>
+</body>
+</html>

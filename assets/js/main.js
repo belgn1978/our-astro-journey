@@ -507,7 +507,7 @@ function renderMobileUpcomingView() {
       </div>
       ${toggleMarkup}
     </div>
-    <div class="mobile-upcoming-days">
+    <div class="mobile-upcoming-days" role="region" aria-label="Calendar days" tabindex="0">
       ${dayCards.join('')}
     </div>
   `;

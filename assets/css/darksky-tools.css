@@ -1,0 +1,98 @@
+/* Page-specific controls and populated results share the Finder's dark palette. */
+.darkskies-page .darksky-advanced-tools {
+  --ds-edge: #57697f;
+  --ds-muted: #becbdc;
+  --ds-accent: #93d6ff;
+  color: #edf3fc;
+  color-scheme: dark;
+  margin: 1.4rem 0;
+  padding: .35rem clamp(.75rem, 2.2vw, 1.6rem);
+  border: 1px solid var(--ds-edge);
+  border-radius: .8rem;
+  background: #111c2b;
+  min-width: 0;
+}
+.darksky-advanced-tools *, .darksky-advanced-tools *::before { box-sizing: border-box; }
+.darksky-advanced-tools [hidden] { display: none !important; }
+.darksky-advanced-tools summary { display: list-item; min-height: 44px; padding: .65rem 0; cursor: pointer; line-height: 1.35; }
+.darksky-advanced-tools > summary { font-size: 1.22rem; }
+.darksky-advanced-tools summary::marker { color: var(--ds-accent); }
+.darksky-advanced-tools summary h3 { display: inline; font-size: 1.12rem; color: inherit; }
+.darksky-advanced-tools :is(h3,h4,p,fieldset,figure,ol,dl) { margin: .55rem 0; }
+.darksky-advanced-tools :is(p,label,td,th,li) { line-height: 1.45; }
+.darksky-advanced-tools p:empty { display: none; }
+.darksky-advanced-tools [data-feature-panel], .darksky-advanced-tools #shared-target-controls {
+  margin: .25rem 0; padding: .25rem 0; min-width: 0; border: 0; border-top: 1px solid var(--ds-edge); background: transparent;
+}
+.darksky-advanced-tools #shared-target-controls { padding: .75rem 0; }
+.darksky-advanced-tools .darksky-advanced-explanation { color: var(--ds-muted); font-size: .94rem; }
+.darksky-advanced-tools .darksky-advanced-explanation p { margin-top: 0; }
+.darksky-advanced-tools :is(.ds-switches,.ds-fields) { display: grid; gap: .4rem 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); min-width: 0; }
+.darksky-advanced-tools .ds-switches { padding: .25rem 0; border: 0; }
+.darksky-advanced-tools .ds-switches legend { font-weight: 650; }
+.darksky-advanced-tools .ds-switches label { display:flex; align-items:center; gap:.5rem; min-height:44px; }
+.darksky-advanced-tools input[type=checkbox] { accent-color: var(--ds-accent); width: 1.1rem; height: 1.1rem; flex:none; }
+.darksky-advanced-tools label:has(select), .darksky-advanced-tools label:has(input:not([type=checkbox])) {
+  display: grid; align-content: end; gap:.2rem; min-width:0; max-width:100%; font-size:.94rem; font-weight:600;
+}
+.darksky-advanced-tools :is(select,input[type=month],input[type=date]) {
+  min-width:0; width:100%; max-width:100%; min-height:44px; padding:.4rem .55rem;
+  border:1px solid #8093ac; border-radius:.4rem; color:#f5f9ff; background:#19283c; font:inherit; font-size:1rem;
+}
+.darksky-advanced-tools .button, .darksky-advanced-tools .ds-text-button {
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px; max-width:100%; width:auto;
+  padding:.5rem .9rem; margin:.5rem .3rem .25rem 0; border-radius:.45rem; font:inherit; font-weight:650; line-height:1.25; white-space:normal; cursor:pointer;
+}
+.darksky-advanced-tools .ds-text-button { border:1px solid var(--ds-edge); background:transparent; color:var(--ds-accent); }
+.darksky-advanced-tools :disabled { opacity:.67; cursor:default; }
+.darksky-advanced-tools :focus-visible { outline:3px solid #ffd488; outline-offset:2px; }
+.darksky-advanced-tools [role=status] { overflow-wrap:anywhere; }
+.darksky-advanced-tools [role=status][data-state=error] { color:#ffc3bb; }
+.darksky-advanced-tools [role=status][tabindex] { scroll-margin-top: .8rem; }
+.darksky-advanced-tools :is(.ds-credit,.ds-caption) { font-size:.88rem; color:var(--ds-muted); }
+.darksky-advanced-tools .ds-credit a { color:var(--ds-accent); text-decoration:underline; }
+.darksky-advanced-tools .ds-chart { width:100%; max-width:40rem; min-width:0; }
+.darksky-advanced-tools .ds-chart svg { display:block; width:100%; height:auto; }
+.darksky-advanced-tools .ds-chart text { fill:#edf3fc; font:16px system-ui,sans-serif; }
+.darksky-advanced-tools .ds-compass svg { max-width:18rem; }
+.darksky-advanced-tools .ds-records { clear:both; }
+.darksky-advanced-tools .ds-table-scroll { overflow-x:auto; max-width:100%; overscroll-behavior-x:contain; }
+.darksky-advanced-tools .darksky-advanced-table { border-collapse:collapse; width:100%; font-size:.9rem; font-variant-numeric:tabular-nums; }
+.darksky-advanced-tools .darksky-advanced-table :is(th,td) { padding:.4rem .5rem; border-bottom:1px solid var(--ds-edge); text-align:left; vertical-align:top; white-space:nowrap; }
+.darksky-advanced-tools .darksky-advanced-table :is(th,td):first-child { padding-left:.1rem; }
+.darksky-advanced-tools .darksky-advanced-table caption { text-align:left; color:var(--ds-muted); padding:.4rem 0; }
+.darksky-advanced-tools .ds-metrics, .darksky-advanced-tools .ds-windows { display:grid; gap:.4rem; padding:0; }
+.darksky-advanced-tools .ds-metrics { grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr)); }
+.darksky-advanced-tools .ds-metrics dt, .darksky-advanced-tools .ds-windows small { color:var(--ds-muted); font-size:.88rem; }
+.darksky-advanced-tools .ds-metrics dd { margin:0; font-weight:600; }
+.darksky-advanced-tools .ds-windows { list-style:none; }
+.darksky-advanced-tools .ds-windows li { border-left:3px solid var(--ds-edge); padding:.35rem .75rem; }
+.darksky-advanced-tools .ds-windows li:first-child { border-color:var(--ds-accent); background:#19283c; }
+.darksky-advanced-tools .ds-windows :is(small,strong,span) { display:block; }
+.darksky-advanced-tools .ds-scroll-hint { display:none; }
+@media (max-width: 650px) {
+  .darksky-advanced-tools .ds-scroll-hint { display:block; color:var(--ds-muted); font-size:.85rem; }
+  .darkskies-page .oaj-staging-notice { position:static !important; padding:.35rem .6rem !important; font-size:.8rem !important; }
+  .darkskies-page #page-main > section > .content-wrapper { width:100%; max-width:none; padding-inline:clamp(.65rem,3vw,1rem); }
+  .darkskies-page :is(.darksky-panel,.feature-card) { padding: .75rem; min-width:0; }
+  .darkskies-page .darksky-panel .darksky-controls { padding:0; }
+  .darkskies-page .darksky-controls :is(select,input,.button) { min-width:0; max-width:100%; min-height:44px; }
+  .darkskies-page .darksky-panel .darksky-site { padding:.8rem; }
+  .darkskies-page .darksky-advanced-tools { padding-inline:.65rem; }
+  .darksky-advanced-tools .ds-switches { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+/* Reserve room for full month names, the year and the native picker icon at larger text sizes. */
+.darksky-advanced-tools .ds-fields:has(#history-from) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.darksky-advanced-tools .ds-places { align-items:start; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); }
+.darksky-advanced-tools .ds-place { display:grid; gap:.4rem; min-width:0; overflow-wrap:anywhere; }
+.darksky-advanced-tools .ds-find { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.5rem; }
+.darksky-advanced-tools .ds-find button { margin:0; }
+.darksky-advanced-tools .ds-place input { min-width:0; width:100%; box-sizing:border-box; min-height:44px; padding:.5rem; border:1px solid #8093ac; border-radius:.4rem; color:#f5f9ff; background:#19283c; font:inherit; font-size:1rem; }
+.darksky-advanced-tools .ds-place [hidden] { display:none; }
+.darksky-advanced-tools #site-results { overflow-wrap:anywhere; }
+.darksky-advanced-tools .ds-reading { margin:.8rem 0; }
+.darksky-advanced-tools .ds-bar { height:.7rem; border-radius:.35rem; background:#35445c; overflow:hidden; margin-top:.25rem; }
+.darksky-advanced-tools .ds-bar div { height:100%; background:#9adeff; }

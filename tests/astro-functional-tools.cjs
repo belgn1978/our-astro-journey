@@ -77,6 +77,12 @@ let browser;
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('#darksky-list .darksky-site').first().locator('.darksky-preview-button').click();
   assert.equal(await page.locator('#darksky-list iframe[title^="Map showing sampled location"]').count(), 1);
+  const finderRefinements = page.locator('details.darksky-refine-search');
+  assert.equal(await finderRefinements.evaluate(node => node.open), false,
+    'beginner Finder refinements start collapsed');
+  await finderRefinements.locator('summary').click();
+  assert.equal(await finderRefinements.evaluate(node => node.open), true,
+    'visitors can open Finder refinements before changing Bortle filters');
   await page.locator('#darksky-bortle').selectOption('4');
   await page.locator('#darksky-search-btn').click();
   await page.waitForFunction(() => document.getElementById('darksky-summary')?.textContent.includes('1 of 2 sampled points'));
