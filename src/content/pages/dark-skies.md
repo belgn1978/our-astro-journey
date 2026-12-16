@@ -248,10 +248,10 @@ bodyEndHtml: "
 
   \    <script src=\"./assets/js/darksky-known-sites.js?v=20261206-wales\"></script>
 
-  \    <script src=\"./assets/js/darksky-finder.js?v=20261206-location\"></script>
+  \    <script src=\"./assets/js/darksky-finder.js?v=20261216-samples\"></script>
 
   \  "
-headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/dark-skies.html\" />\n    <link rel=\"alternate\" hreflang=\"en-GB\" href=\"https://ourastrojourney.co.uk/dark-skies.html\" />\n\n\n\n\n\n\n\n\n\n\n\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"./assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\" />\n\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin>\n<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20261015-darksky-live1\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/darksky-tools.css?v=20261214\" />\n  <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap\">\n    <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\" defer></script>\n    <script type=\"application/ld+json\">\n    {\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"WebPage\",\n          \"name\": \"Dark Sky Finder\",\n          \"url\": \"https://ourastrojourney.co.uk/dark-skies.html\",\n          \"description\": \"A beginner-friendly page for finding darker observing locations.\",\n          \"inLanguage\": \"en-GB\"\n        },\n        {\n          \"@type\": \"BreadcrumbList\",\n          \"itemListElement\": [\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 1,\n              \"name\": \"Home\",\n              \"item\": \"https://ourastrojourney.co.uk/\"\n            },\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 2,\n              \"name\": \"Dark Skies\",\n              \"item\": \"https://ourastrojourney.co.uk/dark-skies.html\"\n            }\n          ]\n        }\n      ]\n    }\n    </script>"
+headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/dark-skies.html\" />\n    <link rel=\"alternate\" hreflang=\"en-GB\" href=\"https://ourastrojourney.co.uk/dark-skies.html\" />\n\n\n\n\n\n\n\n\n\n\n\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"./assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\" />\n\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin>\n<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20261015-darksky-live1\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/darksky-tools.css?v=20261216\" />\n  <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap\">\n    <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\" defer></script>\n    <script type=\"application/ld+json\">\n    {\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"WebPage\",\n          \"name\": \"Dark Sky Finder\",\n          \"url\": \"https://ourastrojourney.co.uk/dark-skies.html\",\n          \"description\": \"A beginner-friendly page for finding darker observing locations.\",\n          \"inLanguage\": \"en-GB\"\n        },\n        {\n          \"@type\": \"BreadcrumbList\",\n          \"itemListElement\": [\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 1,\n              \"name\": \"Home\",\n              \"item\": \"https://ourastrojourney.co.uk/\"\n            },\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 2,\n              \"name\": \"Dark Skies\",\n              \"item\": \"https://ourastrojourney.co.uk/dark-skies.html\"\n            }\n          ]\n        }\n      ]\n    }\n    </script>"
 ---
 <main id="page-main" role="main">
       <section class="page-hero">
@@ -326,7 +326,7 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
                 </label>
               </div>
               </details>
-              <p class="form-note">Results are sampled, modeled sky-brightness estimates, not a complete map of dark areas or confirmed accessible observing sites. Check public access, safety and local conditions before travelling.</p>
+              <p class="form-note">Samples are not live measurements or a complete map. A listed site may be private. Check access, safety and local conditions before travelling.</p>
               <p id="darksky-status" class="darksky-status" role="status" aria-live="polite">Search for a location to see modeled sky-quality estimates.</p>
               <p id="darksky-summary" class="darksky-summary" hidden></p>
             </div>
@@ -338,7 +338,7 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
             <fieldset class="ds-switches"><legend>Choose your tools</legend>
               <label><input id="feature-history" type="checkbox"> Monthly history</label>
               <label><input id="feature-directions" type="checkbox"> APEX compass</label>
-              <label><input id="feature-comparison" type="checkbox"> Compare locations</label>
+              <label><input id="feature-comparison" type="checkbox"> Compare sky darkness</label>
               <label><input id="feature-skytrack" type="checkbox"> SkyTrack</label>
               <label><input id="feature-planner" type="checkbox"> Imaging planner</label>
             </fieldset>
@@ -372,10 +372,27 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
               <p class="ds-credit">Modeled directional brightness · <a href="https://darkskysites.com/" rel="noopener noreferrer">DarkSkySites.com</a></p>
             </details>
             <details data-feature-panel="comparison" hidden>
-              <summary><h3 id="site-comparison-heading">Compare Finder locations</h3></summary>
-              <details class="darksky-advanced-explanation" data-help-key="comparison"><summary>Reading the comparison</summary><p>Use two sampled points from your Finder search. The comparison uses the modeled sky brightness overhead at each point.</p></details>
-              <div class="ds-fields"><label>Location A <select id="site-comparison-from"></select></label><label>Location B <select id="site-comparison-to"></select></label></div>
-              <button id="site-compare" class="button button-secondary" type="button">Compare locations</button><p id="site-comparison-status" role="status"></p>
+              <summary><h3 id="site-comparison-heading">Compare sky darkness</h3></summary>
+              <details class="darksky-advanced-explanation" data-help-key="comparison"><summary>Reading the comparison</summary><p>Choose any two places. We compare the latest shared monthly model of the sky overhead from the last 12 months. Place search uses Open-Meteo and OpenStreetMap contributors.</p></details>
+              <p>Enter a place and tap Find, or use a Finder result. You can compare places anywhere in the world.</p>
+              <div class="ds-fields ds-places">
+                <div class="ds-place">
+                  <label>Location A<input type="search" id="place-from" placeholder="Town, postcode or site" maxlength="150" autocomplete="off"></label>
+                  <div class="ds-find"><select id="country-from" aria-label="Country for location A"></select><button type="button" class="button button-secondary" id="find-from" aria-label="Find location A">Find</button></div>
+                  <div role="status" class="ds-caption" id="place-note-from"></div>
+                  <select hidden id="matches-from" aria-label="Matches for location A"></select>
+                  <select hidden id="site-comparison-from" aria-label="Finder results for location A"></select>
+                </div>
+                <div class="ds-place">
+                  <label>Location B<input type="search" id="place-to" placeholder="Town, postcode or site" maxlength="150" autocomplete="off"></label>
+                  <div class="ds-find"><select id="country-to" aria-label="Country for location B"></select><button type="button" class="button button-secondary" id="find-to" aria-label="Find location B">Find</button></div>
+                  <div role="status" class="ds-caption" id="place-note-to"></div>
+                  <select hidden id="matches-to" aria-label="Matches for location B"></select>
+                  <select hidden id="site-comparison-to" aria-label="Finder results for location B"></select>
+                </div>
+              </div>
+              <button id="site-compare" class="button" type="button">Compare skies</button>
+              <p id="site-comparison-status" role="status"></p><div id="site-results"></div>
               <p class="ds-credit">Modeled zenith brightness · <a href="https://darkskysites.com/" rel="noopener noreferrer">DarkSkySites.com</a></p>
             </details>
             <div id="target-tools-panel" hidden>
@@ -399,7 +416,8 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
               </details>
               <details data-feature-panel="planner" hidden>
                 <summary><h3 id="planner-heading">Intelligent Imaging Planner</h3></summary>
-                <details class="darksky-advanced-explanation" data-help-key="planner"><summary>How windows are ranked</summary><p>Each hour covers three consecutive half-hour samples in astronomical darkness with the target above the horizon. We rank their time-weighted background light in linear flux. A reference of 1.00× is the darkest usable sample that night. Conditions, filters and equipment affect exposures.</p></details>
+                <details class="darksky-advanced-explanation" data-help-key="planner"><summary>How windows are ranked</summary><p>Each hour covers three consecutive half-hour samples in astronomical darkness with the target above the horizon. We rank their time-weighted background light in linear flux. Exact ties favour the higher midpoint altitude. A reference of 1.00× is the darkest usable sample that night. Conditions, filters and equipment affect exposures.</p></details>
+                <button type="button" id="planner-edit" class="ds-text-button">Change target or date and plan again</button>
                 <p id="planner-status" role="status" tabindex="-1">Choose a target and night to compare windows.</p><div id="planner-windows"></div>
                 <details class="ds-records" hidden><summary>All eligible planner samples</summary><div id="planner-table"></div></details>
                 <p class="ds-credit">Modeled sky brightness · <a href="https://darkskysites.com/" rel="noopener noreferrer">DarkSkySites.com</a></p>
@@ -407,7 +425,7 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
             </div>
           </details>
           <div class="darksky-panel darksky-result-panel">
-            <section class="darksky-known-section" aria-labelledby="darksky-known-heading"><h2 id="darksky-known-heading">Known astronomy locations</h2><p id="darksky-known-summary">Search to see known observatories and astronomy locations nearby.</p><p class="darksky-attribution">Modeled sky-brightness data: <a href="https://darkskysites.com" rel="noopener noreferrer">DarkSkySites.com</a>. These are estimates, not live measurements.</p><div id="darksky-known-sites" class="darksky-list"></div></section><section class="darksky-modeled-section" aria-labelledby="darksky-modeled-heading"><h2 id="darksky-modeled-heading">Estimated dark-sky locations</h2><p class="darksky-attribution">Modeled sky-brightness data: <a href="https://darkskysites.com" rel="noopener noreferrer">DarkSkySites.com</a>. These are estimates, not live measurements.</p><div id="darksky-list" class="darksky-list"></div></section>
+            <section class="darksky-known-section" aria-labelledby="darksky-known-heading"><h2 id="darksky-known-heading">Known astronomy locations</h2><p id="darksky-known-summary">Search to see known observatories and astronomy locations nearby.</p><p class="darksky-attribution">Modeled sky-brightness data: <a href="https://darkskysites.com" rel="noopener noreferrer">DarkSkySites.com</a>. </p><div id="darksky-known-sites" class="darksky-list"></div></section><section class="darksky-modeled-section" aria-labelledby="darksky-modeled-heading"><h2 id="darksky-modeled-heading">Estimated dark-sky locations</h2><p class="darksky-attribution">Modeled sky-brightness data: <a href="https://darkskysites.com" rel="noopener noreferrer">DarkSkySites.com</a>. </p><div id="darksky-list" class="darksky-list"></div></section>
           </div>
           <article class="feature-card">
             <h2>Build a simple planning routine</h2>

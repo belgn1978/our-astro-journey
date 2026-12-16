@@ -85,3 +85,14 @@
 .darksky-advanced-tools .ds-fields:has(#history-from) {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 }
+
+.darksky-advanced-tools .ds-places { align-items:start; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); }
+.darksky-advanced-tools .ds-place { display:grid; gap:.4rem; min-width:0; overflow-wrap:anywhere; }
+.darksky-advanced-tools .ds-find { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.5rem; }
+.darksky-advanced-tools .ds-find button { margin:0; }
+.darksky-advanced-tools .ds-place input { min-width:0; width:100%; box-sizing:border-box; min-height:44px; padding:.5rem; border:1px solid #8093ac; border-radius:.4rem; color:#f5f9ff; background:#19283c; font:inherit; font-size:1rem; }
+.darksky-advanced-tools .ds-place [hidden] { display:none; }
+.darksky-advanced-tools #site-results { overflow-wrap:anywhere; }
+.darksky-advanced-tools .ds-reading { margin:.8rem 0; }
+.darksky-advanced-tools .ds-bar { height:.7rem; border-radius:.35rem; background:#35445c; overflow:hidden; margin-top:.25rem; }
+.darksky-advanced-tools .ds-bar div { height:100%; background:#9adeff; }

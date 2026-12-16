@@ -33,7 +33,8 @@ function fixture(route, body, state) {
           : {
               month,
               status: 'available',
-              sqm: i === 7 ? 21.85 : 19 + i / 10,
+              sqm: points.find(p => p.latitude === body.latitude)?.sqm ?? (i === 7 ? 21.85 : 19 + i / 10),
+              bortleClass: 4,
               baseSqm: 19,
               dataset: { id: 'fixture-month' },
               quality: { flags: [] }
@@ -133,6 +134,16 @@ async function exercise(browser, width) {
         }
       });
     }
+    if (url.hostname.includes('geocoding-api')) {
+      const q = url.searchParams.get('name');
+      const results = q === 'Missing' ? [] : q === 'Springfield' ? [
+        { name:q,admin1:'Illinois',country:'United States',latitude:39.8,longitude:-89.6 },
+        { name:q,admin1:'Oregon',country:'United States',latitude:44.05,longitude:-123.02 }
+      ] : [{ name:q,admin1:'England',country:'United Kingdom',latitude:53,longitude:-2.18 }];
+      return route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},json:{results}});
+    }
+    if (url.hostname.includes('nominatim') && url.pathname === '/search')
+      return route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},json:[]});
     if (url.hostname.includes('nominatim'))
       return route.fulfill({ json: { address: { town: 'Fixture area' } } });
     return route.fulfill({ status: 200, body: '', contentType: 'text/plain' });
@@ -226,9 +237,58 @@ async function exercise(browser, width) {
   await page.locator('#directions-table').locator('..').locator('summary').click();
   await overflow('APEX');
   await page.locator('#direction-compare').click();
-  await page.locator('#site-compare').click();
-  assert.match(await page.locator('#site-comparison-status').innerText(), /45% less.*0\.55×/);
+  assert.match(await page.inputValue('#place-from'), /Device location/);
+  await page.selectOption('#site-comparison-from','0');
+  await page.selectOption('#site-comparison-to','1');
+  const compare = page.locator('#site-compare');
+  await compare.click();
+  await ready(page,'site-comparison-status','success');
+  assert.match(await page.locator('#site-comparison-status').innerText(), /45(?:\.0)?% less.*0\.55×/);
   await shot('locations', '#site-comparison-status');
+  await overflow('location comparison');
+  const cached = calls.length;
+  await compare.click();
+  await ready(page,'site-comparison-status','success');
+  assert.equal(calls.length,cached);
+  await page.selectOption('#site-comparison-to','0');
+  assert.equal(await page.locator('#site-results').innerText(),'');
+  await compare.click();
+  await ready(page,'site-comparison-status','error');
+  assert.equal(calls.length,cached);
+  if (width === 412) {
+    const search = async (side,query) => {
+      await page.fill('#place-'+side,query);
+      await page.press('#place-'+side,'Enter');
+      await page.waitForFunction(side => !document.getElementById('find-'+side).disabled,side);
+    };
+    await search('from','Elan Valley, Wales');
+    assert.match(await page.inputValue('#place-from'),/Powys/);
+    await search('to','Stoke-on-Trent');
+    await compare.click();
+    await ready(page,'site-comparison-status','success');
+    assert.match(await page.innerText('#site-results'),/Stoke-on-Trent/);
+    await search('to','Missing');
+    assert.match(await page.innerText('#place-note-to'),/No match/);
+    await search('to','Springfield');
+    await page.selectOption('#matches-to','1');
+    assert.match(await page.inputValue('#place-to'),/Oregon/);
+    state.fail = true;
+    await compare.click();
+    await ready(page,'site-comparison-status','error');
+    const pending = { path:'/history', started:pause(), release:pause() };
+    state.gate = pending;
+    await compare.click();
+    await pending.started.promise;
+    await ready(page,'site-comparison-status','loading');
+    await page.fill('#place-to','Changed');
+    pending.release.resolve();
+    await ready(page,'site-comparison-status','idle');
+    await search('to','Springfield');
+    await page.selectOption('#matches-to','1');
+    await compare.click();
+    await ready(page,'site-comparison-status','success');
+    assert.match(await page.innerText('#site-results'),/Oregon/);
+  }
   await page.locator('#catalogue-load').click();
   await page.waitForFunction(() => document.querySelector('#target-select').options.length > 4);
   const id = await page
@@ -244,8 +304,8 @@ async function exercise(browser, width) {
   assert.match(await page.locator('#skytrack-status').innerText(), /Andromeda.*Europe\/London/);
   await shot('path', '#skytrack-chart');
   await page.locator('#skytrack-table').locator('..').locator('summary').click();
-  assert.match(await page.locator('#skytrack-table').innerText(), /25 Oct · 01:00 GMT\+1/);
-  assert.match(await page.locator('#skytrack-table').innerText(), /25 Oct · 01:00 GMT(?:\+0)?\s/);
+  assert.match(await page.locator('#skytrack-table').innerText(), /25 Oct · 01:00 BST/);
+  assert.match(await page.locator('#skytrack-table').innerText(), /25 Oct · 01:00 GMT\s/);
   await shot('positions', '#skytrack-table');
   await overflow('track');
   await page.locator('#planner-build').click();

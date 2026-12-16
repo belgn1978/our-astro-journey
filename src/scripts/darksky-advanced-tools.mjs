@@ -1,3 +1,4 @@
+import { initComparison } from './sky-comparison.mjs';
 import { createDarkSkyClient, DarkSkyClientError } from '../lib/darkskysites/client.mjs';
 import { selectSkyTrackTargets, backgroundFluxRatio } from '../lib/darkskysites/contracts.mjs';
 
@@ -184,6 +185,7 @@ export function initDarkSkyAdvancedTools() {
   const prefs = readPrefs(),
     revisions = Object.fromEntries(FEATURES.map((key) => [key, 0]));
   const client = createDarkSkyClient({ enabled: true });
+  const comparison = initComparison(client);
   const active = new Map();
   const nightKeys = ['skytrack', 'planner'];
   const targetSelect = byId('target-select');
@@ -213,6 +215,7 @@ export function initDarkSkyAdvancedTools() {
     return ready;
   }
   const reset = (key, message = '') => {
+    if (key === 'comparison') comparison.cancel();
     revisions[key]++;
     active.delete(key);
     for (const id of outputs[key]) {
@@ -297,15 +300,8 @@ export function initDarkSkyAdvancedTools() {
     if (changed) {
       geometryCache = null;
       for (const key of FEATURES) reset(key);
-    } else {
-      // Sampling a location can finish while its target path is already on screen.
-      reset('comparison');
     }
-    const labels = points.map((p) => pointName(p) + ' · ' + Number(p.sqm).toFixed(2) + ' SQM');
-    selectOptions(byId('site-comparison-from'), labels);
-    selectOptions(byId('site-comparison-to'), labels);
-    if (points.length > 1) byId('site-comparison-to').selectedIndex = 1;
-    byId('site-compare').disabled = points.length < 2;
+    comparison.update(site, points, changed);
     status(
       'advanced-location-status',
       site ? 'Observing location: ' + siteName(site) : 'Search in the Finder to set your observing location.'
@@ -364,8 +360,6 @@ export function initDarkSkyAdvancedTools() {
   });
   for (const id of ['comparison-from', 'comparison-to'])
     byId(id).addEventListener('change', () => status('direction-compare-status', ''));
-  for (const id of ['site-comparison-from', 'site-comparison-to'])
-    byId(id).addEventListener('change', () => status('site-comparison-status', ''));
   async function run(key, loading, work) {
     if (nightKeys.includes(key)) syncNightSelection();
     if (key === 'history') syncHistoryRange();
@@ -451,19 +445,9 @@ export function initDarkSkyAdvancedTools() {
       'This is not a guaranteed exposure-time change.'
     );
   };
-  byId('site-compare').onclick = () => {
-    const a = points[byId('site-comparison-from').selectedIndex],
-      b = points[byId('site-comparison-to').selectedIndex];
-    if (!a || !b || a === b)
-      return status('site-comparison-status', 'Choose two different Finder locations.', 'error');
-    compare(
-      'site-comparison-status',
-      Number(a.sqm),
-      Number(b.sqm),
-      pointName(a),
-      pointName(b),
-      'This does not predict exposure time or image quality.'
-    );
+  byId('planner-edit').onclick = () => {
+    const button = byId('catalogue-load');
+    bringIntoView(button.disabled ? 'target-select' : 'catalogue-load');
   };
   byId('catalogue-load').onclick = async (event) => {
     const button = event.currentTarget;

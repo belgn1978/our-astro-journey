@@ -319,6 +319,7 @@ async function runViewport(viewport) {
       await page.locator('#site-comparison-from').selectOption('0');
       await page.locator('#site-comparison-to').selectOption('1');
       await page.locator('#site-compare').click();
+      await page.locator('#site-comparison-status[data-state="success"]').waitFor({state:'attached'});
       assert.match(await page.locator('#site-comparison-status').textContent(), /does not predict exposure time/);
       return { calls: calls.slice() };
     });

@@ -170,8 +170,8 @@ test('Worker client rejects unprovenanced responses and does not retry provider 
 test('site clock follows local midnight and both London clock changes, independently of the viewer', async () => {
   const { nightClock } = await import('../src/lib/darkskysites/night.mjs');
   const london = nightClock('Europe/London', 'America/Los_Angeles');
-  assert.match(london.range('2026-03-29T00:30:00Z', '2026-03-29T01:30:00Z'), /29 Mar · 00:30 GMT(?:\+0)? – 02:30 GMT\+1/);
-  assert.match(london.range('2026-10-25T00:30:00Z', '2026-10-25T01:30:00Z'), /25 Oct · 01:30 GMT\+1 – 01:30 GMT(?:\+0)?$/);
+  assert.match(london.range('2026-03-29T00:30:00Z', '2026-03-29T01:30:00Z'), /29 Mar · 00:30 GMT – 02:30 BST/);
+  assert.match(london.range('2026-10-25T00:30:00Z', '2026-10-25T01:30:00Z'), /25 Oct · 01:30 BST – 01:30 GMT$/);
   assert.match(london.range('2026-06-05T22:30:00Z', '2026-06-05T23:30:00Z'), /5 Jun · 23:30 .*6 Jun · 00:30/);
   assert.equal(nightClock('bad/zone','America/New_York').zone, 'America/New_York');
   assert.equal(nightClock(undefined, undefined).zone, 'UTC');
@@ -190,4 +190,29 @@ test('window ranking uses trapezoidal linear flux, preserves overlaps and exclud
   assert.deepEqual(sampledPeriods([samples[0],row(1,21,false),...samples.slice(2)],'dark'),[
     {start:samples[0].utc,end:samples[0].utc},{start:samples[2].utc,end:samples[3].utc},{start:samples[4].utc,end:samples[5].utc}
   ]);
+});
+
+
+test('comparison requires the same available month and dataset, with descriptive sample bearings', async () => {
+  const {sharedMonth,sampleLabel} = await import('../src/scripts/sky-comparison.mjs');
+  const row = (month,id) => ({month,status:'available',sqm:19,dataset:{id,period:month,type:'monthly'}});
+  const a = row('2026-07','summer'), b = row('2026-08','summer2');
+  assert.deepEqual(sharedMonth([a,b],[a,b]),[b,b]);
+  assert.deepEqual(sharedMonth([a,b],[a,{...b,status:'unavailable'}]),[a,a]);
+  assert.equal(sharedMonth([a],[b]),null);
+  assert.equal(sharedMonth([a],[row(a.month,'other')]),null);
+  assert.equal(sharedMonth([a],[{...a,dataset:{id:'summer',period:b.month}}]),null);
+  assert.match(sampleLabel({label:'Stoke',latitude:53,longitude:-2},{latitude:54,longitude:-2}),/mi N of Stoke/);
+});
+
+test('local abbreviations, midnight and altitude tie-breaks', async () => {
+  const {nightClock,rankWindows} = await import('../src/lib/darkskysites/night.mjs');
+  const uk = nightClock('Europe/London');
+  assert.equal(uk.range('2026-12-06T23:30Z','2026-12-07T00:30Z'),'6 Dec · 23:30 – 7 Dec · 00:30 GMT');
+  assert.equal(uk.stamp('2026-07-06T10:00Z'),'6 Jul · 11:00 BST');
+  assert.match(nightClock('Asia/Kolkata').stamp('2026-12-06T23:00Z'),/7 Dec · 04:30 GMT[+]5:30/);
+  const rows = [10,20,35,45].map((alt,i)=>({utc:new Date(Date.UTC(2026,11,6,21,i*30)).toISOString(),alt,sqm:21}));
+  assert.equal(rankWindows(rows)[0].mid.alt,35);
+  rows[0].sqm = 21.001;
+  assert.equal(rankWindows(rows)[0].mid.alt,20);
 });

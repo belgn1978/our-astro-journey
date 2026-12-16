@@ -41,13 +41,20 @@ export function nightClock(providerZone, finderZone) {
   }
   const make = (options) => new Intl.DateTimeFormat('en-GB', { timeZone: zone, ...options }).format;
   const day = make({ day: 'numeric', month: 'short' });
-  const clock = make({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'shortOffset' });
+  const zoneName = new Intl.DateTimeFormat('en-GB', { timeZone:zone, timeZoneName:'shortOffset' });
+  const suffix = d => {
+    const offset = zoneName.formatToParts(d).find(p => p.type === 'timeZoneName').value.replace(/^GMT[+]0$/, 'GMT');
+    if (zone === 'Europe/London' && offset === 'GMT+1') return 'BST';
+    return zone === 'UTC' ? 'UTC' : offset;
+  };
+  const clock = d => hour(d) + ' ' + suffix(d);
   const hour = make({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   const stamp = (value) => day(new Date(value)) + ' · ' + clock(new Date(value));
   const range = (start, end) => {
     const a = new Date(start),
       b = new Date(end);
-    return stamp(a) + ' – ' + (day(a) === day(b) ? clock(b) : stamp(b));
+    const startLabel = suffix(a) === suffix(b) ? day(a) + ' · ' + hour(a) : stamp(a);
+    return startLabel + ' – ' + (day(a) === day(b) ? clock(b) : stamp(b));
   };
   return { zone, stamp, range, hour, day };
 }
@@ -87,5 +94,5 @@ export function rankWindows(rows) {
       duration: weighted.coveredSeconds / 60
     });
   }
-  return windows.sort((a, b) => a.ratio - b.ratio).slice(0, 3);
+  return windows.sort((a, b) => a.ratio - b.ratio || (b.mid.alt ?? 0) - (a.mid.alt ?? 0)).slice(0, 3);
 }

@@ -162,7 +162,7 @@ export function renderDirections(data, alt) {
     dark = sorted.at(-1);
   const chartRoot = chart('APEX modeled brightness by bearing', 236, 232),
     c = 118;
-  for (const r of [32, 63, 85])
+  for (const r of [21.25, 42.5, 63.75, 85])
     chartRoot.append(svg('circle', { cx: c, cy: c, r, fill: 'none', stroke: '#687d94' }));
   for (const [name, a] of [
     ['N', 0],
@@ -175,7 +175,7 @@ export function renderDirections(data, alt) {
   }
   for (const p of samples) {
     const rad = (p.az * Math.PI) / 180,
-      r = 32 + (53 * (p.sqm - bright.sqm)) / (dark.sqm - bright.sqm || 1);
+      r = 85 * 10 ** (0.4 * (bright.sqm - p.sqm));
     const x = c + Math.sin(rad) * r,
       y = c - Math.cos(rad) * r;
     chartRoot.append(line(c, c, x, y, '#9adeff'), svg('circle', { cx: x, cy: y, r: 3, fill: '#ffd58a' }));
@@ -183,9 +183,9 @@ export function renderDirections(data, alt) {
   caption(
     byId('directions-chart'),
     chartRoot,
-    'Longer spokes show a darker modeled sky at ' +
-      alt +
-      '° altitude. The rings show relative lengths. Terrain and obstructions are excluded.'
+    'Longer spokes mean more sky light at ' + alt + '° altitude. Rings show 25%, 50%, 75% and 100% of the brightest modeled direction. ' +
+      'The darkest has ' + (100 * (1 - 10 ** (0.4 * (bright.sqm - dark.sqm)))).toFixed(1) +
+      '% less background light. Terrain and obstructions are excluded.'
   );
   records(
     'directions-table',
@@ -213,7 +213,9 @@ function metrics(host, entries) {
     group.append(el('dt', name), el('dd', value));
     list.append(group);
   }
-  host.replaceChildren(list);
+  host.replaceChildren(el('p', similar
+    ? 'The top ' + close.length + ' hours differ by less than 1% in modeled sky light. Treat them as equally good for darkness. A higher target may be easier to see.'
+    : 'The first hour has the lowest average modeled sky light.'), list);
 }
 export function renderTrack(rows, clock) {
   const peak = rows.reduce((best, p) => (best.alt > p.alt ? best : p));
@@ -273,28 +275,29 @@ export function renderPlan(rows, windows, clock) {
   );
   if (!windows.length) return;
   const list = el('ol');
+  const close = windows.filter(w => w.ratio / windows[0].ratio < 1.01);
+  const similar = close.length > 1;
   list.className = 'ds-windows';
   windows.forEach((w, i) => {
     const item = el('li');
     item.dataset.startUtc = w.start;
     item.dataset.endUtc = w.end;
     item.append(
-      el('small', i ? 'Alternative ' + i : 'Best-ranked window'),
+      el('small', similar && i < close.length ? 'Similar sky brightness' : i ? 'Alternative ' + i : 'Best-ranked window'),
       el('strong', clock.range(w.start, w.end)),
       el('span', w.duration + ' min · midpoint ' + w.mid.alt.toFixed(1) + '° ' + bearing(w.mid.az)),
       el(
         'span',
         w.ratio.toFixed(3) +
-          '× the darkest sampled background. ' +
-          (i
-            ? 'Also above the horizon in astronomical darkness.'
-            : 'Lowest average modeled background among eligible hours.')
+          '× the darkest sampled background.'
       )
     );
     list.append(item);
   });
   const host = byId('planner-windows');
-  host.replaceChildren(list);
+  host.replaceChildren(el('p', similar
+    ? 'The top ' + close.length + ' hours differ by less than 1% in modeled sky light. Treat them as equally good for darkness. A higher target may be easier to see.'
+    : 'The first hour has the lowest average modeled sky light.'), list);
   const overlap = windows.some((w, i) =>
     windows
       .slice(0, i)

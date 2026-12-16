@@ -83,7 +83,7 @@
         '<p class="darksky-attribution">Modeled sky data: <a href="https://darkskysites.com" rel="noopener noreferrer">DarkSkySites.com</a>.</p>' +
         '<p><strong>Visiting:</strong> ' + escapeHtml(site.access) + '</p>' +
         (site.approximateCoordinates ? '<p>Map pin represents the general area, not a specific observing spot.</p>' : '') +
-        '<p class="darksky-site-note">Known astronomy location, not a Bortle measurement or a guarantee of public access.</p>' +
+
         '<div class="darksky-card-actions"><a class="button darksky-map-button" target="_blank" rel="noopener noreferrer" href="' + map + '">View location on map ↗</a>' +
         (site.website ? '<a class="button darksky-map-button" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(site.website) + '">Official website ↗</a>' : '') + '</div>';
       host.appendChild(card);
@@ -243,7 +243,7 @@
               preview.appendChild(iframe);
               const credit = document.createElement('p');
               credit.className = 'darksky-map-credit';
-              credit.textContent = 'Map © OpenStreetMap contributors. A marker is not confirmation of public access.';
+              credit.textContent = 'Map © OpenStreetMap contributors.';
               preview.appendChild(credit);
             }
           });
@@ -257,8 +257,7 @@
           loadName();
         });
       }
-      status('Found ' + results.length + ' matching sampled estimates near ' + label +
-        '. These are approximate modeled sky-brightness estimates, not confirmed public observing sites.');
+      status('Found ' + results.length + ' approximate modeled sky-brightness estimates near ' + label + '.');
     } catch (error) {
       if (version !== searchVersion) return;
       if (summary()) summary().hidden = true;
