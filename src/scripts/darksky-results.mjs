@@ -213,9 +213,7 @@ function metrics(host, entries) {
     group.append(el('dt', name), el('dd', value));
     list.append(group);
   }
-  host.replaceChildren(el('p', similar
-    ? 'The top ' + close.length + ' hours differ by less than 1% in modeled sky light. Treat them as equally good for darkness. A higher target may be easier to see.'
-    : 'The first hour has the lowest average modeled sky light.'), list);
+  host.replaceChildren(list);
 }
 export function renderTrack(rows, clock) {
   const peak = rows.reduce((best, p) => (best.alt > p.alt ? best : p));

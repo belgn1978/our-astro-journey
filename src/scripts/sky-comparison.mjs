@@ -48,14 +48,13 @@ async function matches(query, country) {
   }
   const params = new URLSearchParams({name:query,count:'8',language:'en',format:'json'});
   if (country) params.set('countryCode',country);
-  const res = await fetch('https://geocoding-api.open-meteo.com/v1/search?' + params);
-  if (!res.ok) throw new Error('Geocoding unavailable');
-  const found = ((await res.json()).results || []).filter(valid).map(p => ({...p,
+  const res = await fetch('https://geocoding-api.open-meteo.com/v1/search?' + params, {signal:AbortSignal.timeout(10000)}).catch(() => null);
+  const found = (res?.ok ? (await res.json()).results || [] : []).filter(valid).map(p => ({...p,
     label:[...new Set([p.name,p.admin2,p.admin1,p.country].filter(Boolean))].join(', ')}));
   if (found.length) return found;
   const fallback = new URLSearchParams({format:'jsonv2',limit:'5',q:query});
   if (country) fallback.set('countrycodes',country.toLowerCase());
-  const response = await fetch('https://nominatim.openstreetmap.org/search?' + fallback);
+  const response = await fetch('https://nominatim.openstreetmap.org/search?' + fallback, {signal:AbortSignal.timeout(10000)});
   if (!response.ok) throw new Error('Search unavailable');
   return (await response.json()).map(p => ({label:p.display_name,latitude:Number(p.lat),longitude:Number(p.lon)}))
     .filter(p => valid(p) && p.label);
@@ -119,6 +118,7 @@ export function initComparison(client) {
       note.textContent = place.label;
     }
     input.oninput = reset;
+    input.onchange = () => { if (selected && input.value !== selected.label) reset(); };
     country.onchange = reset;
     select.onchange = () => {
       const index = select.value;
@@ -152,7 +152,7 @@ export function initComparison(client) {
     find.onclick = search;
     input.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); search(); } };
     return {
-      value: () => selected,
+      value: () => input.value === selected?.label ? selected : null,
       cancel: () => { if (find.disabled) reset(); },
       update(site,points,changed) {
         if (changed) {

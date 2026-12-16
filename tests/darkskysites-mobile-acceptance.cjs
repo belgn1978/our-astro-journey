@@ -23,6 +23,9 @@ const ready = (page, id, state) =>
   page.locator('#' + id + '[data-state="' + state + '"]').waitFor({ state: 'attached' });
 function fixture(route, body, state) {
   const base = { latitude: body.latitude, longitude: body.longitude, attribution: 'darkskysites.com' };
+  if (route === '/history' && points.some(p => p.latitude === body.latitude))
+    return { ...base, data:[{month:body.from,status:'available',sqm:points.find(p => p.latitude === body.latitude).sqm,
+      baseSqm:19,bortleClass:4,dataset:{id:'test-sample',period:body.from},quality:{flags:[]}}] };
   if (route === '/history')
     return {
       ...base,
@@ -33,7 +36,7 @@ function fixture(route, body, state) {
           : {
               month,
               status: 'available',
-              sqm: points.find(p => p.latitude === body.latitude)?.sqm ?? (i === 7 ? 21.85 : 19 + i / 10),
+              sqm: i === 7 ? 21.85 : 19 + i / 10,
               bortleClass: 4,
               baseSqm: 19,
               dataset: { id: 'fixture-month' },
