@@ -2,7 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /backend-ionos/
 # Unlisted review images
-Disallow: /assets/images/reviews/zulualpha-7b42c9/
 Disallow: /assets/images/Draco/IC443_DRACO_SHO_OAJ.webp
 Disallow: /assets/images/Draco/M42_DRACO_SHO_FINAL_OAJ_V2.webp
 Disallow: /assets/images/reviews/death-valley-observatories-apo/M108_Final_OAJ.webp
