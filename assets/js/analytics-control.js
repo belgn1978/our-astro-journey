@@ -7,8 +7,10 @@
   var CONSENT_KEY = 'oaj_cookie_consent_v1';
   var analyticsLoaded = false;
 
-  function safeStorage(storage, action, key, value) {
+  function safeStorage(storageName, action, key, value) {
     try {
+      // Accessing the storage property itself can throw in restricted browsers.
+      var storage = window[storageName];
       if (action === 'get') return storage.getItem(key);
       if (action === 'set') storage.setItem(key, value);
       if (action === 'remove') storage.removeItem(key);
@@ -54,7 +56,7 @@
   }
 
   function setConsent(value) {
-    safeStorage(window.localStorage, 'set', CONSENT_KEY, value);
+    safeStorage('localStorage', 'set', CONSENT_KEY, value);
     removeBanner();
     if (value === 'granted') {
       loadAnalytics();
@@ -98,22 +100,22 @@
   var testParam = params.get('oaj_test');
 
   if (ownerParam === '1') {
-    safeStorage(window.localStorage, 'set', OWNER_KEY, '1');
+    safeStorage('localStorage', 'set', OWNER_KEY, '1');
   } else if (ownerParam === '0') {
-    safeStorage(window.localStorage, 'remove', OWNER_KEY);
+    safeStorage('localStorage', 'remove', OWNER_KEY);
   }
 
   if (testParam === '1') {
-    safeStorage(window.sessionStorage, 'set', TEST_KEY, '1');
+    safeStorage('sessionStorage', 'set', TEST_KEY, '1');
   } else if (testParam === '0') {
-    safeStorage(window.sessionStorage, 'remove', TEST_KEY);
+    safeStorage('sessionStorage', 'remove', TEST_KEY);
   }
 
-  var isOwner = safeStorage(window.localStorage, 'get', OWNER_KEY) === '1';
-  var isTestSession = safeStorage(window.sessionStorage, 'get', TEST_KEY) === '1';
+  var isOwner = ownerParam === '1' || safeStorage('localStorage', 'get', OWNER_KEY) === '1';
+  var isTestSession = testParam === '1' || safeStorage('sessionStorage', 'get', TEST_KEY) === '1';
   var isAutomatedBrowser = navigator.webdriver === true;
   var disabled = isOwner || isTestSession || isAutomatedBrowser;
-  var consent = safeStorage(window.localStorage, 'get', CONSENT_KEY);
+  var consent = safeStorage('localStorage', 'get', CONSENT_KEY);
 
   window.OAJCookiePreferences = {
     show: function () {
@@ -125,7 +127,7 @@
       }
     },
     get: function () {
-      return safeStorage(window.localStorage, 'get', CONSENT_KEY);
+      return safeStorage('localStorage', 'get', CONSENT_KEY);
     }
   };
 
