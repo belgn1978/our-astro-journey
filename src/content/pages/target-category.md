@@ -190,7 +190,7 @@ footerData:
   inlineParts: []
 bodyEndHtml: |2-
   
-      <script src="./assets/js/main.js?v=20260918-catalogue1"></script><script src="./assets/js/target-data.js?v=20260918-1"></script><script src="./assets/js/target-data-messier.js?v=20260918-1"></script><script src="./assets/js/target-data-messier-extra.js?v=20260918-1"></script><script src="./assets/js/target-data-notable.js?v=20260918-1"></script><script src="./assets/js/target-catalogue.js?v=20260918-1"></script>
+      <script src="./assets/js/main.js?v=20260918-catalogue1"></script><script src="./assets/js/target-data.js?v=20260918-1"></script><script src="./assets/js/target-data-messier.js?v=20260918-1"></script><script src="./assets/js/target-data-messier-extra.js?v=20260918-1"></script><script src="./assets/js/target-data-notable.js?v=20260918-1"></script><script src="./assets/js/target-catalogue.js?v=20261229-static1"></script>
     <div style="text-align:center;padding:1rem"><button type="button" class="footer-cookie-settings" data-cookie-settings>Cookie settings</button></div><script>document.addEventListener("click",function(e){var b=e.target.closest("[data-cookie-settings]");if(b&&window.OAJCookiePreferences){window.OAJCookiePreferences.show();}});</script>
 headExtrasHtml: "\n\n\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\" />\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin>\n<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" /><link rel=\"stylesheet\" href=\"./assets/css/reset.css\" /><link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260918-catalogue3\" />\n  <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap\">\n  <script src=\"/assets/js/analytics-control.js?v=20261123-fix2\" defer></script>"
 ---
@@ -207,4 +207,3 @@ headExtrasHtml: "\n\n\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32
         <div id="target-grid" class="target-card-grid"></div><div id="no-results" class="empty-state" hidden><h2>No matching targets</h2><p>Try changing one of the filters or broadening the search.</p></div>
       </div></section>
     </main><div id="location-dialog-host"></div>
-    

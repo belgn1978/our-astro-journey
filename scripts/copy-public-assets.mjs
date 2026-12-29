@@ -36,3 +36,6 @@ for (const file of ['robots.txt', 'sitemap.xml', 'CNAME']) {
 
 await mkdir(output, { recursive: true });
 console.log(`Copied public assets and downloadable resources into ${output}`);
+
+const { buildTargetGuides } = await import('./build-target-guides.mjs');
+await buildTargetGuides(output);

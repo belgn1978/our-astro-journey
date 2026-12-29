@@ -146,9 +146,22 @@ try:
         path = unquote(u.path).lstrip('/') or 'index.html'
         if not (ROOT / path).exists(): errors.append(f'sitemap.xml: missing source for {loc}')
 except Exception as e: errors.append(f'sitemap.xml: invalid XML: {e}')
-# Dynamic catalogue pages create per-target canonical metadata after reading their URL parameters.
+# Source contains the sitemap template. Check the complete generated catalogue in release builds.
+guides = {rel: p for rel, p in pages.items() if rel.startswith('targets/') and rel.endswith('/index.html')}
+if ROOT.name in ('dist', 'pages-site') and (ROOT / 'targets').is_dir() and not guides:
+    errors.append('Generated target directory has no guides')
+if guides:
+    expected = set()
+    for rel, guide in guides.items():
+        url = urljoin(SITE, rel.removesuffix('index.html'))
+        expected.add(url)
+        if guide.canonical != [url]: errors.append(f'{rel}: incorrect static canonical')
+    listed = {loc for loc in locs if '/targets/' in loc}
+    if expected != listed or any('target.html?id=' in loc for loc in locs):
+        errors.append('Guide sitemap does not match generated pages')
+# Category filters and the legacy query URL still use the browser renderer.
 catalogue_js = (ROOT / 'assets/js/target-catalogue.js').read_text(encoding='utf-8')
-for token in ('function updateMetadata(title, description, canonicalPath)', 'target.html?id=${encodeURIComponent(target.id)}', 'target-category.html?category=${encodeURIComponent(categoryKey)}'):
+for token in ('function updateMetadata(title, description, canonicalPath)', 'guidePath(target.id)', 'location.replace(path', 'target-category.html?category=${encodeURIComponent(categoryKey)}'):
     if token not in catalogue_js: errors.append(f'target catalogue: dynamic canonical handling missing: {token}')
 review_js = (ROOT / 'assets/js/reviews.js').read_text(encoding='utf-8')
 for page in ('draco-first-look.html', 'seestar-s30-plus-first-look.html'):

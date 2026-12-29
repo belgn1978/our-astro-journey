@@ -65,6 +65,11 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
       if (state.imagesMissingAlt) failures.push(`${viewport.name} ${url}: ${state.imagesMissingAlt} image(s) missing alt`);
       if (state.brokenImages.length) failures.push(`${viewport.name} ${url}: broken images ${state.brokenImages.join(', ')}`);
 
+      if (url.startsWith('/targets/')) {
+        const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+        if (canonical !== 'https://ourastrojourney.co.uk' + url.replace(/index\.html$/, '')) failures.push(url + ' canonical mismatch');
+        if (!await page.locator('#fov-assessment strong').count() || !await page.locator('#target-plan button').count()) failures.push(url + ' missing live planner');
+      }
       if (url === '/reviews/entries/') {
         const miniLink = page.locator('a[data-affiliate="dwarflab"]');
         const miniHref = await miniLink.getAttribute('href');
@@ -103,6 +108,20 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
     }
 
     if (viewport.name === 'mobile') {
+      for (const [id, slug] of [['ngc891','ngc-891'], ['m63','m-63'], ['m109','m-109'], ['ngc253','ngc-253'], ['ngc7662','ngc-7662']]) {
+        await page.goto(`${base}/target.html?id=${id}&utm_source=test#page-main`, {waitUntil: 'commit'});
+        await page.waitForURL(`${base}/targets/${slug}/?utm_source=test#page-main`, {waitUntil: 'domcontentloaded'});
+        if (await page.locator('#target-detail').getAttribute('data-target-id') !== id) failures.push('Wrong legacy guide for ' + id);
+      }
+      await page.locator('#target-plan button').click();
+      if (!await page.locator('#location-dialog').isVisible()) failures.push('Target location dialog did not open');
+      await page.keyboard.press('Escape');
+      await page.locator('#fov-rotate').click();
+      if (await page.locator('#fov-rotate').getAttribute('aria-pressed') !== 'true') failures.push('Guide rotation failed');
+      for (const legal of ['privacy', 'terms']) {
+        await page.goto(base + '/reviews/entries/' + legal + '.html', {waitUntil: 'commit'});
+        await page.waitForURL(base + '/' + legal + '.html', {waitUntil: 'domcontentloaded'});
+      }
       await page.goto(`${base}/reviews.html`, { waitUntil: 'domcontentloaded' });
       await page.locator('#mobile-menu-button').click();
       if (await page.locator('#mobile-menu-button').getAttribute('aria-expanded') !== 'true') failures.push('mobile navigation did not open');
