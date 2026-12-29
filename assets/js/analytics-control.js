@@ -5,6 +5,8 @@
   var OWNER_KEY = 'oaj_analytics_owner';
   var TEST_KEY = 'oaj_analytics_test';
   var CONSENT_KEY = 'oaj_cookie_consent_v1';
+  var CF_KEY = 'oaj_cloudflare_consent_v1';
+  var cloudflareLoaded = false;
   var analyticsLoaded = false;
 
   function safeStorage(storageName, action, key, value) {
@@ -50,19 +52,34 @@
     document.head.appendChild(script);
   }
 
+  function loadCloudflare() {
+    if (cloudflareLoaded || disabled || window.location.hostname !== 'ourastrojourney.co.uk') return;
+    if (document.querySelector('script[data-cf-beacon]')) return;
+    cloudflareLoaded = true;
+    var beacon = document.createElement('script');
+    beacon.type = 'module';
+    beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    beacon.setAttribute('data-cf-beacon', JSON.stringify({ token: 'a46286aa316d4bc8a07c53780694588d' }));
+    document.head.appendChild(beacon);
+  }
+
   function removeBanner() {
     var current = document.getElementById('oaj-cookie-banner');
     if (current) current.remove();
   }
 
-  function setConsent(value) {
-    safeStorage('localStorage', 'set', CONSENT_KEY, value);
+  function setConsent(google, cloudflare) {
+    safeStorage('localStorage', 'set', CONSENT_KEY, google ? 'granted' : 'denied');
+    safeStorage('localStorage', 'set', CF_KEY, cloudflare ? 'granted' : 'denied');
     removeBanner();
-    if (value === 'granted') {
-      loadAnalytics();
-    } else {
-      disableAnalytics();
+    if (!google) disableAnalytics();
+    // Unload any running third-party listeners after a withdrawal.
+    if ((!google && analyticsLoaded) || (!cloudflare && cloudflareLoaded)) {
+      window.location.reload();
+      return;
     }
+    if (cloudflare) loadCloudflare();
+    if (google) loadAnalytics();
   }
 
   function showConsentBanner() {
@@ -70,6 +87,8 @@
     removeBanner();
 
     var banner = document.createElement('aside');
+    banner.style.maxHeight = '85vh';
+    banner.style.overflowY = 'auto';
     banner.id = 'oaj-cookie-banner';
     banner.className = 'cookie-banner';
     banner.setAttribute('role', 'dialog');
@@ -78,19 +97,23 @@
     banner.innerHTML =
       '<div class="cookie-banner-copy">' +
         '<strong>Optional analytics</strong>' +
-        '<p>We use Google Analytics only if you allow it. It helps us understand which astronomy pages and tools are useful. Necessary site storage still works if you reject analytics.</p>' +
+        '<p>Cloudflare counts page views and measures speed without cookies. Google Analytics uses cookies to show how visitors find and use the site. Both are optional.</p>' +
         '<a href="/privacy.html">Privacy policy</a>' +
       '</div>' +
-      '<div class="cookie-banner-actions">' +
+      '<div class="cookie-banner-actions" style="flex-wrap:wrap;flex-shrink:1">' +
         '<button type="button" class="cookie-reject">Reject optional</button>' +
-        '<button type="button" class="cookie-accept">Allow analytics</button>' +
+        '<button type="button" class="cookie-reject cookie-cloudflare">Cloudflare only</button>' +
+        '<button type="button" class="cookie-accept">Allow both</button>' +
       '</div>';
 
     banner.querySelector('.cookie-reject').addEventListener('click', function () {
-      setConsent('denied');
+      setConsent(false, false);
+    });
+    banner.querySelector('.cookie-cloudflare').addEventListener('click', function () {
+      setConsent(false, true);
     });
     banner.querySelector('.cookie-accept').addEventListener('click', function () {
-      setConsent('granted');
+      setConsent(true, true);
     });
     document.body.appendChild(banner);
   }
@@ -131,6 +154,8 @@
     }
   };
 
+  // An existing Google choice never grants Cloudflare permission.
+  if (!disabled && safeStorage('localStorage', 'get', CF_KEY) === 'granted') loadCloudflare();
   if (disabled) {
     disableAnalytics();
   } else if (consent === 'granted') {
