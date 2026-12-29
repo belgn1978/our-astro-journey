@@ -40,16 +40,17 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
     await page.route('https://ourastrojourney.co.uk/**', route => {
       const destination = new URL(route.request().url());
       const localUrl = `${base}${destination.pathname}${destination.search}`;
-      return route.fetch({ url: localUrl }).then(response => route.fulfill({ response }));
+      return route.fulfill({ status: 302, headers: { location: localUrl }, body: '' });
     });
     const pageErrors = [];
     page.on('pageerror', (error) => pageErrors.push(error.message));
     for (const url of urls) {
       // Wait for the destination before starting another navigation in WebKit.
       const legalRedirect = /^\/reviews\/entries\/(privacy|terms)\.html$/.exec(url);
-      const response = await page.goto(`${base}${url}`, { waitUntil: legalRedirect ? 'commit' : 'domcontentloaded' });
-      if (legalRedirect) {
-        await page.waitForURL(base + '/' + legalRedirect[1] + '.html', {waitUntil: 'domcontentloaded'});
+      const redirectTarget = legalRedirect ? '/' + legalRedirect[1] + '.html' : /^\/reviews\/(?:index\.html)?$/.test(url) ? '/reviews.html' : null;
+      const response = await page.goto(`${base}${url}`, { waitUntil: redirectTarget ? 'commit' : 'domcontentloaded' });
+      if (redirectTarget) {
+        await page.waitForURL(base + redirectTarget, {waitUntil: 'domcontentloaded'});
       }
       if (!response || response.status() !== 200) failures.push(`${viewport.name} ${url}: response ${response && response.status()}`);
       await page.locator('h1').first().waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});

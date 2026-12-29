@@ -56,7 +56,7 @@ function catalogueBaseline() {
       await page.route('https://ourastrojourney.co.uk/**', route => {
         const destination = new URL(route.request().url());
         const localUrl = `${base}${destination.pathname}${destination.search}`;
-        return route.fetch({ url: localUrl }).then(response => route.fulfill({ response }));
+        return route.fulfill({ status: 302, headers: { location: localUrl }, body: '' });
       });
       if (variant === 'source') {
         const generated = new Set(urls.filter(url => url.startsWith('/targets/') ||
@@ -73,13 +73,13 @@ function catalogueBaseline() {
       }
       const results = [];
       for (const url of urls) {
-        const response = await page.goto(`${base}${url}`, { waitUntil: 'domcontentloaded' });
+        const legalRedirect = /^\/reviews\/entries\/(privacy|terms)\.html$/.exec(url);
+        const redirectTarget = legalRedirect ? '/' + legalRedirect[1] + '.html' : /^\/reviews\/(?:index\.html)?$/.test(url) ? '/reviews.html' : null;
+        const response = await page.goto(`${base}${url}`, { waitUntil: redirectTarget ? 'commit' : 'domcontentloaded' });
+        if (redirectTarget) await page.waitForURL(base + redirectTarget, {waitUntil:'domcontentloaded'});
         if (url.startsWith('/targets/')) {
           if (!response?.ok()) throw new Error('Missing catalogue page: ' + base + url);
           await page.locator('#fov-assessment strong').waitFor({state:'attached'});
-        }
-        if (/^\/reviews\/entries\/(privacy|terms)\.html$/.test(url)) {
-          await page.waitForURL(base + '/' + url.split('/').pop(), {waitUntil:'domcontentloaded'});
         }
         if (url === '/target.html' || url.startsWith('/target.html?')) {
           await page.locator('#target-detail').waitFor({ state: 'attached' });
