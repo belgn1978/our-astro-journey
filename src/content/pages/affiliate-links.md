@@ -1,7 +1,7 @@
 ---
 route: /affiliate-links.html
 source: affiliate-links.html
-title: "DWARFLAB OAJ5 discount and Seestar referral reward"
+title: "Telescope Discount Codes | DWARFLAB OAJ5 and Seestar rewards"
 description: "Check which telescopes qualify for DWARFLAB’s OAJ5 discount, how to claim the Seestar referral reward and where to find the Move Shoot Move offer."
 canonical: https://ourastrojourney.co.uk/affiliate-links.html
 kind: landing
@@ -30,7 +30,7 @@ meta:
   - property: og:locale
     content: en_GB
   - property: og:title
-    content: "DWARFLAB OAJ5 discount and Seestar referral reward"
+    content: "Telescope Discount Codes | DWARFLAB OAJ5 and Seestar rewards"
   - property: og:description
     content: "Check which telescopes qualify for DWARFLAB’s OAJ5 discount, how to claim the Seestar referral reward and where to find the Move Shoot Move offer."
   - property: og:image
@@ -305,7 +305,6 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
               <div class="affiliate-actions"><a class="button button-secondary" href="https://www.moveshootmove.com/?aff=735" target="_blank" rel="noopener sponsored noreferrer" data-affiliate="move-shoot-move" data-offer="5% off">Get 5% off at Move Shoot Move</a></div>
             </article>
           </div>
-
         </div>
       </section>
       <section class="oaj-partner-section" aria-labelledby="standard-affiliate-heading">
