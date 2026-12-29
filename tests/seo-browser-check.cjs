@@ -45,7 +45,12 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
     const pageErrors = [];
     page.on('pageerror', (error) => pageErrors.push(error.message));
     for (const url of urls) {
-      const response = await page.goto(`${base}${url}`, { waitUntil: 'domcontentloaded' });
+      // Wait for the destination before starting another navigation in WebKit.
+      const legalRedirect = /^\/reviews\/entries\/(privacy|terms)\.html$/.exec(url);
+      const response = await page.goto(`${base}${url}`, { waitUntil: legalRedirect ? 'commit' : 'domcontentloaded' });
+      if (legalRedirect) {
+        await page.waitForURL(base + '/' + legalRedirect[1] + '.html', {waitUntil: 'domcontentloaded'});
+      }
       if (!response || response.status() !== 200) failures.push(`${viewport.name} ${url}: response ${response && response.status()}`);
       await page.locator('h1').first().waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
       const state = await page.evaluate(async () => {

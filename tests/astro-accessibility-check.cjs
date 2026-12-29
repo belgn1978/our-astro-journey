@@ -90,7 +90,11 @@ function catalogueBaseline() {
         if (viewport.name === 'mobile' && url === '/news.html') {
           await page.waitForFunction(() => {
             const list = document.querySelector('#mobileUpcomingList');
-            return list?.querySelectorAll('.mobile-upcoming-day').length === 7 &&
+            // The collapsed calendar stops at the end of the current month.
+            const today = new Date();
+            const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+            const expected = Math.min(7, lastDay - today.getDate() + 1);
+            return list?.querySelectorAll('.mobile-upcoming-day').length === expected &&
               list.querySelectorAll('button').length === 1;
           });
           // The list is populated by a DOMContentLoaded listener. Wait for the
