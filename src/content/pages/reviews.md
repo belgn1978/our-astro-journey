@@ -1,8 +1,8 @@
 ---
 route: /reviews.html
 source: reviews.html
-title: Telescope Reviews & Smart Telescope Tests | Our Astro Journey
-description: Beginner-friendly telescope and smart telescope reviews based on real observing sessions, with setup notes, strengths, limitations, and practical context.
+title: "Smart telescope reviews and first looks | Our Astro Journey"
+description: "Read our hands-on DWARF Mini review and explore DRACO and Seestar S30 Plus first looks. See which images we captured, processed or received."
 canonical: https://ourastrojourney.co.uk/reviews.html
 kind: review-list
 lang: en-GB
@@ -16,7 +16,7 @@ meta:
   - name: referrer
     content: strict-origin-when-cross-origin
   - name: description
-    content: Beginner-friendly telescope and smart telescope reviews based on real observing sessions, with setup notes, strengths, limitations, and practical context.
+    content: "Read our hands-on DWARF Mini review and explore DRACO and Seestar S30 Plus first looks. See which images we captured, processed or received."
   - name: robots
     content: index, follow, max-image-preview:large
   - name: author
@@ -30,9 +30,9 @@ meta:
   - property: og:locale
     content: en_GB
   - property: og:title
-    content: Telescope Reviews & Smart Telescope Tests | Our Astro Journey
+    content: "Smart telescope reviews and first looks | Our Astro Journey"
   - property: og:description
-    content: Beginner-friendly telescope and smart telescope reviews based on real observing sessions, with setup notes, strengths, limitations, and practical context.
+    content: "Read our hands-on DWARF Mini review and explore DRACO and Seestar S30 Plus first looks. See which images we captured, processed or received."
   - property: og:image
     content: https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg
   - property: og:image:alt
@@ -254,8 +254,8 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
 <main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
-          <h1 class="section-heading">Reviews</h1>
-          <p class="section-intro">Independent beginner telescope reviews, smart telescope tests, and practical equipment notes from our observing journey.</p>
+          <h1 class="section-heading">Smart telescope reviews and first looks</h1>
+          <p class="section-intro">We tested the DWARF Mini ourselves, processed DRACO test data and examined ZWO’s Seestar S30 Plus sample images.</p>
         </div>
       </section>
         <div class="content-wrapper">
@@ -294,4 +294,3 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
         </div>
       </section>
     </main>
-    

@@ -1,8 +1,8 @@
 ---
 route: /affiliate-links.html
 source: affiliate-links.html
-title: Astronomy Discount Codes & Telescope Offers | Our Astro Journey
-description: Find the DWARFLAB OAJ5 automatic 5% discount, Seestar $20 referral reward and Move Shoot Move 5% discount, plus disclosed affiliate links.
+title: "DWARFLAB OAJ5 discount and Seestar referral reward"
+description: "Check which telescopes qualify for DWARFLAB’s OAJ5 discount, how to claim the Seestar referral reward and where to find the Move Shoot Move offer."
 canonical: https://ourastrojourney.co.uk/affiliate-links.html
 kind: landing
 lang: en-GB
@@ -16,7 +16,7 @@ meta:
   - name: referrer
     content: strict-origin-when-cross-origin
   - name: description
-    content: Find the DWARFLAB OAJ5 automatic 5% discount, Seestar $20 referral reward and Move Shoot Move 5% discount, plus disclosed affiliate links.
+    content: "Check which telescopes qualify for DWARFLAB’s OAJ5 discount, how to claim the Seestar referral reward and where to find the Move Shoot Move offer."
   - name: robots
     content: index, follow, max-image-preview:large
   - name: author
@@ -30,9 +30,9 @@ meta:
   - property: og:locale
     content: en_GB
   - property: og:title
-    content: Astronomy Discount Codes & Telescope Offers | Our Astro Journey
+    content: "DWARFLAB OAJ5 discount and Seestar referral reward"
   - property: og:description
-    content: Find the DWARFLAB OAJ5 code, Seestar $20 referral reward and Move Shoot Move 5% discount, plus disclosed affiliate links.
+    content: "Check which telescopes qualify for DWARFLAB’s OAJ5 discount, how to claim the Seestar referral reward and where to find the Move Shoot Move offer."
   - property: og:image
     content: https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg
   - property: og:image:alt
@@ -256,7 +256,7 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
 <main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
-          <h1 class="section-heading">Astronomy Discount Codes & Telescope Offers</h1>
+          <h1 class="section-heading">Telescope discounts and referral rewards</h1>
           <p class="section-intro">Find the DWARFLAB OAJ5 automatic 5% discount, Seestar referral reward and Move Shoot Move 5% reader discount, plus clearly identified standard affiliate links.</p>
         </div>
       </section>
@@ -281,7 +281,7 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
           <div class="affiliate-offer-grid">
             <article class="feature-card affiliate-highlight affiliate-offer-card">
               <img class="affiliate-offer-logo" src="./assets/images/affiliate-optimized/dwarflab-logo.webp" alt="DWARFLAB" width="504" height="189" loading="lazy" decoding="async">
-              <h3>DWARFLAB OAJ5 automatic 5% discount</h3>
+              <h3>DWARFLAB OAJ5 discount for DWARF Mini and DWARF 3</h3>
               <p><strong>5% off eligible DWARF Mini and DWARF 3 telescopes.</strong> The DRACO telescope and accessories are excluded from this reader offer.</p>
               <p class="copy-status" aria-live="polite"></p>
               <p><strong>How to redeem:</strong> The 5% discount is automatically applied when you use our DWARFLAB affiliate link; no manual code entry is required. OAJ5 is included in the tracked link. The offer applies to eligible DWARF Mini and DWARF 3 telescopes; DRACO and accessories are excluded. It cannot be combined with other promotional discounts. Confirm that the discount appears in your order total at checkout before completing your purchase.</p>
@@ -291,6 +291,7 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
             <article class="feature-card affiliate-offer-card">
               <img class="affiliate-offer-logo" src="./assets/images/affiliate-optimized/seestar-logo.webp" alt="Seestar by ZWO" width="380" height="65" loading="lazy" decoding="async">
               <h3>Seestar $20 referral reward</h3>
+              <p>Looking for a Seestar discount code? This offer works through a referral link and requires registration.</p>
               <p>The existing Seestar referral link advertises a <strong>$20 reward for eligible customers</strong>. Registration is required first; availability depends on Seestar's current referral terms and account eligibility.</p>
               <p><strong>How to redeem:</strong> Open the referral link, register or sign in as prompted, and check that the reward appears in your account or checkout before paying. We cannot guarantee eligibility or that it applies to every product or region.</p>
               <div class="affiliate-actions"><a class="button button-secondary" href="https://lnk.rise-ai.com/bhh7JkFpRyk61gs" target="_blank" rel="noopener sponsored noreferrer" data-affiliate="zwo" data-offer="$20 off">Open Seestar referral offer</a></div>
@@ -304,14 +305,7 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
               <div class="affiliate-actions"><a class="button button-secondary" href="https://www.moveshootmove.com/?aff=735" target="_blank" rel="noopener sponsored noreferrer" data-affiliate="move-shoot-move" data-offer="5% off">Get 5% off at Move Shoot Move</a></div>
             </article>
           </div>
-          <h2 id="temporary-promotions-heading" class="section-subheading">Temporary manufacturer promotions</h2>
-          <article class="feature-card">
-            <h3>Move Shoot Move Black Friday store promotion</h3>
-            <p>On 29 November 2026, Move Shoot Move's official store displayed a Black Friday banner advertising 15% off. The banner did not show eligible products, detailed conditions or an end date. This is a separate manufacturer promotion; whether it applies with the 5% reader discount is not confirmed.</p>
-            <p><a href="https://www.moveshootmove.com/" target="_blank" rel="noopener noreferrer">Check the current promotion and terms on Move Shoot Move's official store</a>. Confirm eligibility and the final total before ordering.</p>
-            <p class="verified-date">Store banner checked 29 November 2026. This dated promotion will be removed or refreshed when its current status cannot be verified.</p>
-          </article>
-          <p class="affiliate-fineprint">Other temporary manufacturer promotions may also run alongside or instead of reader offers. Retailers control those promotions and terms can change. We only list them separately when the current banner and any stated dates can be checked; always confirm the final checkout total.</p>
+
         </div>
       </section>
       <section class="oaj-partner-section" aria-labelledby="standard-affiliate-heading">
@@ -326,7 +320,7 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
               <p class="affiliate-fineprint">This link does not promise a reader discount.</p>
             </article>
             <article class="feature-card affiliate-standard-card">
-              <h3>Unistellar</h3><p>Explore Unistellar smart telescopes and related products through our partner link.</p>
+              <h3>Unistellar</h3><p>We have no exclusive Unistellar discount code. Check the retailer’s price before ordering.</p>
               <div class="affiliate-actions"><a class="button button-secondary" href="https://www.awin1.com/cread.php?awinmid=62307&amp;awinaffid=2992179&amp;clickref=oaj_click&amp;ued=https%3A%2F%2Fwww.unistellar.com%2Fen-uk%2F%3Futm_source%3Dgoogle%26utm_medium%3Dcpc%26utm_campaign%3Dflash2025%26utm_term%26utm_content%3Duk%26tw_source%3Dgoogle%26tw_adid%3D635522946883%26tw_campaign%3D13753661182%26tw_kwdid%3Dkwd-341208693770%26gad_source%3D1%26gad_campaignid%3D13753661182%26gclid%3DCj0KCQjw6ObWBhDDARIsAFdfcUg11nk-c2KpnQvRhBa8ziGPEZFn-3cq3LldfO8gVSA9FLBDO8Curq4aAjhjEALw_wcB" target="_blank" rel="noopener sponsored noreferrer" data-affiliate="unistellar" data-offer="standard affiliate link">Browse Unistellar</a></div>
               <p class="affiliate-fineprint">This link does not promise an exclusive reader discount. Any store promotion is set by Unistellar and may change.</p>
             </article>
@@ -349,4 +343,3 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
         </div>
       </section>
     </main>
-    

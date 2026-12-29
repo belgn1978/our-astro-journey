@@ -1,8 +1,8 @@
 ---
 route: /iss-transit-planner.html
 source: iss-transit-planner.html
-title: "ISS Transit Finder: Solar & Lunar Passes | Our Astro Journey"
-description: Find out how to predict an ISS transit across the Sun or Moon. Use location-based transit predictions, centreline guidance, timing and safe photography tips.
+title: "ISS transit planner for the Sun and Moon | Our Astro Journey"
+description: "Get your coordinates and use Transit-Finder to check when the ISS will cross the Sun or Moon near you. Plan your camera setup and timing."
 canonical: https://ourastrojourney.co.uk/iss-transit-planner.html
 kind: tool
 lang: en-GB
@@ -16,7 +16,7 @@ meta:
   - name: referrer
     content: strict-origin-when-cross-origin
   - name: description
-    content: Find out how to predict an ISS transit across the Sun or Moon. Use location-based transit predictions, centreline guidance, timing and safe photography tips.
+    content: "Get your coordinates and use Transit-Finder to check when the ISS will cross the Sun or Moon near you. Plan your camera setup and timing."
   - name: robots
     content: index, follow, max-image-preview:large
   - name: author
@@ -30,9 +30,9 @@ meta:
   - property: og:locale
     content: en_GB
   - property: og:title
-    content: "ISS Transit Finder: Solar & Lunar Passes | Our Astro Journey"
+    content: "ISS transit planner for the Sun and Moon | Our Astro Journey"
   - property: og:description
-    content: Find and plan ISS solar or lunar transits from your location. Get coordinates, timing, centreline tips and beginner photo guidance.
+    content: "Get your coordinates and use Transit-Finder to check when the ISS will cross the Sun or Moon near you. Plan your camera setup and timing."
   - property: og:image
     content: https://ourastrojourney.co.uk/assets/images/branding/hero-ing.jpg
   - property: og:image:secure_url
@@ -258,8 +258,8 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
 <main id="page-main" role="main">
       <section class="page-hero">
         <div class="content-wrapper">
-          <h1 class="section-heading">ISS Transit Finder: Plan Solar &amp; Lunar Crossings</h1>
-          <p class="section-intro">Use this tool to prepare for International Space Station transit opportunities: get planning coordinates for your location, then use them to find solar or lunar crossings for observing or photography.</p>
+          <h1 class="section-heading">ISS transit planner for the Sun and Moon</h1>
+          <p class="section-intro">Find your coordinates here, then open Transit-Finder to check local crossing times and see how far you are from the centreline.</p>
         </div>
       </section>
         <div class="content-wrapper">
@@ -415,4 +415,3 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
         </div>
       </section>
     </main>
-    
