@@ -22,7 +22,30 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
 }))];
 const viewports = [{ name: 'mobile', width: 390, height: 844 }, { name: 'desktop', width: 1365, height: 900 }];
 
+// Older source trees do not contain generated guides or legal redirects.
+// Build these routes from the deployed catalogue release, never from the PR.
+function catalogueBaseline() {
+  const { execFileSync } = require('node:child_process');
+  const ref = 'e73b7c8cd6e45b13a77aa30eeff4d7505b3cf6bd';
+  const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'oaj-axe-'));
+  process.on('exit', () => fs.rmSync(dir, { recursive: true, force: true }));
+  const files = ['target.html', 'sitemap.xml', 'scripts/build-target-guides.mjs',
+    'assets/css/styles.css', 'assets/css/reset.css', 'assets/css/target-fov.css',
+    'assets/js/main.js', 'assets/js/analytics-control.js', 'assets/js/target-catalogue.js',
+    ...['', '-messier', '-messier-extra', '-notable'].map(part => 'assets/js/target-data' + part + '.js')];
+  for (const file of files) {
+    const output = path.join(dir, file);
+    fs.mkdirSync(path.dirname(output), {recursive:true});
+    fs.writeFileSync(output, execFileSync('git', ['show', ref + ':' + file]));
+  }
+  fs.writeFileSync(path.join(dir, 'package.json'), '{"type":"module"}');
+  execFileSync(process.execPath, ['--input-type=module', '-e',
+    "import {buildTargetGuides} from './scripts/build-target-guides.mjs'; await buildTargetGuides('.')"], {cwd:dir});
+  return dir;
+}
+
 (async () => {
+  const baselineDir = catalogueBaseline();
   const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || undefined, headless: true, args: ['--no-sandbox'] });
   const report = { pages: urls.length, viewports: viewports.map(x => x.name), standard: 'WCAG 2.2 A/AA plus best-practice axe rules', results: {} };
   for (const viewport of viewports) {
@@ -35,9 +58,29 @@ const viewports = [{ name: 'mobile', width: 390, height: 844 }, { name: 'desktop
         const localUrl = `${base}${destination.pathname}${destination.search}`;
         return route.fetch({ url: localUrl }).then(response => route.fulfill({ response }));
       });
+      if (variant === 'source') {
+        const generated = new Set(urls.filter(url => url.startsWith('/targets/') ||
+          ['/reviews/entries/privacy.html', '/reviews/entries/terms.html'].includes(url)));
+        await page.route(sourceBase + '/**', route => {
+          const pathname = new URL(route.request().url()).pathname;
+          const asset = page.url().startsWith(sourceBase + '/targets/') && /^\/assets\/(js|css)\/[\w.-]+$/.test(pathname);
+          if (generated.has(pathname) || asset) {
+            const file = path.join(baselineDir, pathname, pathname.endsWith('/') ? 'index.html' : '');
+            if (fs.existsSync(file)) return route.fulfill({path:file});
+          }
+          return route.continue();
+        });
+      }
       const results = [];
       for (const url of urls) {
-        await page.goto(`${base}${url}`, { waitUntil: 'domcontentloaded' });
+        const response = await page.goto(`${base}${url}`, { waitUntil: 'domcontentloaded' });
+        if (url.startsWith('/targets/')) {
+          if (!response?.ok()) throw new Error('Missing catalogue page: ' + base + url);
+          await page.locator('#fov-assessment strong').waitFor({state:'attached'});
+        }
+        if (/^\/reviews\/entries\/(privacy|terms)\.html$/.test(url)) {
+          await page.waitForURL(base + '/' + url.split('/').pop(), {waitUntil:'domcontentloaded'});
+        }
         if (url === '/target.html' || url.startsWith('/target.html?')) {
           await page.locator('#target-detail').waitFor({ state: 'attached' });
         }

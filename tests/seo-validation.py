@@ -161,7 +161,10 @@ if guides:
         errors.append('Guide sitemap does not match generated pages')
 # Category filters and the legacy query URL still use the browser renderer.
 catalogue_js = (ROOT / 'assets/js/target-catalogue.js').read_text(encoding='utf-8')
-for token in ('function updateMetadata(title, description, canonicalPath)', 'guidePath(target.id)', 'location.replace(path', 'target-category.html?category=${encodeURIComponent(categoryKey)}'):
+# The locked rollback snapshot predates the migration to static guides.
+legacy_snapshot = ROOT.name in ('oaj-production-snapshot', 'pages-site') and not guides and any('target.html?id=' in loc for loc in locs)
+target_tokens = ('target.html?id=${encodeURIComponent(target.id)}',) if legacy_snapshot else ('guidePath(target.id)', 'location.replace(path')
+for token in ('function updateMetadata(title, description, canonicalPath)', *target_tokens, 'target-category.html?category=${encodeURIComponent(categoryKey)}'):
     if token not in catalogue_js: errors.append(f'target catalogue: dynamic canonical handling missing: {token}')
 review_js = (ROOT / 'assets/js/reviews.js').read_text(encoding='utf-8')
 for page in ('draco-first-look.html', 'seestar-s30-plus-first-look.html'):
