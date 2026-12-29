@@ -11,6 +11,17 @@
     'dwarf-3': { label: 'DWARF 3', width: 2.95, height: 1.66, note: 'Approx. rectangular field derived from the published 3.38° diagonal telephoto FOV and 16:9 sensor.' }
   };
   const NASA_MESSIER_PAGES = new Set([1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,19,20,22,24,27,28,30,31,32,33,35,42,43,44,45,46,48,49,51,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,94,95,96,98,99,100,101,102,104,105,106,107,108,109,110]);
+  // The build uses the same paths and guide markup as the browser, without a user profile.
+  if (typeof document === 'undefined') {
+    Object.assign(data, { guidePath, guideMarkup, escapeHtml });
+    return;
+  }
+
+  function guidePath(id) {
+    const slug = id.replace(/^(ngc|ic|m|b|ldn)([0-9]+)$/, '$1-$2');
+    return `/targets/${slug}/`;
+  }
+
   const view = document.body.dataset.catalogueView;
   let locationProfile = readProfile();
 
@@ -270,18 +281,18 @@
     canonical.href = `https://ourastrojourney.co.uk/${canonicalPath}`;
   }
 
-  function targetCard(target) {
-    const estimate = integrationEstimate(target);
-    const altitude = Math.round(maxAltitude(target));
+  function targetCard(target, personalized = true) {
+    const estimate = personalized ? integrationEstimate(target) : null;
+    const altitude = personalized ? Math.round(maxAltitude(target)) : 0;
     const altitudeText = altitude > 0 ? `${altitude}° maximum` : 'Below your horizon';
     return `<article class="target-card">
-      <a class="target-card-image" href="./target.html?id=${encodeURIComponent(target.id)}" aria-label="Open ${escapeHtml(target.name)} guide">
+      <a class="target-card-image" href="${guidePath(target.id)}" aria-label="Open ${escapeHtml(target.name)} guide">
         <img src="${imageUrl(target, 600, 390)}" alt="Sky survey view centred on ${escapeHtml(target.name)}" width="600" height="390" loading="lazy" decoding="async" />
       </a>
       <div class="target-card-body"><div class="target-card-topline"><span>${escapeHtml(data.categories[target.category].name)}</span><span>${escapeHtml(target.constellation)}</span></div>
-      <h2><a href="./target.html?id=${encodeURIComponent(target.id)}">${escapeHtml(target.name)}</a></h2><p class="catalogue-code">${escapeHtml(target.catalogue)}</p><span class="target-use-badge">${useLabel(target)}</span>
-      <div class="target-card-stats"><span>${difficultyDots(target.difficulty)} ${difficultyLabel(target.difficulty)}</span><span><i class="fa-regular fa-clock" aria-hidden="true"></i> ${duration(estimate.minimum)} minimum</span><span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${altitudeText}</span></div>
-      <p>${escapeHtml(target.description)}</p><a class="text-link" href="./target.html?id=${encodeURIComponent(target.id)}">View target guide <span aria-hidden="true">→</span></a></div>
+      <h2><a href="${guidePath(target.id)}">${escapeHtml(target.name)}</a></h2><p class="catalogue-code">${escapeHtml(target.catalogue)}</p><span class="target-use-badge">${useLabel(target)}</span>
+      <div class="target-card-stats"><span>${difficultyDots(target.difficulty)} ${difficultyLabel(target.difficulty)}</span>${personalized ? `<span><i class="fa-regular fa-clock" aria-hidden="true"></i> ${duration(estimate.minimum)} minimum</span><span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${altitudeText}</span>` : ''}</div>
+      <p>${escapeHtml(target.description)}</p><a class="text-link" href="${guidePath(target.id)}">View target guide <span aria-hidden="true">→</span></a></div>
     </article>`;
   }
 
@@ -378,7 +389,7 @@
       return `<article class="catalogue-category-card"><a class="category-image" href="./target-category.html?category=${key}"><img src="${imageUrl(target,640,360)}" alt="${escapeHtml(target.name)}, representing ${escapeHtml(category.name)}" width="640" height="360" loading="lazy" /></a><div><p class="category-count">${count} targets</p><h2><a href="./target-category.html?category=${key}">${escapeHtml(category.name)}</a></h2><p>${escapeHtml(category.description)}</p><a class="text-link" href="./target-category.html?category=${key}">Explore ${escapeHtml(category.name.toLowerCase())} <span aria-hidden="true">→</span></a></div></article>`;
     }).join('');
     const recommended = data.targets.filter(suitableFromLatitude).sort((a,b) => (a.difficulty-b.difficulty) || (maxAltitude(b)-maxAltitude(a))).slice(0,3);
-    document.getElementById('recommended-targets').innerHTML = recommended.map(targetCard).join('');
+    document.getElementById('recommended-targets').innerHTML = recommended.map(item => targetCard(item)).join('');
   }
 
   function renderListing() {
@@ -402,7 +413,7 @@
       });
       const sort = document.getElementById('sort-targets').value;
       targets.sort((a,b) => sort === 'name' ? a.name.localeCompare(b.name) : sort === 'difficulty' ? a.difficulty-b.difficulty : sort === 'altitude' ? maxAltitude(b)-maxAltitude(a) : (suitableFromLatitude(b)-suitableFromLatitude(a)) || (a.difficulty-b.difficulty));
-      document.getElementById('target-grid').innerHTML = targets.map(targetCard).join('');
+      document.getElementById('target-grid').innerHTML = targets.map(item => targetCard(item)).join('');
       document.getElementById('result-count').textContent = `${targets.length} target${targets.length === 1 ? '' : 's'}`;
       document.getElementById('no-results').hidden = targets.length !== 0;
     };
@@ -410,20 +421,63 @@
     render();
   }
 
-  function renderDetail() {
-    const target = data.targets.find(item => item.id === new URLSearchParams(location.search).get('id'));
-    const host = document.getElementById('target-detail');
-    if (!target) { host.innerHTML = '<section class="page-hero"><div class="content-wrapper"><h1>Target not found</h1><p><a href="./targets.html">Return to the target catalogue</a>.</p></div></section>'; return; }
-    const category = data.categories[target.category], estimate = integrationEstimate(target), altitude = Math.round(maxAltitude(target)), months = bestMonths(target), now = new Date(), altitudeNow = Math.round(currentAltitude(target, now)), nextTransit = hoursUntilTransit(target, now);
-    updateMetadata(`${target.name} Astrophotography Guide | Our Astro Journey`, `How to find, observe and photograph ${target.name} (${target.catalogue}), including visibility, difficulty and integration-time guidance for your location.`, `target.html?id=${encodeURIComponent(target.id)}`);
-    host.innerHTML = `<section class="target-detail-hero"><div class="target-hero-image"><img src="${imageUrl(target,1400,850)}" alt="Sky survey view centred on ${escapeHtml(target.name)}" width="1400" height="850" /></div><div class="target-hero-overlay"><div class="content-wrapper"><nav class="catalogue-breadcrumbs" aria-label="Breadcrumb"><a href="./targets.html">Catalogue</a><span>/</span><a href="./target-category.html?category=${target.category}">${escapeHtml(category.name)}</a><span>/</span><span>${escapeHtml(target.name)}</span></nav><p class="eyebrow">${escapeHtml(category.name)} · ${escapeHtml(target.constellation)}</p><h1>${escapeHtml(target.name)}</h1><p class="target-catalogue-code">${escapeHtml(target.catalogue)}</p><p class="target-hero-copy">${escapeHtml(target.description)}</p></div></div></section>
+  function resources(target) {
+    const links = {
+      m31: ['/gallery.html#dwarf-mini-images', 'Compare two versions of our DWARF Mini Andromeda mosaic'],
+      ic1396: ['/gallery.html#dwarf-mini-images', 'See our multi-night Elephant’s Trunk image'],
+      ngc7000: ['/reviews/entries/#mini-images', 'See our DWARF Mini North America Nebula image'],
+      m42: ['/reviews/entries/draco-first-look.html#sample-images', 'See Orion processed from DRACO test data'],
+      ic1805: ['/reviews/entries/draco-first-look.html#sample-images', 'See the Heart Nebula processed from DRACO test data'],
+      veil: ['/reviews/entries/draco-first-look.html#sample-images', 'See the Veil Nebula processed from DRACO test data'],
+      m45: ['/reviews/entries/seestar-s30-plus-first-look.html#sample-images', 'See ZWO’s Seestar sample of the Pleiades']
+    };
+    const example = links[target.id];
+    return `<h2>Planning a session</h2>
+      <p>${example ? `<a href="${example[0]}">${example[1]}</a>. ` : ''}Use the <a href="/first-night-checklist.html">first-night checklist</a> to check focus and tracking before a long run.</p>`;
+  }
+
+  function related(target, personalized) {
+    const group = data.targets.filter(item => item.category === target.category);
+    const index = group.indexOf(target);
+    return group.slice(index + 1).concat(group.slice(0, index)).slice(0, 3)
+      .map(item => targetCard(item, personalized)).join('');
+  }
+
+  function guideMarkup(target) {
+    const category = data.categories[target.category], months = bestMonths(target);
+    return `<section class="target-detail-hero"><div class="target-hero-image"><img src="${imageUrl(target,1400,850)}" alt="Sky survey view centred on ${escapeHtml(target.name)}" width="1400" height="850" /></div><div class="target-hero-overlay"><div class="content-wrapper"><nav class="catalogue-breadcrumbs" aria-label="Breadcrumb"><a href="/targets.html">Catalogue</a><span>/</span><a href="/target-category.html?category=${target.category}">${escapeHtml(category.name)}</a><span>/</span><span>${escapeHtml(target.name)}</span></nav><p class="eyebrow">${escapeHtml(category.name)} · ${escapeHtml(target.constellation)}</p><h1>${escapeHtml(target.name)}</h1><p class="target-catalogue-code">${escapeHtml(target.catalogue)}</p><p class="target-hero-copy">${escapeHtml(target.description)}</p></div></div></section>
       <section><div class="content-wrapper target-detail-grid"><article class="target-main-column"><div class="target-facts"><div><span>Object type</span><strong>${escapeHtml(category.name)}</strong></div><div><span>Distance</span><strong>${escapeHtml(target.distance)}</strong></div><div><span>Apparent size</span><strong>${escapeHtml(target.size)}</strong></div><div><span>Magnitude</span><strong>${target.magnitude == null ? 'Not meaningful / not listed' : target.magnitude}</strong></div><div><span>Coordinates (J2000)</span><strong>RA ${escapeHtml(target.ra)} · Dec ${target.dec.toFixed(2)}°</strong></div><div><span>Best evening months</span><strong>${months.join('–')}</strong></div></div>
-      <h2>What to expect</h2><p>${escapeHtml(target.visibility)}.</p><p>${escapeHtml(target.description)}</p><h2>How to find it</h2><p>${escapeHtml(target.finding)}</p><h2>Imaging guidance</h2><dl class="guidance-list"><div><dt>Difficulty</dt><dd>${difficultyDots(target.difficulty)} ${difficultyLabel(target.difficulty)}</dd></div><div><dt>Suggested filters</dt><dd>${escapeHtml(target.filters)}</dd></div><div><dt>Framing</dt><dd>${escapeHtml(target.focal)}</dd></div></dl>
-      <div id="fov-planner-host"></div><div class="estimate-explainer"><h3>About these time estimates</h3><p>These are rough total-integration starting points, not guarantees. Transparency, moonlight, camera sensitivity, focal ratio, sub length and processing all matter. The estimate changes with the Bortle level and maximum altitude saved in this browser. Emission-nebula and supernova-remnant estimates assume use of the suggested dual-band or narrowband filter; broadband capture in a bright sky may need substantially longer.</p></div></article>
-      <div class="target-planner-card" aria-labelledby="target-plan-heading"><p class="eyebrow">From your location</p><h2 id="target-plan-heading">Your target plan</h2><p id="detail-location-label">${escapeHtml(locationProfile.saved ? locationProfile.label : 'General northern-sky view')}</p><div class="planner-score ${altitude < 15 ? 'poor' : altitude < 30 ? 'fair' : 'good'}"><strong>${altitude > 0 ? `${altitude}°` : 'Not visible'}</strong><span>${altitude > 0 ? 'maximum altitude' : 'from this latitude'}</span></div><dl><div><dt>Latitude suitability</dt><dd>${altitude >= 30 ? 'Good' : altitude >= 15 ? 'Low but possible' : 'Not recommended'}</dd></div><div><dt>Current altitude</dt><dd>${altitudeNow > 0 ? `${altitudeNow}° above horizon` : `${Math.abs(altitudeNow)}° below horizon`}</dd></div><div><dt>Next meridian transit</dt><dd>${transitLabel(nextTransit)}</dd></div><div><dt>Sky setting</dt><dd>Bortle ${locationProfile.bortle}</dd></div><div><dt>Detectable result</dt><dd>${duration(estimate.minimum)}</dd></div><div><dt>Recommended</dt><dd>${duration(estimate.recommended)}</dd></div><div><dt>Deep project</dt><dd>${duration(estimate.deep)}+</dd></div></dl><p class="planner-time-note">Live position is approximate and uses your saved longitude and the current device time.</p><button type="button" class="button" data-open-location>Change location or sky</button></div></div></section>
+      <h2>What to expect</h2><p>${escapeHtml(target.visibility)}.</p><h2>How to find it</h2><p>${escapeHtml(target.finding)}</p><h2>Imaging guidance</h2><dl class="guidance-list"><div><dt>Difficulty</dt><dd>${difficultyDots(target.difficulty)} ${difficultyLabel(target.difficulty)}</dd></div><div><dt>Suggested filters</dt><dd>${escapeHtml(target.filters)}</dd></div><div><dt>Framing</dt><dd>${escapeHtml(target.focal)}</dd></div></dl>
+      ${resources(target)}<div id="fov-planner-host"></div><div class="estimate-explainer"><h3>About these time estimates</h3><p>These are rough total-integration starting points, not guarantees. Transparency, moonlight, camera sensitivity, focal ratio, sub length and processing all matter. The estimate changes with the Bortle level and maximum altitude saved in this browser. Emission-nebula and supernova-remnant estimates assume use of the suggested dual-band or narrowband filter; broadband capture in a bright sky may need substantially longer.</p></div></article>
+      <div class="target-planner-card" id="target-plan"><noscript>Enable JavaScript for local visibility, integration times and the framing tool.</noscript></div></div></section>
       <section aria-labelledby="sources-heading"><div class="content-wrapper"><div class="catalogue-sources"><h2 id="sources-heading">Data sources and image credit</h2><p>${sourceLinks(target)}</p><p>Coordinates use the J2000 epoch. Distances and integrated magnitudes are rounded guidance because published values can differ between studies and measurement methods. The survey thumbnail is a DSS2 colour view served by CDS; it is not an example of what amateur equipment will necessarily record.</p></div></div></section>
-      <section aria-labelledby="related-heading"><div class="content-wrapper"><h2 id="related-heading" class="section-heading">Similar targets</h2><div class="target-card-grid">${data.targets.filter(item=>item.category===target.category&&item.id!==target.id).slice(0,3).map(targetCard).join('')}</div></div></section>`;
-    document.querySelectorAll('[data-open-location]').forEach(button => button.addEventListener('click', openLocationDialog));
+      <section aria-labelledby="related-heading"><div class="content-wrapper"><h2 id="related-heading" class="section-heading">Similar targets</h2><div class="target-card-grid" id="similar-targets">${related(target, false)}</div></div></section>`;
+  }
+
+  function renderDetail() {
+    const host = document.getElementById('target-detail');
+    const id = host.dataset.targetId;
+    const query = new URLSearchParams(location.search);
+    const target = data.targets.find(item => item.id === (id || query.get('id')));
+    if (!target) {
+      host.innerHTML = '<section class="page-hero"><div class="content-wrapper"><h1>Target not found</h1><p><a href="/targets.html">Return to the target catalogue</a>.</p></div></section>';
+      return;
+    }
+    if (!id) {
+      // Legacy bookmarks keep campaign parameters and deep links.
+      const path = guidePath(target.id);
+      updateMetadata(target.name + ' astrophotography guide', target.description, path.slice(1));
+      query.delete('id');
+      location.replace(path + (query.size ? '?' + query : '') + location.hash);
+      return;
+    }
+    const estimate = integrationEstimate(target), altitude = Math.round(maxAltitude(target));
+    const now = new Date(), altitudeNow = Math.round(currentAltitude(target, now)), nextTransit = hoursUntilTransit(target, now);
+    const plan = document.getElementById('target-plan');
+    plan.innerHTML = `<p class="eyebrow">From your location</p><h2 id="target-plan-heading">Your target plan</h2><p id="detail-location-label">${escapeHtml(locationProfile.saved ? locationProfile.label : 'General northern-sky view')}</p><div class="planner-score ${altitude < 15 ? 'poor' : altitude < 30 ? 'fair' : 'good'}"><strong>${altitude > 0 ? `${altitude}°` : 'Not visible'}</strong><span>${altitude > 0 ? 'maximum altitude' : 'from this latitude'}</span></div><dl><div><dt>Latitude suitability</dt><dd>${altitude >= 30 ? 'Good' : altitude >= 15 ? 'Low but possible' : 'Not recommended'}</dd></div><div><dt>Current altitude</dt><dd>${altitudeNow > 0 ? `${altitudeNow}° above horizon` : `${Math.abs(altitudeNow)}° below horizon`}</dd></div><div><dt>Next meridian transit</dt><dd>${transitLabel(nextTransit)}</dd></div><div><dt>Sky setting</dt><dd>Bortle ${locationProfile.bortle}</dd></div><div><dt>Detectable result</dt><dd>${duration(estimate.minimum)}</dd></div><div><dt>Recommended</dt><dd>${duration(estimate.recommended)}</dd></div><div><dt>Deep project</dt><dd>${duration(estimate.deep)}+</dd></div></dl><p class="planner-time-note">Live position is approximate and uses your saved longitude and the current device time.</p><button type="button" class="button" data-open-location>Change location or sky</button>`;
+    plan.setAttribute('aria-labelledby', 'target-plan-heading');
+    plan.querySelector('[data-open-location]').addEventListener('click', openLocationDialog);
+    document.getElementById('similar-targets').innerHTML = related(target, true);
     initFovPlanner(target);
   }
 

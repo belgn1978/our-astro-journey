@@ -330,10 +330,14 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
             </ul>
           </article>
           <article class="feature-card">
+            <h3>How to check a first deep-sky exposure</h3>
+            <p>Zoom in on a star near the centre. If it looks soft, refocus and take another frame. If several stars form short lines in the same direction, check the tripod and tracking, then try a shorter exposure.</p>
+            <p>Once the stars look round, let a few frames stack. Compare the same patch of sky with your first frame. Save both views and note how long you stacked. See <a href="/reviews/entries/#mini-images">our DWARF Mini results under street lights</a> or <a href="/gallery.html">browse the gallery</a> for ideas.</p>
+          </article>
+          <article class="feature-card">
             <h3>What to do after your first session</h3>
             <p>Use the <a href="./beginner-learning-path.html">beginner astronomy and astrophotography learning path</a> to choose a sensible next step, from planning around conditions to building a repeatable routine.</p>
           </article>
         </div>
       </section>
     </main>
-    
