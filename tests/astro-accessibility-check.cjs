@@ -1,3 +1,4 @@
+const { isolateRedirects, visit } = require('./local-redirects.cjs');
 const { chromium } = require('playwright');
 const AxeBuilder = require('@axe-core/playwright').default;
 const fs = require('node:fs');
@@ -52,12 +53,6 @@ function catalogueBaseline() {
     for (const [variant, base] of [['source', sourceBase], ['astro', astroBase]]) {
       const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
       const page = await context.newPage();
-      // Keep legacy absolute same-site redirects inside this source/Astro variant.
-      await page.route('https://ourastrojourney.co.uk/**', route => {
-        const destination = new URL(route.request().url());
-        const localUrl = `${base}${destination.pathname}${destination.search}`;
-        return route.fulfill({ status: 302, headers: { location: localUrl }, body: '' });
-      });
       if (variant === 'source') {
         const generated = new Set(urls.filter(url => url.startsWith('/targets/') ||
           ['/reviews/entries/privacy.html', '/reviews/entries/terms.html'].includes(url)));
@@ -71,12 +66,10 @@ function catalogueBaseline() {
           return route.continue();
         });
       }
+      await isolateRedirects(page, base, variant === 'source');
       const results = [];
       for (const url of urls) {
-        const legalRedirect = /^\/reviews\/entries\/(privacy|terms)\.html$/.exec(url);
-        const redirectTarget = legalRedirect ? '/' + legalRedirect[1] + '.html' : /^\/reviews\/(?:index\.html)?$/.test(url) ? '/reviews.html' : null;
-        const response = await page.goto(`${base}${url}`, { waitUntil: redirectTarget ? 'commit' : 'domcontentloaded' });
-        if (redirectTarget) await page.waitForURL(base + redirectTarget, {waitUntil:'domcontentloaded'});
+        const response = await visit(page, base, url);
         if (url.startsWith('/targets/')) {
           if (!response?.ok()) throw new Error('Missing catalogue page: ' + base + url);
           await page.locator('#fov-assessment strong').waitFor({state:'attached'});
