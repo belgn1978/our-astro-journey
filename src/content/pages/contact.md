@@ -259,6 +259,7 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
         <div class="content-wrapper">
           <article class="feature-card">
             <h2>What to send</h2>
+            <p>For a privacy request or complaint, email <a href="mailto:matt@ourastrojourney.com" style="overflow-wrap:anywhere">matt@ourastrojourney.com</a> directly or use this form. <a href="./privacy.html#privacy-requests">Read about your rights and response times</a>.</p>
             <p>You can use this form for beginner astronomy questions, content suggestions, smart telescope topics (including DWARF Mini, DWARF 3, and Seestar), or review enquiries.</p>
             <p>We read every message and use common questions to improve future guides and reviews.</p>
           </article>
@@ -275,8 +276,8 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
               <label for="message">Message</label>
               <textarea id="message" name="message" rows="5" spellcheck="true" autocomplete="on" required></textarea>
             </div>
+            <p class="form-privacy-note">Formspree receives and may store your name, email address and message, and sends them to us by email. Please leave out sensitive details. See our <a href="./privacy.html">Privacy Policy</a> for how long we keep enquiries.</p>
             <button type="submit" class="submit-btn">Send Message</button>
-            <p class="form-privacy-note">By sending this form, your message is processed through Formspree and delivered to Our Astro Journey. See our <a href="./privacy.html">Privacy Policy</a>.</p>
           </form>
           <article class="feature-card">
             <h2>Helpful pages before you message</h2>
