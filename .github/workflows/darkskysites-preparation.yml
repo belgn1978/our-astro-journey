@@ -1,0 +1,108 @@
+# Keep PR-filtered paths in sync with main so diagnostics are not silently skipped.
+# Keep the workflow path here so changes to release checks trigger PR verification.
+name: DarkSkySites preparation tests
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'src/lib/darkskysites/**'
+      - 'src/content/pages/dark-skies.md'
+      - 'src/pages/dark-skies.astro'
+      - 'src/scripts/darksky-advanced-tools.mjs'
+      - 'assets/js/darksky-finder.js'
+      - 'tests/darkskysites-live-ui.cjs'
+      - 'tests/darkskysites-loader-diagnostic.cjs'
+      - 'experiments/darkskysites-prototype/**'
+      - 'tests/darkskysites-preparation.test.mjs'
+      - 'tests/darkskysites-prototype.browser.cjs'
+      - 'workers/darksky-proxy/**'
+      - 'docs/darkskysites-secure-integration-plan.md'
+      - '.github/workflows/darkskysites-preparation.yml'
+permissions:
+  contents: read
+
+jobs:
+  offline-contract-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install locked Astro site dependencies
+        run: npm ci
+      - name: Install pinned browser audit tools
+        run: npm install --no-save --package-lock=false playwright@1.65.1 @axe-core/playwright@4.10.2 lighthouse@13.6.0
+      - name: Install Chromium for the isolated workbench
+        run: npx playwright install --with-deps chromium
+      - name: Run offline fixture and scientific contract tests
+        run: node --test tests/darkskysites-preparation.test.mjs
+      - name: Build the candidate public site
+        run: npm run build
+      - name: Serve the built site for isolated browser tests
+        run: |
+          python3 -m http.server 4178 --directory dist >/tmp/darksky-site-http.log 2>&1 &
+          echo $! >/tmp/darksky-site-http.pid
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4178/dark-skies.html -o /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/darksky-site-http.log
+          
+          exit 1
+      - name: Diagnose advanced-tools lazy loading at mobile and desktop
+        run: node tests/darkskysites-loader-diagnostic.cjs
+      - name: Check live-client integration on mobile and desktop with mocked upstream
+        run: node tests/darkskysites-live-ui.cjs
+      - name: Audit built Dark Sky page on mobile
+        run: |
+          export CHROME_PATH="$(node -p "require('playwright').chromium.executablePath()")"
+          npx lighthouse http://127.0.0.1:4178/dark-skies.html --only-categories=performance --quiet --chrome-flags="--headless --no-sandbox" --output=json --output-path=/tmp/darkskysites-page-mobile-lighthouse.json
+          python3 -c "import json,sys; score=json.load(open('/tmp/darkskysites-page-mobile-lighthouse.json'))['categories']['performance']['score']; print('Built Dark Sky page mobile Lighthouse performance:', score); sys.exit(0 if score is not None and score >= 0.90 else 1)"
+      - name: Audit built Dark Sky page on desktop
+        run: |
+          export CHROME_PATH="$(node -p "require('playwright').chromium.executablePath()")"
+          npx lighthouse http://127.0.0.1:4178/dark-skies.html --preset=desktop --only-categories=performance --quiet --chrome-flags="--headless --no-sandbox" --output=json --output-path=/tmp/darkskysites-page-desktop-lighthouse.json
+          python3 -c "import json,sys; score=json.load(open('/tmp/darkskysites-page-desktop-lighthouse.json'))['categories']['performance']['score']; print('Built Dark Sky page desktop Lighthouse performance:', score); sys.exit(0 if score is not None and score >= 0.90 else 1)"
+      - name: Check the prototype at mobile and desktop widths
+        run: node tests/darkskysites-prototype.browser.cjs
+      - name: Check prototype files do not enter Astro routes
+        run: |
+          test ! -d src/pages/experiments
+          test ! -d public/experiments
+          test -f experiments/darkskysites-prototype/index.html
+          grep -q 'SYNTHETIC TEST FIXTURE — NOT LIVE DATA' experiments/darkskysites-prototype/index.html
+          ! grep -R --include='*.html' -E 'href="[^"]*darkskysites-prototype' src public
+      - name: Start local prototype server for Lighthouse
+        run: |
+          python3 -m http.server 4177 --directory . >/tmp/darkskysites-prototype-http.log 2>&1 &
+          echo $! >/tmp/darkskysites-prototype-http.pid
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:4177/experiments/darkskysites-prototype/index.html -o /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/darkskysites-prototype-http.log
+          exit 1
+      - name: Audit mobile performance
+        run: |
+          export CHROME_PATH="$(node -p "require('playwright').chromium.executablePath()")"
+          npx lighthouse http://127.0.0.1:4177/experiments/darkskysites-prototype/index.html --only-categories=performance --quiet --chrome-flags="--headless --no-sandbox" --output=json --output-path=/tmp/darkskysites-mobile-lighthouse.json
+          python3 -c "import json,sys; score=json.load(open('/tmp/darkskysites-mobile-lighthouse.json'))['categories']['performance']['score']; print('Mobile prototype Lighthouse performance:', score); sys.exit(0 if score is not None and score >= 0.90 else 1)"
+      - name: Audit desktop performance
+        run: |
+          export CHROME_PATH="$(node -p "require('playwright').chromium.executablePath()")"
+          npx lighthouse http://127.0.0.1:4177/experiments/darkskysites-prototype/index.html --preset=desktop --only-categories=performance --quiet --chrome-flags="--headless --no-sandbox" --output=json --output-path=/tmp/darkskysites-desktop-lighthouse.json
+          python3 -c "import json,sys; score=json.load(open('/tmp/darkskysites-desktop-lighthouse.json'))['categories']['performance']['score']; print('Desktop prototype Lighthouse performance:', score); sys.exit(0 if score is not None and score >= 0.90 else 1)"
+      - name: Stop local test servers
+        if: always()
+        run: |
+          for pidfile in /tmp/darkskysites-prototype-http.pid /tmp/darksky-site-http.pid; do
+            if test -f "$pidfile"; then kill "$(cat "$pidfile")" || true; fi
+          done
+
+# This workflow has no deployment action, Cloudflare secret use, or API calls.

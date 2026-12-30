@@ -1,0 +1,109 @@
+name: Deploy DarkSkySites Worker (manual, gated)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Start with dry-run. Production deployment requires a reviewed main commit.
+        type: choice
+        options:
+          - dry-run
+          - deploy
+        default: dry-run
+        required: true
+      expected_worker:
+        description: Must exactly match the existing Worker name.
+        type: string
+        required: true
+      expected_commit_sha:
+        description: Full 40-character main commit SHA to check out.
+        type: string
+        required: true
+      confirm_production:
+        description: Check only when the reviewed Worker change is ready for production.
+        type: boolean
+        default: false
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: darkskysites-worker-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: darkskysites-production
+    steps:
+      - name: Validate exact dispatch and target
+        env:
+          INPUT_WORKER: ${{ inputs.expected_worker }}
+          INPUT_SHA: ${{ inputs.expected_commit_sha }}
+          INPUT_MODE: ${{ inputs.mode }}
+          CONFIRM_PRODUCTION: ${{ inputs.confirm_production }}
+          EVENT_REF: ${{ github.ref }}
+          EVENT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$EVENT_REF" = "refs/heads/main"
+          test "$INPUT_WORKER" = "oaj-darksky-proxy"
+          [[ "$INPUT_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$INPUT_SHA" = "$EVENT_SHA"
+          if [ "$INPUT_MODE" = "deploy" ] && [ "$CONFIRM_PRODUCTION" != "true" ]; then
+            echo "Production deploy requires the explicit confirmation input." >&2
+            exit 1
+          fi
+
+      - name: Check out the exact reviewed commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.expected_commit_sha }}
+
+      - name: Require the inspected Worker project
+        run: |
+          set -euo pipefail
+          test -f cloudflare/darksky-proxy/wrangler.toml || {
+            echo "No reviewed Worker manifest is present. The live Worker source and bindings must be supplied first." >&2
+            exit 1
+          }
+          test -f cloudflare/darksky-proxy/package.json
+          test -f cloudflare/darksky-proxy/package-lock.json
+          grep -Eq '^[[:space:]]*name[[:space:]]*=[[:space:]]*"oaj-darksky-proxy"' cloudflare/darksky-proxy/wrangler.toml
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: cloudflare/darksky-proxy/package-lock.json
+
+      - name: Install locked Worker toolchain
+        working-directory: cloudflare/darksky-proxy
+        run: npm ci
+
+      - name: Build and validate a dry-run bundle
+        working-directory: cloudflare/darksky-proxy
+        run: |
+          npm run build --if-present
+          npm exec -- wrangler deploy --dry-run --config wrangler.toml
+
+      - name: Deploy the inspected existing Worker
+        if: inputs.mode == 'deploy' && inputs.confirm_production == true
+        working-directory: cloudflare/darksky-proxy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          npm exec -- wrangler deploy --config wrangler.toml
+
+# Manual workflow only. The required live project manifest/package lock are
+# intentionally absent from this preparation branch, so this workflow fails
+# closed until the current Worker is supplied and reviewed.

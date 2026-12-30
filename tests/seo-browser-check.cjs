@@ -1,3 +1,4 @@
+const { isolateRedirects, visit } = require('./local-redirects.cjs');
 const { chromium, webkit } = require('playwright');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -36,16 +37,11 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
   ]) {
     const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height } });
     const page = await context.newPage();
-    // Keep legacy absolute same-site redirects inside the isolated local test server.
-    await page.route('https://ourastrojourney.co.uk/**', route => {
-      const destination = new URL(route.request().url());
-      const localUrl = `${base}${destination.pathname}${destination.search}`;
-      return route.fetch({ url: localUrl }).then(response => route.fulfill({ response }));
-    });
+    await isolateRedirects(page, base);
     const pageErrors = [];
     page.on('pageerror', (error) => pageErrors.push(error.message));
     for (const url of urls) {
-      const response = await page.goto(`${base}${url}`, { waitUntil: 'domcontentloaded' });
+      const response = await visit(page, base, url);
       if (!response || response.status() !== 200) failures.push(`${viewport.name} ${url}: response ${response && response.status()}`);
       await page.locator('h1').first().waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
       const state = await page.evaluate(async () => {
@@ -151,7 +147,7 @@ const urls = [...new Set(htmlFiles().flatMap((file) => {
           analyticsScripts: Array.from(document.scripts).filter(script => /googletagmanager\.com/.test(script.src)).length,
         }));
         if (beforeChoice.disabled !== true || beforeChoice.configureCalls !== 0 || beforeChoice.analyticsScripts !== 0) failures.push('analytics initialized before the visitor made a consent choice');
-        await consent.locator('.cookie-reject').click();
+        await consent.locator('.cookie-reject:not(.cookie-cloudflare)').click();
         if (await consent.locator('#oaj-cookie-banner').count()) failures.push('cookie consent banner did not close after rejecting analytics');
         if (await consent.evaluate(() => localStorage.getItem('oaj_cookie_consent_v1')) !== 'denied') failures.push('cookie rejection was not saved');
         if (rejectedAnalyticsRequests.length) failures.push(`analytics network requests ran without consent: ${rejectedAnalyticsRequests.join(', ')}`);
