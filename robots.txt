@@ -8,6 +8,7 @@ Disallow: /assets/images/Draco/NGC281_SHO_Final_Oaj.webp
 Disallow: /assets/images/reviews/death-valley-observatories-apo/M108_Final_OAJ.webp
 Disallow: /assets/images/reviews/death-valley-observatories-apo/M97_M108_Final_OAJ.webp
 Disallow: /assets/images/reviews/death-valley-observatories-apo/M97_owl_Final_OAJ.webp
+Disallow: /assets/images/reviews/death-valley-observatories-apo/Moon_Mineral_Sharpened_Oaj.jpg
 Disallow: /assets/images/Seestar-S30-Plus/s30-plus-dvo-m31-andromeda-mosaic.webp
 Disallow: /assets/images/Seestar-S30-Plus/s30-plus-dvo-app-framing-ic443-jellyfish.webp
 Disallow: /assets/images/Seestar-S30-Plus/s30-plus-dvo-app-plan-ngc7000-ic443.webp
