@@ -21,23 +21,14 @@
     return 6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(Math.max(0, 1 - h)));
   };
   // Public Nominatim permits low-volume reverse lookups (maximum 1 request/second).
-  // Cache results locally to avoid repeating lookups during subsequent searches.
+  // Keep result coordinates in memory only for the current page.
   const placeCache = new Map();
-  const PLACE_CACHE_PREFIX = 'oaj_place_v1_';
-  const PLACE_CACHE_TTL = 30 * 24 * 60 * 60 * 1000;
   let lookupQueue = Promise.resolve();
   let lastLookupAt = 0;
   const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
   function nearbyName(lat, lon) {
     const key = lat.toFixed(4) + ',' + lon.toFixed(4);
     if (placeCache.has(key)) return Promise.resolve(placeCache.get(key));
-    try {
-      const cached = JSON.parse(localStorage.getItem(PLACE_CACHE_PREFIX + key) || 'null');
-      if (cached && cached.expires > Date.now() && cached.label) {
-        placeCache.set(key, cached.label);
-        return Promise.resolve(cached.label);
-      }
-    } catch (_) { /* Storage can be unavailable. */ }
     const task = lookupQueue.catch(() => {}).then(async () => {
       if (placeCache.has(key)) return placeCache.get(key);
       await delay(Math.max(0, 1100 - (Date.now() - lastLookupAt)));
@@ -52,7 +43,6 @@
         a.county, a.state].filter((part, i, parts) => part && parts.indexOf(part) === i).slice(0, 2).join(', ');
       const label = name || data.name || 'Remote or unnamed area';
       placeCache.set(key, label);
-      try { localStorage.setItem(PLACE_CACHE_PREFIX + key, JSON.stringify({ label, expires: Date.now() + PLACE_CACHE_TTL })); } catch (_) { /* Storage optional. */ }
       return label;
     });
     lookupQueue = task.catch(() => {});
@@ -109,7 +99,9 @@
           centre.className = 'button darksky-map-button';
           centre.textContent = 'Search around ' + site.name;
           centre.addEventListener('click', () => {
-            document.getElementById('darksky-location-input').value = site.name;
+            const field = document.getElementById('darksky-location-input');
+            field.value = site.name;
+            field.dispatchEvent(new Event('input'));
             searchAt(site.latitude, site.longitude, site.name + ', ' + site.region,
               site.countryCode === 'GB' ? 'Europe/London' : undefined, beginSearch());
           });

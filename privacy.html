@@ -86,7 +86,9 @@
           <p>If you use the contact form, we receive the name, email address and message you provide. The form is processed through Formspree, so that provider also processes the submitted information in order to deliver the message.</p>
 
           <h3>Location-based astronomy tools</h3>
-          <p>Some tools can use a location you enter or, with your browser's permission, your device location. We use it to calculate or request local astronomy information such as weather, target visibility or transit opportunities. Device location is only requested after you choose a location feature. Some preferences may be stored locally in your browser so you do not have to enter them again.</p>
+          <p>Weather, the ISS Transit Planner and the Dark Sky Finder use a place you enter or, if you choose device location and grant browser permission, your coordinates. Searches can send place names or coordinates to Open-Meteo and OpenStreetMap’s Nominatim to find places, to Clear Outside for forecasts or to our Cloudflare Worker for sky brightness estimates. The Dark Sky Finder also looks up names for suggested observing spots. These services can receive your IP address.</p>
+          <p><strong>Remember my location</strong> starts off. If you tick it and search, this tool saves the typed place or postcode and the time in local storage on this device for 30 days with your consent. It does not save device GPS readings. Each tool has a separate choice. Anyone sharing the browser could see a saved place. Editing a saved place requires a new opt-in to replace it.</p>
+          <p>Untick a saved choice or use <strong>Forget location</strong> on that tool to remove it. The latter also clears the search box. Existing results may remain on screen until you leave the page. We check expiry when the site loads. The updated tools also remove older automatic search saves and cached observing spot coordinates when storage is available. New observing spot labels are cached only in page memory. Country and hemisphere selections are separate preferences. You can clear all local preferences in your browser’s site data settings.</p>
 
           <h3>Connected social accounts</h3>
           <p>Where a supported social integration is offered and you choose to connect an account, we may process the account identifier, display name, permissions you grant, access/refresh tokens, public post information and performance metrics made available by that platform. For TikTok this may include public video metadata and metrics such as view, like, comment and share counts where the authorised scopes allow it.</p>
@@ -172,6 +174,6 @@
       <div class="copyright-container"><p>&copy; 2026 Matt Brambley | OurAstroJourney</p></div>
     </div>
   </footer>
-  <script src="./assets/js/main.js?v=20260919-legal1"></script>
+  <script src="./assets/js/main.js?v=20270102-places1"></script>
 </body>
 </html>

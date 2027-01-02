@@ -1138,6 +1138,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initializeDropdownToggle();
   
   // Initialize weather and dark sky features
+  cleanLocationStorage();
   initializeWeatherWidget();
 
   // Initialize ISS transit planner features
@@ -1612,31 +1613,125 @@ function initializeCountrySelectors() {
   });
 }
 
-function initializeLocationInputMemory(inputId, storageKey) {
-  const inputEl = document.getElementById(inputId);
-  if (!inputEl) return;
+const LOCATION_LIFETIME = 30 * 24 * 60 * 60 * 1000;
+const LOCATION_KEYS = ['weather', 'darksky', 'iss'].map(tool => 'oaj_' + tool + '_location_query');
 
+function readSavedPlace(key) {
+  const raw = localStorage.getItem(key);
+  if (raw === null) return null;
+  let item;
+  try { item = JSON.parse(raw); } catch (_) { /* Discard invalid records. */ }
+  const age = Date.now() - item?.savedAt;
+  if (typeof item?.place === 'string' && item.place.trim() && Number.isFinite(item.savedAt) &&
+      age >= 0 && age < LOCATION_LIFETIME) return item;
+  localStorage.removeItem(key);
+  return null;
+}
+
+function cleanLocationStorage() {
   try {
-    const savedValue = localStorage.getItem(storageKey);
-    if (savedValue) {
-      inputEl.value = savedValue;
+    for (const key of LOCATION_KEYS) {
+      localStorage.removeItem(key);
+      readSavedPlace(key + '_v2');
     }
-  } catch (error) {
-    // Ignore storage read failures and continue normally.
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const key = localStorage.key(i);
+      if (key?.startsWith('oaj_place_v1_')) localStorage.removeItem(key);
+    }
+  } catch (_) { /* Searches still work without storage. */ }
+}
+
+function initializeLocationInputMemory(inputId, storageKey) {
+  const input = document.getElementById(inputId);
+  if (!input) return;
+  const key = storageKey + '_v2';
+  const search = document.getElementById(inputId.replace('location-input', 'search-btn'));
+  const panel = document.createElement('div');
+  panel.className = 'location-memory';
+  panel.style.cssText = 'margin:0.65rem 0;line-height:1.5;font-size:0.92rem;min-width:0';
+  panel.innerHTML =
+    '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.25rem 1rem">' +
+      '<label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer;min-height:44px">' +
+      '<input type="checkbox" autocomplete="off" style="width:1.2rem;height:1.2rem;flex:none;accent-color:#8acbff">Remember my location</label>' +
+      '<button type="button" hidden style="display:none;background:none;color:inherit;border:0;text-decoration:underline;font:inherit;min-height:44px;cursor:pointer">Forget location</button>' +
+    '</div>' +
+    '<div>Save the typed place for this tool on this device for 30 days when you search. Leave unticked on shared devices.</div>' +
+    '<div role="status" aria-live="polite"></div>';
+  (input.closest('.weather-action-row') || input.closest('.location-search')).after(panel);
+  const remember = panel.querySelector('input');
+  const forget = panel.querySelector('button');
+  const status = panel.querySelector('[role=status]');
+  const hint = panel.children[1];
+  hint.id = inputId + '-memory-hint';
+  remember.setAttribute('aria-describedby', hint.id);
+  let saved = null;
+  let timer;
+
+  function refresh(restore = false) {
+    clearTimeout(timer);
+    const previous = saved;
+    try {
+      saved = readSavedPlace(key);
+    } catch (_) {
+      remember.checked = false;
+      remember.disabled = true;
+      status.textContent = 'Browser storage is unavailable. You can still search.';
+      return;
+    }
+    if (previous && previous.place !== saved?.place && input.value.trim() === previous.place) input.value = '';
+    if (restore && saved && !input.value) input.value = saved.place;
+    forget.hidden = !saved;
+    forget.style.display = saved ? 'inline-flex' : 'none';
+    remember.checked = !!saved && input.value.trim() === saved.place;
+    status.textContent = saved ? 'Saved until ' + new Date(saved.savedAt + LOCATION_LIFETIME).toLocaleDateString('en-GB') + '.' : '';
+    if (saved) {
+      // A 30-day delay exceeds the browser's maximum timeout.
+      timer = setTimeout(() => refresh(), Math.min(2147483647, Math.max(1, saved.savedAt + LOCATION_LIFETIME - Date.now())));
+    }
   }
 
-  inputEl.addEventListener('input', () => {
+  function remove(clearField) {
     try {
-      const value = inputEl.value.trim();
-      if (value) {
-        localStorage.setItem(storageKey, value);
-      } else {
-        localStorage.removeItem(storageKey);
-      }
-    } catch (error) {
-      // Ignore storage write failures and continue normally.
+      localStorage.removeItem(key);
+      saved = null;
+      if (clearField) input.value = '';
+      refresh();
+      status.textContent = 'Saved location removed.';
+    } catch (_) {
+      status.textContent = 'Could not remove the location. Clear site data in your browser.';
     }
+  }
+
+  function onSearch() {
+    const place = input.value.trim();
+    if (!remember.checked || !place || place === saved?.place) return;
+    try {
+      localStorage.setItem(key, JSON.stringify({ place, savedAt: Date.now() }));
+      refresh();
+    } catch (_) {
+      remember.checked = false;
+      status.textContent = 'Could not save this place. Search is still available.';
+    }
+  }
+
+  input.addEventListener('input', () => {
+    if (!saved) return;
+    remember.checked = input.value.trim() === saved.place;
+    if (!remember.checked) status.textContent = 'Your previous saved place is unchanged. Tick to replace it when you search.';
   });
+  remember.addEventListener('change', () => {
+    if (!remember.checked && saved) remove(false);
+    else status.textContent = remember.checked ? 'Search to save this place.' : '';
+  });
+  forget.addEventListener('click', () => { remove(true); input.focus(); });
+  search.addEventListener('click', onSearch);
+  input.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.isComposing) onSearch(); });
+  window.addEventListener('storage', event => { if (!event.key || event.key === key) refresh(); });
+  window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && saved && Date.now() >= saved.savedAt + LOCATION_LIFETIME) refresh();
+  });
+  refresh(true);
 }
 
 function toggleClearOutsideResult(visible) {

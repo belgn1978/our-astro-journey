@@ -244,7 +244,7 @@ footerData:
 bodyEndHtml: "
 
 
-  \    <script src=\"./assets/js/main.js?v=20260917-nav3\"></script>
+  \    <script src=\"./assets/js/main.js?v=20270102-places1\"></script>
 
   \  "
 headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/weather.html\" />\n    <link rel=\"alternate\" hreflang=\"en-GB\" href=\"https://ourastrojourney.co.uk/weather.html\" />\n\n\n\n\n\n\n\n\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"./assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\" />\n\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin>\n<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20260924-subnav-dark1\" />\n  <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap\">\n    <script src=\"/assets/js/analytics-control.js?v=45c038a2\" defer></script>\n    <script type=\"application/ld+json\">\n    {\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"WebPage\",\n          \"name\": \"Astrophotography Weather Planner\",\n          \"url\": \"https://ourastrojourney.co.uk/weather.html\",\n          \"description\": \"A beginner-focused weather planning page for astronomy and astrophotography sessions.\",\n          \"inLanguage\": \"en-GB\"\n        },\n        {\n          \"@type\": \"BreadcrumbList\",\n          \"itemListElement\": [\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 1,\n              \"name\": \"Home\",\n              \"item\": \"https://ourastrojourney.co.uk/\"\n            },\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 2,\n              \"name\": \"Weather\",\n              \"item\": \"https://ourastrojourney.co.uk/weather.html\"\n            }\n          ]\n        }\n      ]\n    }\n    </script>"
@@ -293,7 +293,7 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
                     <option value="IT">Italy</option>
                   </select>
                   <label for="weather-location-input" class="visually-hidden">Enter a place or postcode</label>
-                  <input id="weather-location-input" name="weather-location" type="search" autocomplete="on" placeholder="Enter a place, postcode, or zip code" aria-label="Enter a place, postcode, or zip code">
+                  <input id="weather-location-input" name="weather-location" type="search" autocomplete="off" placeholder="Enter a place, postcode, or zip code" aria-label="Enter a place, postcode, or zip code">
                   <button id="weather-search-btn" class="button" type="button">Search</button>
                 </div>
               </div>

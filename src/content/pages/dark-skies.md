@@ -244,11 +244,11 @@ footerData:
 bodyEndHtml: "
 
 
-  \    <script src=\"./assets/js/main.js?v=20261015-darksky1\"></script>
+  \    <script src=\"./assets/js/main.js?v=20270102-places1\"></script>
 
   \    <script src=\"./assets/js/darksky-known-sites.js?v=20261206-wales\"></script>
 
-  \    <script src=\"./assets/js/darksky-finder.js?v=20261216-samples\"></script>
+  \    <script src=\"./assets/js/darksky-finder.js?v=20270102-places1\"></script>
 
   \  "
 headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourastrojourney.co.uk/dark-skies.html\" />\n    <link rel=\"alternate\" hreflang=\"en-GB\" href=\"https://ourastrojourney.co.uk/dark-skies.html\" />\n\n\n\n\n\n\n\n\n\n\n\n\n    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"./assets/images/branding/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"./assets/images/branding/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"./assets/images/branding/apple-touch-icon.png\" />\n    <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin=\"anonymous\" />\n\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link rel=\"preconnect\" href=\"https://cdnjs.cloudflare.com\" crossorigin>\n<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/reset.css\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/styles.css?v=20261015-darksky-live1\" />\n    <link rel=\"stylesheet\" href=\"./assets/css/darksky-tools.css?v=20261216\" />\n  <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap\">\n    <script src=\"/assets/js/analytics-control.js?v=45c038a2\" defer></script>\n    <script type=\"application/ld+json\">\n    {\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"WebPage\",\n          \"name\": \"Dark Sky Finder\",\n          \"url\": \"https://ourastrojourney.co.uk/dark-skies.html\",\n          \"description\": \"A beginner-friendly page for finding darker observing locations.\",\n          \"inLanguage\": \"en-GB\"\n        },\n        {\n          \"@type\": \"BreadcrumbList\",\n          \"itemListElement\": [\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 1,\n              \"name\": \"Home\",\n              \"item\": \"https://ourastrojourney.co.uk/\"\n            },\n            {\n              \"@type\": \"ListItem\",\n              \"position\": 2,\n              \"name\": \"Dark Skies\",\n              \"item\": \"https://ourastrojourney.co.uk/dark-skies.html\"\n            }\n          ]\n        }\n      ]\n    }\n    </script>"
@@ -295,7 +295,7 @@ headExtrasHtml: "\n\n\n\n\n\n\n    <link rel=\"canonical\" href=\"https://ourast
                   <option value="IT">Italy</option>
                 </select>
                 <label for="darksky-location-input" class="visually-hidden">Enter a place or postcode</label>
-                <input id="darksky-location-input" name="darksky-location" type="search" autocomplete="on" placeholder="Enter a place, postcode, or zip code" aria-label="Enter a place, postcode, or zip code">
+                <input id="darksky-location-input" name="darksky-location" type="search" autocomplete="off" placeholder="Enter a place, postcode, or zip code" aria-label="Enter a place, postcode, or zip code">
                 <button id="darksky-search-btn" class="button" type="button">Search</button>
                 <button id="darksky-location-btn" class="button button-secondary" type="button">Use my location</button>
               </div>
